@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: friendly tutor, clear and patient, bilingual.
+   IDEA: a mirror — every function has its reflection in the line y = x; f undoes, f⁻¹ redoes.
+   PICTURE: mapping ovals, "undo machine", and live graphs reflected in y = x.
+   COLOUR and TYPE: deep teal ground, mint support, coral accent; Lexend headings + Source Sans 3 body.
+   LAYOUT: sticky header, sidebar 1 : main 3, one lesson stage at a time with prev/next. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef5f3,#0c1a1d);--card:light-dark(#ffffff,#13272b);--ink:light-dark(#13252b,#e5f1ee);--mute:light-dark(#4f6a70,#9bb6b3);
+--teal:light-dark(#0e5a64,#3fb3b0);--teal2:light-dark(#0b4850,#0a3b40);--mint:light-dark(#d9f1ea,#163a3a);--line:light-dark(#cfe0dc,#25444a);
+--coral:light-dark(#e8553a,#ff7a5f);--gold:light-dark(#b7791f,#f2c15b);--ok:light-dark(#18794e,#4fd08f);--bad:light-dark(#c2362b,#ff7b70);--tr:light-dark(#5b6f86,#a5b8d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--teal)}h3{font-size:22px;margin-top:1.4em}h4{font-size:18px}
+.tr{display:block;font-style:italic;font-size:.86em;color:var(--tr);font-weight:400;font-family:"Source Sans 3",sans-serif;margin-top:2px}
+.tri{display:inline;font-style:italic;font-size:.86em;color:var(--tr);font-weight:400}
+body.no-tr .tr,body.no-tr .tri{display:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.katex{font-size:1.07em}.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--teal2);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(3vw,14px);box-shadow:0 2px 10px #0003}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;flex:none}
+.brand b{font-family:Lexend;font-size:19px;display:block;letter-spacing:.2px}
+.brand small{display:block;font-size:14px;opacity:.92;line-height:1.35}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hb{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #ffffff80;background:#ffffff14;color:#fff;font-weight:600;font-size:15px}
+.hb:hover{background:#ffffff2a}
+.hb.on{background:#fff;color:var(--teal2);border-color:#fff}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 50px #0006;max-height:90vh;overflow:auto}
+.rule{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule svg{flex:none;width:38px;height:38px}
+.closebtn{margin-top:16px;min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--teal);color:#fff;font-weight:700}
+</style>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#ff7a5f"/><path d="M8 40 L40 8" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M10 30 Q20 30 24 18" stroke="#13252b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M30 38 Q30 28 18 24" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+    <div><b>Math Tutoring by Deni</b><small>Topic: Functions — Inverse Functions</small><small>Topik: Fungsi — Fungsi Invers</small></div>
+  </div>
+  <div class="hbtns">
+    <button class="hb on" id="trBtn" aria-pressed="true">Translation: ON · Terjemahan</button>
+    <button class="hb" id="rulesBtn">Class rules</button>
+  </div>
+</header>
+
+<div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="mbox">
+    <h3 id="rulesTitle" style="margin-top:0">Class rules<span class="tr">Peraturan kelas</span></h3>
+    <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--mint)"/><path d="M9 14h14v9H15l-4 4v-4H9z" fill="var(--teal)"/><path d="M31 18H19v8h7l4 3v-3h1z" fill="var(--coral)"/></svg><div><b>Speak in turns.</b><span class="tr">Berbicara secara bergantian.</span></div></div>
+    <div class="rule"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--mint)"/><path d="M15 10v14M19 8v16M23 9v15M27 13v13c0 5-3 8-8 8s-8-4-9-7l-2-6c1-1 3-1 4 1l2 3V12" stroke="var(--teal)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><div><b>Ask for permission if you want to leave the class.</b><span class="tr">Meminta izin jika ingin meninggalkan kelas.</span></div></div>
+    <div class="rule" style="border:0"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="var(--mint)"/><rect x="8" y="14" width="17" height="13" rx="3" fill="var(--teal)"/><path d="M25 19l7-4v12l-7-4z" fill="var(--teal)"/><circle cx="31" cy="9" r="3" fill="var(--coral)"/></svg><div><b>Turn on your microphone and camera when needed.</b><span class="tr">Menyalakan microphone dan camera jika diperlukan.</span></div></div>
+    <button class="closebtn" id="rulesClose">Got it! <span class="tri">· Mengerti!</span></button>
+  </div>
+</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;max-width:1360px;margin:0 auto;padding:22px max(2.5vw,12px) 60px}
+nav.side{position:sticky;top:96px;align-self:start;background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--line)}
+.side h4{font-size:14px;color:var(--mute);margin:4px 8px 10px}
+.side a{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px;line-height:1.3;min-height:44px}
+.side a .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal);font-family:Lexend;font-size:14px}
+.side a:hover{background:var(--mint)}
+.side a.act{background:var(--teal);color:#fff}.side a.act .n{background:#fff;color:var(--teal)}.side a.act .tr{color:#d8efea}
+.side a.done .n{background:var(--ok);color:#fff}
+.score{margin:12px 8px 4px;padding:12px;border-radius:12px;background:var(--mint);font-size:15px}
+.score b{font-family:Lexend;font-size:22px;color:var(--teal)}
+.bar{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s}
+main section{display:none;animation:fade .35s ease}main section.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);margin-bottom:18px}
+.hero{background:var(--teal);color:#fff;border:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
+.hero h2{color:#fff}.hero .tr{color:#cfeee8}.hero p{margin:.3em 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--coral);color:#fff;margin-bottom:8px}
+.key{border-left:6px solid var(--coral);background:light-dark(#fff3ef,#2a1d1a)}
+.key h4{color:var(--coral)}
+.note{border-left:6px solid var(--gold);background:light-dark(#fff8e8,#2a2414)}
+.ex{border-left:6px solid var(--teal)}
+.ex h4{color:var(--teal)}
+.stepper{display:grid;gap:10px;margin:10px 0}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px;border-radius:12px;background:var(--mint)}
+.step .sn{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Lexend;font-size:14px}
+.step.hid{display:none}
+.nextstep,.allstep{min-height:40px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);font-weight:700;margin-right:8px}
+.nextstep:hover,.allstep:hover{background:var(--mint)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.pager button{min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-weight:700}
+.pager button[disabled]{opacity:.35;cursor:default}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mini{background:var(--mint);border-radius:14px;padding:14px}
+.mini h4{margin-bottom:.3em}
+table.t{border-collapse:collapse;width:100%;font-size:16px}
+.t th,.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.t th{background:var(--mint)}
+.scroll{overflow-x:auto}
+.fig{position:relative;width:100%;max-width:520px;margin:6px auto}
+.fig svg{width:100%;height:auto;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:15px}
+.leg i{display:inline-block;width:22px;height:4px;border-radius:3px;vertical-align:middle;margin-right:6px}
+@media(max-width:900px){.hero>svg{max-height:170px;justify-self:center}.wrap{grid-template-columns:minmax(0,1fr)}nav.side{position:static;display:flex;overflow-x:auto;gap:6px;padding:8px}.side h4,.side .score{display:none}.side a{flex:none;max-width:200px}.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+<nav class="side" id="side" aria-label="Lesson stages">
+  <h4>Lesson stages <span class="tri">· Tahapan</span></h4>
+  <a href="#warmup" data-s="warmup"><span class="n">1</span><span>Spiral Review Warm-up<span class="tr">Pemanasan: Ulasan Spiral</span></span></a>
+  <a href="#intro" data-s="intro"><span class="n">2</span><span>Introduction &amp; Real-World Connection<span class="tr">Pengantar &amp; Hubungan Dunia Nyata</span></span></a>
+  <a href="#prior" data-s="prior"><span class="n">3</span><span>Review of Prior Knowledge<span class="tr">Ulasan Pengetahuan Prasyarat</span></span></a>
+  <a href="#problem" data-s="problem"><span class="n">4</span><span>Problem Introduction<span class="tr">Pengenalan Masalah</span></span></a>
+  <a href="#guided" data-s="guided"><span class="n">5</span><span>Guided Practice<span class="tr">Latihan Terbimbing</span></span></a>
+  <a href="#independent" data-s="independent"><span class="n">6</span><span>Independent Practice<span class="tr">Latihan Mandiri</span></span></a>
+  <a href="#consolidation" data-s="consolidation"><span class="n">7</span><span>Consolidation &amp; Reflection<span class="tr">Penguatan &amp; Refleksi</span></span></a>
+  <div class="score">Score <span class="tri">· Skor</span><br><b id="scoreTxt">0 / 0</b><div class="bar"><i id="scoreBar"></i></div></div>
+</nav>
+<main id="main">
+
+<style>
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.qt{font-weight:600;margin:0 0 10px}
+.qt .num{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:9px;background:var(--coral);color:#fff;font-family:Lexend;font-size:14px;margin-right:8px}
+.qtype{font-size:12.5px;font-weight:700;color:var(--teal);background:var(--mint);padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;min-height:48px}
+.opt:hover{border-color:var(--teal)}
+.opt input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.opt.right{border-color:var(--ok);background:light-dark(#e8f7ef,#12301f)}.opt.wrong{border-color:var(--bad);background:light-dark(#fdeceb,#331816)}
+.blank{font:inherit;font-size:16px;width:96px;min-height:40px;padding:4px 8px;border:2px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);text-align:center;margin:0 4px}
+.blank.right{border-color:var(--ok)}.blank.wrong{border-color:var(--bad)}
+.tfrow{display:flex;gap:10px;flex-wrap:wrap}
+.tfb{min-height:48px;min-width:120px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.tfb.sel{border-color:var(--teal);background:var(--mint)}
+.qbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.chk,.rst{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--teal);color:#fff;font-weight:700}
+.rst{background:transparent;color:var(--mute);border:1.5px solid var(--line)}
+.fb{font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+details.sol{margin-top:12px;border:1.5px dashed var(--teal);border-radius:12px;padding:0 14px;background:light-dark(#f6fbfa,#102125)}
+details.sol>summary{cursor:pointer;font-weight:700;color:var(--teal);padding:12px 0;min-height:44px;list-style:none}
+details.sol>summary::before{content:"▸ ";}details.sol[open]>summary::before{content:"▾ "}
+details.sol[open]{padding-bottom:12px}
+.sortlist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sortlist li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);cursor:grab}
+.sortlist li .body{flex:1}
+.sortlist li.dragging{opacity:.4}
+.sortlist li.right{border-color:var(--ok)}.sortlist li.wrong{border-color:var(--bad)}
+.mv{width:40px;height:40px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:none}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 18px}
+.pcol{display:grid;gap:8px;align-content:start}
+.pi{padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink)}
+.pi.sel{border-color:var(--coral);box-shadow:0 0 0 3px #ff7a5f40}
+.pi .badge{flex:none;width:24px;height:24px;border-radius:50%;display:none;place-items:center;color:#fff;font-size:13px;font-weight:700}
+.pi.paired .badge{display:grid}
+.pi.right{border-color:var(--ok)}.pi.wrong{border-color:var(--bad)}
+.bank,.zone{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.bank{background:var(--bg);margin-bottom:10px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.zone{flex-direction:column;align-items:stretch;background:var(--mint)}
+.zone h5{margin:0 0 4px;font-family:Lexend;font-size:15px;color:var(--teal)}
+.zone.over{border-color:var(--coral)}
+.chip{padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--teal);cursor:grab;min-height:44px;display:flex;align-items:center;user-select:none}
+.chip.sel{border-color:var(--coral);box-shadow:0 0 0 3px #ff7a5f40}
+.chip.right{border-color:var(--ok)}.chip.wrong{border-color:var(--bad)}
+.hint{font-size:14.5px;color:var(--mute)}
+@media(max-width:600px){.pairs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pi{padding:8px;font-size:15px}}
+</style>
+
+<!-- ============ 1 WARM-UP ============ -->
+<section id="warmup">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 1 · Tahap 1</span>
+      <h2>Spiral Review Warm-up<span class="tr">Pemanasan: Ulasan Spiral</span></h2>
+      <p>Before we learn how to “undo” a function, let’s wake up the skills we will need: evaluating functions, composite functions, completing the square and one-one mappings.<span class="tr">Sebelum kita belajar cara “membatalkan” sebuah fungsi, mari kita bangunkan keterampilan yang akan kita perlukan: menghitung nilai fungsi, fungsi komposisi, melengkapkan kuadrat, dan pemetaan satu-satu.</span></p>
+      <p>Answer each question, press <b>Check</b>, then open the explanation.<span class="tr">Jawab setiap soal, tekan <b>Check</b>, lalu buka pembahasannya.</span></p>
+    </div>
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <rect x="20" y="40" width="260" height="130" rx="18" fill="#ffffff18"/>
+      <g font-family="Lexend" font-size="22" fill="#fff">
+        <text x="48" y="90">f(x)=2x+3</text><text x="48" y="140">(x−3)²−9</text>
+      </g>
+      <circle cx="245" cy="80" r="22" fill="#ff7a5f"/><path d="M235 80l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="245" cy="132" r="22" fill="#f2c15b"/><text x="238" y="140" font-family="Lexend" font-size="22" fill="#13252b">?</text>
+      <path d="M40 30 q20-20 40 0" stroke="#ff7a5f" stroke-width="4" fill="none"/><path d="M220 185 q20 15 40 0" stroke="#d9f1ea" stroke-width="4" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="q" data-type="radio" data-ans="b">
+    <p class="qt"><span class="num">W1</span>Given \(f(x)=2x+3\), find \(f(4)\).<span class="qtype">Multiple choice</span><span class="tr">Diketahui \(f(x)=2x+3\), tentukan \(f(4)\).</span></p>
+    <label class="opt"><input type="radio" name="w1" value="a"> \(8\)</label>
+    <label class="opt"><input type="radio" name="w1" value="b"> \(11\)</label>
+    <label class="opt"><input type="radio" name="w1" value="c"> \(14\)</label>
+    <label class="opt"><input type="radio" name="w1" value="d"> \(5\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>Replace every \(x\) with \(4\):<span class="tr">Ganti setiap \(x\) dengan \(4\):</span></p>
+      \[f(4)=2(4)+3=8+3=11\]
+    </details>
+  </div>
+
+  <div class="q" data-type="radio" data-ans="c">
+    <p class="qt"><span class="num">W2</span>Given \(f(x)=x+1\) and \(g(x)=2x\), find \(fg(3)\).<span class="qtype">Multiple choice</span><span class="tr">Diketahui \(f(x)=x+1\) dan \(g(x)=2x\), tentukan \(fg(3)\).</span></p>
+    <label class="opt"><input type="radio" name="w2" value="a"> \(8\)</label>
+    <label class="opt"><input type="radio" name="w2" value="b"> \(6\)</label>
+    <label class="opt"><input type="radio" name="w2" value="c"> \(7\)</label>
+    <label class="opt"><input type="radio" name="w2" value="d"> \(12\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>\(fg(3)\) means \(f(g(3))\): do \(g\) first, then \(f\).<span class="tr">\(fg(3)\) berarti \(f(g(3))\): kerjakan \(g\) dulu, lalu \(f\).</span></p>
+      \[g(3)=2(3)=6\qquad f(6)=6+1=7\]
+    </details>
+  </div>
+
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">W3</span>Complete the square.<span class="qtype">Fill in the blank</span><span class="tr">Lengkapkan kuadratnya.</span></p>
+    <p>\(x^2-6x+5=(x-\)<input class="blank" data-ans="3" aria-label="first blank">\()^2-\)<input class="blank" data-ans="4" aria-label="second blank"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>Half of the coefficient of \(x\) is \(-6\div 2=-3\). Square it: \((-3)^2=9\).<span class="tr">Setengah dari koefisien \(x\) adalah \(-6\div 2=-3\). Kuadratkan: \((-3)^2=9\).</span></p>
+      \[x^2-6x+5=(x-3)^2-9+5=(x-3)^2-4\]
+    </details>
+  </div>
+
+  <div class="q" data-type="tf" data-ans="F">
+    <p class="qt"><span class="num">W4</span>True or false: \(f(x)=x^2\) for \(x\in\mathbb{R}\) is a one-one function.<span class="qtype">True / False</span><span class="tr">Benar atau salah: \(f(x)=x^2\) untuk \(x\in\mathbb{R}\) adalah fungsi satu-satu.</span></p>
+    <div class="tfrow"><button class="tfb" data-v="T">True <span class="tri">· Benar</span></button><button class="tfb" data-v="F">False <span class="tri">· Salah</span></button></div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p><b>False.</b> Two different inputs give the same output, for example:<span class="tr"><b>Salah.</b> Dua input berbeda menghasilkan output yang sama, misalnya:</span></p>
+      \[f(2)=4\quad\text{and}\quad f(-2)=4\]
+      <p>So it is a <b>many-one</b> function.<span class="tr">Jadi fungsi ini adalah fungsi <b>banyak-satu</b>.</span></p>
+    </details>
+  </div>
+
+  <div class="q" data-type="radio" data-ans="a">
+    <p class="qt"><span class="num">W5</span>What is the range of \(f(x)=(x-1)^2+4\) for \(x\in\mathbb{R}\)?<span class="qtype">Multiple choice</span><span class="tr">Berapakah daerah hasil (range) dari \(f(x)=(x-1)^2+4\) untuk \(x\in\mathbb{R}\)?</span></p>
+    <label class="opt"><input type="radio" name="w5" value="a"> \(f(x)\ge 4\)</label>
+    <label class="opt"><input type="radio" name="w5" value="b"> \(f(x)\ge 1\)</label>
+    <label class="opt"><input type="radio" name="w5" value="c"> \(f(x)\le 4\)</label>
+    <label class="opt"><input type="radio" name="w5" value="d"> \(f(x)\in\mathbb{R}\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>A square is never negative: \((x-1)^2\ge 0\). Add 4 to both sides:<span class="tr">Bilangan kuadrat tidak pernah negatif: \((x-1)^2\ge 0\). Tambahkan 4 ke kedua ruas:</span></p>
+      \[(x-1)^2+4\ge 4\;\Rightarrow\; f(x)\ge 4\]
+      <p>The minimum value 4 happens at the vertex \((1,4)\).<span class="tr">Nilai minimum 4 terjadi di titik puncak \((1,4)\).</span></p>
+    </details>
+  </div>
+
+  <div class="q" data-type="check" data-ans="a,c">
+    <p class="qt"><span class="num">W6</span>Which of these functions (\(x\in\mathbb{R}\)) are one-one? Select <b>all</b> that apply.<span class="qtype">Checkbox</span><span class="tr">Manakah fungsi berikut (\(x\in\mathbb{R}\)) yang satu-satu? Pilih <b>semua</b> yang benar.</span></p>
+    <label class="opt"><input type="checkbox" value="a"> \(f(x)=3x-1\)</label>
+    <label class="opt"><input type="checkbox" value="b"> \(f(x)=x^2+2\)</label>
+    <label class="opt"><input type="checkbox" value="c"> \(f(x)=x^3\)</label>
+    <label class="opt"><input type="checkbox" value="d"> \(f(x)=(x-2)^2+1\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>Use the <b>horizontal line test</b>: a function is one-one if every horizontal line cuts its graph at most once.<span class="tr">Gunakan <b>uji garis horizontal</b>: suatu fungsi satu-satu jika setiap garis horizontal memotong grafiknya paling banyak sekali.</span></p>
+      <p>• \(3x-1\) is a straight line (always increasing) → one-one.<span class="tr">• \(3x-1\) adalah garis lurus (selalu naik) → satu-satu.</span></p>
+      <p>• \(x^3\) is always increasing → one-one.<span class="tr">• \(x^3\) selalu naik → satu-satu.</span></p>
+      <p>• \(x^2+2\) and \((x-2)^2+1\) are parabolas over all of \(\mathbb{R}\): e.g. \((1-2)^2+1=(3-2)^2+1=2\) → many-one.<span class="tr">• \(x^2+2\) dan \((x-2)^2+1\) adalah parabola pada seluruh \(\mathbb{R}\): misalnya \((1-2)^2+1=(3-2)^2+1=2\) → banyak-satu.</span></p>
+    </details>
+  </div>
+  <div class="pager"><button disabled>← Previous</button><button data-go="intro">Next: Introduction →</button></div>
+</section>
+
+<!-- ============ 2 INTRO ============ -->
+<section id="intro">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 2 · Tahap 2</span>
+      <h2>Introduction &amp; Real-World Connection<span class="tr">Pengantar &amp; Hubungan Dunia Nyata</span></h2>
+      <p>The <b>inverse of a function</b> \(f(x)\) is the function that <b>undoes</b> what \(f(x)\) has done.<span class="tr"><b>Invers dari suatu fungsi</b> \(f(x)\) adalah fungsi yang <b>membatalkan</b> apa yang telah dilakukan oleh \(f(x)\).</span></p>
+      <p>We write the inverse of \(f(x)\) as \(f^{-1}(x)\), read “f inverse of x”.<span class="tr">Kita menulis invers dari \(f(x)\) sebagai \(f^{-1}(x)\), dibaca “f invers dari x”.</span></p>
+    </div>
+    <svg viewBox="0 0 320 210" role="img" aria-label="Mapping diagram: f maps x to y, f inverse maps y back to x">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <ellipse cx="70" cy="110" rx="48" ry="70" fill="#d9f1ea" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="250" cy="110" rx="48" ry="70" fill="#ffd9cf" stroke="#fff" stroke-width="3"/>
+      <g font-family="Lexend" font-size="16" fill="#0e5a64" text-anchor="middle">
+        <text x="70" y="78">2</text><text x="70" y="115">5</text><text x="70" y="152">10</text>
+      </g>
+      <g font-family="Lexend" font-size="16" fill="#a83a22" text-anchor="middle">
+        <text x="250" y="78">5</text><text x="250" y="115">14</text><text x="250" y="152">29</text>
+      </g>
+      <path d="M100 40 Q160 0 220 40" stroke="#fff" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+      <path d="M220 182 Q160 222 100 182" stroke="#fff" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+      <text x="160" y="16" font-family="Lexend" font-size="16" fill="#fff" text-anchor="middle">f(x) = 3x − 1</text>
+      <text x="160" y="206" font-family="Lexend" font-size="16" fill="#fff" text-anchor="middle">f⁻¹(x) = (x + 1)/3</text>
+      <text x="70" y="196" font-family="Lexend" font-size="14" fill="#fff" text-anchor="middle">x</text><text x="250" y="196" font-family="Lexend" font-size="14" fill="#fff" text-anchor="middle">y</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">The “undo machine”<span class="tr">“Mesin pembatal”</span></h3>
+    <p>Think of \(f\) as a machine. You put a number in, it does some operations, and a new number comes out. The inverse machine \(f^{-1}\) does the <b>opposite operations in the reverse order</b>, so the original number comes back.<span class="tr">Bayangkan \(f\) sebagai sebuah mesin. Kamu memasukkan sebuah bilangan, mesin melakukan beberapa operasi, lalu keluar bilangan baru. Mesin invers \(f^{-1}\) melakukan <b>operasi kebalikannya dengan urutan terbalik</b>, sehingga bilangan semula kembali.</span></p>
+    <svg viewBox="0 0 760 170" style="width:100%;height:auto" role="img" aria-label="4 goes into f: times 3 then minus 1 gives 11; 11 goes into f inverse: plus 1 then divide by 3 gives 4">
+      <g font-family="Lexend" text-anchor="middle">
+        <circle cx="45" cy="60" r="30" fill="var(--mint)" stroke="var(--teal)" stroke-width="3"/><text x="45" y="68" font-size="24" fill="var(--teal)">4</text>
+        <rect x="110" y="25" width="120" height="70" rx="14" fill="var(--teal)"/><text x="170" y="56" font-size="20" fill="#fff">× 3</text><text x="170" y="82" font-size="13" fill="#d9f1ea">step 1</text>
+        <rect x="260" y="25" width="120" height="70" rx="14" fill="var(--teal)"/><text x="320" y="56" font-size="20" fill="#fff">− 1</text><text x="320" y="82" font-size="13" fill="#d9f1ea">step 2</text>
+        <circle cx="440" cy="60" r="30" fill="#ffd9cf" stroke="var(--coral)" stroke-width="3"/><text x="440" y="68" font-size="24" fill="#a83a22">11</text>
+        <rect x="500" y="25" width="110" height="70" rx="14" fill="var(--coral)"/><text x="555" y="56" font-size="20" fill="#fff">+ 1</text><text x="555" y="82" font-size="13" fill="#fff">undo 2</text>
+        <rect x="625" y="25" width="110" height="70" rx="14" fill="var(--coral)"/><text x="680" y="56" font-size="20" fill="#fff">÷ 3</text><text x="680" y="82" font-size="13" fill="#fff">undo 1</text>
+        <text x="245" y="130" font-size="16" fill="var(--teal)">f: multiply by 3, then subtract 1</text>
+        <text x="618" y="130" font-size="16" fill="var(--coral)">f⁻¹: add 1, then divide by 3 → 4</text>
+      </g>
+      <g stroke="var(--mute)" stroke-width="2.5"><path d="M76 60h30"/><path d="M231 60h26"/><path d="M381 60h26"/><path d="M471 60h26"/><path d="M611 60h12"/></g>
+    </svg>
+    <p class="hint">\(f(4)=3(4)-1=11\) and \(f^{-1}(11)=\dfrac{11+1}{3}=4\). The inverse brought us back to 4!<span class="tr">\(f(4)=3(4)-1=11\) dan \(f^{-1}(11)=\dfrac{11+1}{3}=4\). Invers membawa kita kembali ke 4!</span></p>
+  </div>
+
+  <h3>Inverses in real life<span class="tr">Invers dalam kehidupan nyata</span></h3>
+  <div class="grid2">
+    <div class="mini">
+      <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><rect x="24" y="6" width="12" height="38" rx="6" fill="none" stroke="var(--teal)" stroke-width="3"/><circle cx="30" cy="48" r="9" fill="var(--coral)"/><rect x="28" y="22" width="4" height="22" fill="var(--coral)"/></svg>
+      <h4>Temperature<span class="tr">Suhu</span></h4>
+      <p>Celsius to Fahrenheit: \(F=\tfrac{9}{5}C+32\). To go back we undo: subtract 32, then multiply by \(\tfrac59\).<span class="tr">Celsius ke Fahrenheit: \(F=\tfrac{9}{5}C+32\). Untuk kembali, kita batalkan: kurangi 32, lalu kalikan dengan \(\tfrac59\).</span></p>
+      \[C=\tfrac{5}{9}(F-32)\]
+      <p>\(30^\circ\text{C}\to\tfrac95(30)+32=86^\circ\text{F}\to\tfrac59(86-32)=30^\circ\text{C}\)</p>
+    </div>
+    <div class="mini">
+      <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><rect x="8" y="24" width="44" height="30" rx="5" fill="var(--teal)"/><path d="M18 24v-6a12 12 0 0 1 24 0v6" stroke="var(--coral)" stroke-width="4" fill="none"/><circle cx="30" cy="38" r="5" fill="#fff"/></svg>
+      <h4>Secret codes<span class="tr">Kode rahasia</span></h4>
+      <p>A spy encodes each letter number \(n\) with \(E(n)=2n+5\). The receiver decodes with the inverse \(D(n)=\dfrac{n-5}{2}\).<span class="tr">Seorang mata-mata mengkodekan setiap nomor huruf \(n\) dengan \(E(n)=2n+5\). Penerima menguraikan kodenya dengan invers \(D(n)=\dfrac{n-5}{2}\).</span></p>
+      <p>Letter C is \(3\): \(E(3)=11\), and \(D(11)=3\) ✔<span class="tr">Huruf C adalah \(3\): \(E(3)=11\), dan \(D(11)=3\) ✔</span></p>
+    </div>
+    <div class="mini">
+      <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><rect x="10" y="20" width="40" height="32" rx="4" fill="var(--coral)"/><rect x="27" y="20" width="6" height="32" fill="#fff"/><path d="M30 20c-8-12-18-6-10 0M30 20c8-12 18-6 10 0" stroke="var(--teal)" stroke-width="4" fill="none"/></svg>
+      <h4>Wrapping a present<span class="tr">Membungkus kado</span></h4>
+      <p>Wrap: put the gift in a box, then wrap with paper. Unwrap: remove the paper <b>first</b>, then open the box. The undo steps come in <b>reverse order</b>.<span class="tr">Membungkus: masukkan kado ke kotak, lalu bungkus dengan kertas. Membuka: lepas kertas <b>dulu</b>, lalu buka kotaknya. Langkah pembatalan berlangsung dalam <b>urutan terbalik</b>.</span></p>
+    </div>
+    <div class="mini">
+      <svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="var(--teal)" stroke-width="4"/><path d="M30 14v16l10 8" stroke="var(--coral)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <h4>When there is NO inverse<span class="tr">Ketika TIDAK ada invers</span></h4>
+      <p>A function that gives each student’s birth month cannot be undone: if the output is “May”, we cannot know <b>which</b> student it was, because many students share May.<span class="tr">Fungsi yang memberi bulan lahir setiap siswa tidak bisa dibatalkan: jika outputnya “Mei”, kita tidak tahu siswa <b>yang mana</b>, karena banyak siswa lahir di bulan Mei.</span></p>
+    </div>
+  </div>
+
+  <div class="card key" style="margin-top:18px">
+    <h4>KEY POINT 2.3<span class="tr">POIN KUNCI 2.3</span></h4>
+    \[ff^{-1}(x)=f^{-1}f(x)=x\]
+    <p>The domain of \(f^{-1}(x)\) is the range of \(f(x)\).<span class="tr">Daerah asal (domain) \(f^{-1}(x)\) adalah daerah hasil (range) \(f(x)\).</span></p>
+    <p>The range of \(f^{-1}(x)\) is the domain of \(f(x)\).<span class="tr">Daerah hasil (range) \(f^{-1}(x)\) adalah daerah asal (domain) \(f(x)\).</span></p>
+  </div>
+  <div class="card key">
+    <h4>KEY POINT 2.4<span class="tr">POIN KUNCI 2.4</span></h4>
+    <p>An inverse function \(f^{-1}(x)\) exists if, and only if, the function \(f(x)\) is a <b>one-one</b> mapping.<span class="tr">Fungsi invers \(f^{-1}(x)\) ada jika, dan hanya jika, fungsi \(f(x)\) merupakan pemetaan <b>satu-satu</b>.</span></p>
+  </div>
+  <div class="card note">
+    <h4>⚠ Careful with the notation<span class="tr">⚠ Hati-hati dengan notasinya</span></h4>
+    <p>The “\(-1\)” in \(f^{-1}(x)\) is <b>not</b> a power. In general:<span class="tr">“\(-1\)” pada \(f^{-1}(x)\) <b>bukan</b> pangkat. Secara umum:</span></p>
+    \[f^{-1}(x)\ne\frac{1}{f(x)}\]
+    <p>Example: if \(f(x)=3x-1\), then \(f^{-1}(x)=\dfrac{x+1}{3}\), but \(\dfrac{1}{f(x)}=\dfrac{1}{3x-1}\). These are different.<span class="tr">Contoh: jika \(f(x)=3x-1\), maka \(f^{-1}(x)=\dfrac{x+1}{3}\), tetapi \(\dfrac{1}{f(x)}=\dfrac{1}{3x-1}\). Keduanya berbeda.</span></p>
+  </div>
+
+  <div class="q" data-type="radio" data-ans="c">
+    <p class="qt"><span class="num">I1</span>Quick check: a function \(f\) multiplies by 4 and then adds 9. What does \(f^{-1}\) do?<span class="qtype">Multiple choice</span><span class="tr">Cek cepat: fungsi \(f\) mengalikan dengan 4 lalu menambah 9. Apa yang dilakukan \(f^{-1}\)?</span></p>
+    <label class="opt"><input type="radio" name="i1" value="a"> Divide by 4, then subtract 9 <span class="tri">· Bagi 4, lalu kurangi 9</span></label>
+    <label class="opt"><input type="radio" name="i1" value="b"> Subtract 4, then divide by 9 <span class="tri">· Kurangi 4, lalu bagi 9</span></label>
+    <label class="opt"><input type="radio" name="i1" value="c"> Subtract 9, then divide by 4 <span class="tri">· Kurangi 9, lalu bagi 4</span></label>
+    <label class="opt"><input type="radio" name="i1" value="d"> Multiply by 9, then add 4 <span class="tri">· Kali 9, lalu tambah 4</span></label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>Undo the <b>last</b> operation first: “add 9” is undone by “subtract 9”; then “multiply by 4” is undone by “divide by 4”.<span class="tr">Batalkan operasi <b>terakhir</b> lebih dulu: “tambah 9” dibatalkan oleh “kurangi 9”; lalu “kali 4” dibatalkan oleh “bagi 4”.</span></p>
+      \[f(x)=4x+9\quad\Rightarrow\quad f^{-1}(x)=\frac{x-9}{4}\]
+    </details>
+  </div>
+  <div class="pager"><button data-go="warmup">← Warm-up</button><button data-go="prior">Next: Prior Knowledge →</button></div>
+</section>
+
+<!-- ============ 3 PRIOR KNOWLEDGE ============ -->
+<section id="prior">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 3 · Tahap 3</span>
+      <h2>Review of Prior Knowledge<span class="tr">Ulasan Pengetahuan Prasyarat</span></h2>
+      <p>Finding inverses uses five tools you already know. Let’s sharpen each one.<span class="tr">Mencari invers menggunakan lima alat yang sudah kamu ketahui. Mari kita asah satu per satu.</span></p>
+    </div>
+    <svg viewBox="0 0 300 180" aria-hidden="true"><g font-family="Lexend" font-size="15" fill="#13252b">
+      <rect x="10" y="12" width="130" height="44" rx="10" fill="#d9f1ea"/><text x="75" y="40" text-anchor="middle">Domain/Range</text>
+      <rect x="160" y="12" width="130" height="44" rx="10" fill="#ffd9cf"/><text x="225" y="40" text-anchor="middle">One-one?</text>
+      <rect x="10" y="68" width="130" height="44" rx="10" fill="#f2c15b"/><text x="75" y="96" text-anchor="middle">(x−a)²+b</text>
+      <rect x="160" y="68" width="130" height="44" rx="10" fill="#d9f1ea"/><text x="225" y="96" text-anchor="middle">Make y subject</text>
+      <rect x="85" y="124" width="130" height="44" rx="10" fill="#ffd9cf"/><text x="150" y="152" text-anchor="middle">fg(x)</text></g></svg>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">A. Domain and range<span class="tr">A. Daerah asal dan daerah hasil</span></h3>
+    <p>The <b>domain</b> is the set of input values \(x\). The <b>range</b> is the set of output values \(f(x)\).<span class="tr"><b>Domain (daerah asal)</b> adalah himpunan nilai input \(x\). <b>Range (daerah hasil)</b> adalah himpunan nilai output \(f(x)\).</span></p>
+    <p>For a quadratic in the form \(a(x-h)^2+k\), the vertex is \((h,k)\). If \(a>0\) the minimum value is \(k\); if \(a\lt 0\) the maximum value is \(k\).<span class="tr">Untuk fungsi kuadrat berbentuk \(a(x-h)^2+k\), titik puncaknya \((h,k)\). Jika \(a>0\) nilai minimumnya \(k\); jika \(a\lt 0\) nilai maksimumnya \(k\).</span></p>
+    <p>When the domain is <b>restricted</b>, find the range by checking the vertex and the end points.<span class="tr">Ketika domainnya <b>dibatasi</b>, cari range dengan memeriksa titik puncak dan titik-titik ujung.</span></p>
+    <div class="mini"><b>Example · Contoh:</b> \(f(x)=5-(x-2)^2,\;2\le x\le 6\)
+      \[f(2)=5-0=5\;(\text{maximum}),\qquad f(6)=5-4^2=-11\]
+      <p>So the range is \(-11\le f(x)\le 5\).<span class="tr">Jadi range-nya \(-11\le f(x)\le 5\).</span></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">B. Types of mapping and the horizontal line test<span class="tr">B. Jenis pemetaan dan uji garis horizontal</span></h3>
+    <div class="grid2">
+      <div>
+        <div class="fig"><svg id="plotOne" viewBox="0 0 300 240"></svg></div>
+        <p><b>One-one</b>: each output comes from exactly one input. Every horizontal line meets the graph <b>at most once</b>. ✔ Has an inverse.<span class="tr"><b>Satu-satu</b>: setiap output berasal dari tepat satu input. Setiap garis horizontal memotong grafik <b>paling banyak sekali</b>. ✔ Memiliki invers.</span></p>
+      </div>
+      <div>
+        <div class="fig"><svg id="plotMany" viewBox="0 0 300 240"></svg></div>
+        <p><b>Many-one</b>: two (or more) inputs give the same output. Some horizontal line meets the graph <b>twice</b>. ✘ No inverse.<span class="tr"><b>Banyak-satu</b>: dua (atau lebih) input memberi output yang sama. Ada garis horizontal yang memotong grafik <b>dua kali</b>. ✘ Tidak memiliki invers.</span></p>
+      </div>
+    </div>
+    <p class="note card" style="margin:10px 0 0">Tip: a many-one quadratic can be made one-one by <b>restricting its domain</b> to one side of the vertex, e.g. \(x\ge h\).<span class="tr">Tips: fungsi kuadrat banyak-satu dapat dibuat satu-satu dengan <b>membatasi domainnya</b> pada satu sisi titik puncak, misalnya \(x\ge h\).</span></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">C. Completing the square<span class="tr">C. Melengkapkan kuadrat</span></h3>
+    \[x^2+bx+c=\left(x+\frac b2\right)^2-\left(\frac b2\right)^2+c\]
+    <p>If the coefficient of \(x^2\) is not 1, factor it out first.<span class="tr">Jika koefisien \(x^2\) bukan 1, faktorkan dulu.</span></p>
+    <div class="grid2">
+      <div class="mini">\[\begin{aligned}x^2+4x&=(x+2)^2-4\end{aligned}\]</div>
+      <div class="mini">\[\begin{aligned}2x^2-8x+10&=2(x^2-4x)+10\\&=2\left[(x-2)^2-4\right]+10\\&=2(x-2)^2+2\end{aligned}\]</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">D. Making \(y\) the subject<span class="tr">D. Menjadikan \(y\) sebagai subjek</span></h3>
+    <p>To undo each operation, use its opposite:<span class="tr">Untuk membatalkan setiap operasi, gunakan kebalikannya:</span></p>
+    <div class="scroll"><table class="t">
+      <tr><th>Operation on \(y\)<span class="tr">Operasi pada \(y\)</span></th><th>Undo with<span class="tr">Batalkan dengan</span></th></tr>
+      <tr><td>\(+a\) / \(-a\)</td><td>\(-a\) / \(+a\)</td></tr>
+      <tr><td>\(\times a\) / \(\div a\)</td><td>\(\div a\) / \(\times a\)</td></tr>
+      <tr><td>square \((\;)^2\)</td><td>square root \(\sqrt{\;}\) (choose the sign using the domain)<span class="tr">akar kuadrat \(\sqrt{\;}\) (pilih tanda dengan melihat domain)</span></td></tr>
+      <tr><td>square root \(\sqrt{\;}\)</td><td>square both sides<span class="tr">kuadratkan kedua ruas</span></td></tr>
+      <tr><td>cube \((\;)^3\)</td><td>cube root \(\sqrt[3]{\;}\)</td></tr>
+      <tr><td>\(y\) in a fraction <span class="tri">· \(y\) dalam pecahan</span></td><td>multiply out, collect \(y\) terms, factorise \(y\)<span class="tr">kalikan silang, kumpulkan suku \(y\), faktorkan \(y\)</span></td></tr>
+    </table></div>
+    <div class="mini" style="margin-top:12px"><b>Example · Contoh:</b> make \(y\) the subject of \(x=\dfrac{y+7}{y+2}\).
+      \[\begin{aligned}x(y+2)&=y+7\\xy+2x&=y+7\\xy-y&=7-2x\\y(x-1)&=7-2x\\y&=\frac{7-2x}{x-1}\end{aligned}\]
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">E. Composite functions<span class="tr">E. Fungsi komposisi</span></h3>
+    <p>\(fg(x)=f\big(g(x)\big)\): apply \(g\) first, then \(f\).<span class="tr">\(fg(x)=f\big(g(x)\big)\): terapkan \(g\) dulu, lalu \(f\).</span></p>
+    <div class="mini">If \(f(x)=3x-5\) and \(g(x)=4-2x\):
+      \[fg(x)=3(4-2x)-5=12-6x-5=7-6x\]
+    </div>
+  </div>
+
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">P1</span>Write \(2x^2+12x-14\) in the form \(a(x+b)^2+c\).<span class="qtype">Fill in the blank</span><span class="tr">Tulis \(2x^2+12x-14\) dalam bentuk \(a(x+b)^2+c\).</span></p>
+    <p>\(a=\)<input class="blank" data-ans="2"> \(b=\)<input class="blank" data-ans="3"> \(c=\)<input class="blank" data-ans="-32"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      \[\begin{aligned}2x^2+12x-14&=2(x^2+6x)-14\\&=2\left[(x+3)^2-9\right]-14\\&=2(x+3)^2-18-14\\&=2(x+3)^2-32\end{aligned}\]
+      <p>So \(a=2,\;b=3,\;c=-32\).<span class="tr">Jadi \(a=2,\;b=3,\;c=-32\).</span></p>
+    </details>
+  </div>
+  <div class="q" data-type="radio" data-ans="b">
+    <p class="qt"><span class="num">P2</span>Make \(y\) the subject: \(x=\sqrt{y+2}-7\).<span class="qtype">Multiple choice</span><span class="tr">Jadikan \(y\) subjek: \(x=\sqrt{y+2}-7\).</span></p>
+    <label class="opt"><input type="radio" name="p2" value="a"> \(y=(x-7)^2+2\)</label>
+    <label class="opt"><input type="radio" name="p2" value="b"> \(y=(x+7)^2-2\)</label>
+    <label class="opt"><input type="radio" name="p2" value="c"> \(y=x^2+49-2\)</label>
+    <label class="opt"><input type="radio" name="p2" value="d"> \(y=\sqrt{x+7}-2\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      \[\begin{aligned}x+7&=\sqrt{y+2}&&\text{(add 7)}\\(x+7)^2&=y+2&&\text{(square both sides)}\\y&=(x+7)^2-2&&\text{(subtract 2)}\end{aligned}\]
+      <p>Note: \((x+7)^2\ne x^2+49\). Option C forgot the middle term \(14x\).<span class="tr">Catatan: \((x+7)^2\ne x^2+49\). Pilihan C lupa suku tengah \(14x\).</span></p>
+    </details>
+  </div>
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">P3</span>For \(f(x)=x^2-10x\), \(x\ge5\): the vertex is \((5,\,-25)\). Find the range.<span class="qtype">Fill in the blank</span><span class="tr">Untuk \(f(x)=x^2-10x\), \(x\ge5\): titik puncaknya \((5,\,-25)\). Tentukan range-nya.</span></p>
+    <p>\(f(x)\ge\)<input class="blank" data-ans="-25"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      \[x^2-10x=(x-5)^2-25\]
+      <p>The domain starts at the vertex \(x=5\) and the graph goes up from there, so the smallest output is \(-25\): range \(f(x)\ge-25\).<span class="tr">Domain dimulai di titik puncak \(x=5\) dan grafik naik dari situ, jadi output terkecil adalah \(-25\): range \(f(x)\ge-25\).</span></p>
+    </details>
+  </div>
+  <div class="pager"><button data-go="intro">← Introduction</button><button data-go="problem">Next: Problem Introduction →</button></div>
+</section>
+
+<!-- ============ 4 PROBLEM INTRODUCTION ============ -->
+<section id="problem">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 4 · Tahap 4</span>
+      <h2>Problem Introduction<span class="tr">Pengenalan Masalah</span></h2>
+      <p>How do we actually <b>find</b> \(f^{-1}(x)\)? If \(y=f^{-1}(x)\), then \(f(y)=f\big(f^{-1}(x)\big)=x\). So we write \(x=f(y)\) and rearrange to get \(y=\dots\). The right-hand side is \(f^{-1}(x)\).<span class="tr">Bagaimana cara <b>mencari</b> \(f^{-1}(x)\)? Jika \(y=f^{-1}(x)\), maka \(f(y)=f\big(f^{-1}(x)\big)=x\). Jadi kita tulis \(x=f(y)\) lalu susun ulang menjadi \(y=\dots\). Ruas kanannya adalah \(f^{-1}(x)\).</span></p>
+    </div>
+    <svg viewBox="0 0 300 190" aria-hidden="true"><g font-family="Lexend" fill="#fff">
+      <rect x="10" y="10" width="280" height="50" rx="12" fill="#ffffff22"/><circle cx="36" cy="35" r="16" fill="#ff7a5f"/><text x="36" y="41" text-anchor="middle" font-size="16">1</text><text x="62" y="41" font-size="17">Write y = f(x)</text>
+      <rect x="10" y="70" width="280" height="50" rx="12" fill="#ffffff22"/><circle cx="36" cy="95" r="16" fill="#ff7a5f"/><text x="36" y="101" text-anchor="middle" font-size="16">2</text><text x="62" y="101" font-size="17">Swap x ⇄ y</text>
+      <rect x="10" y="130" width="280" height="50" rx="12" fill="#ffffff22"/><circle cx="36" cy="155" r="16" fill="#ff7a5f"/><text x="36" y="161" text-anchor="middle" font-size="16">3</text><text x="62" y="161" font-size="17">Make y the subject</text></g></svg>
+  </div>
+
+  <div class="card ex">
+    <h4>The three-step method · Example: \(f(x)=3x-1\)<span class="tr">Metode tiga langkah · Contoh: \(f(x)=3x-1\)</span></h4>
+    <div class="stepper">
+      <div class="step"><span class="sn">1</span><div>Write the function as \(y=\dots\)<span class="tr">Tulis fungsinya sebagai \(y=\dots\)</span>\[y=3x-1\]</div></div>
+      <div class="step"><span class="sn">2</span><div>Interchange the \(x\) and \(y\) variables.<span class="tr">Tukar variabel \(x\) dan \(y\).</span>\[x=3y-1\]</div></div>
+      <div class="step"><span class="sn">3</span><div>Rearrange to make \(y\) the subject.<span class="tr">Susun ulang untuk menjadikan \(y\) subjek.</span>\[x+1=3y\;\Rightarrow\;y=\frac{x+1}{3}\]</div></div>
+    </div>
+    <p>Hence, if \(f(x)=3x-1\), then \(f^{-1}(x)=\dfrac{x+1}{3}\).<span class="tr">Jadi, jika \(f(x)=3x-1\), maka \(f^{-1}(x)=\dfrac{x+1}{3}\).</span></p>
+    <p><b>Check · Cek:</b> \(ff^{-1}(x)=3\left(\dfrac{x+1}{3}\right)-1=x+1-1=x\) ✔<span class="tr">Selalu cek jawabanmu dengan Poin Kunci 2.3: hasilnya harus \(x\).</span></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Self-inverse functions<span class="tr">Fungsi invers diri (self-inverse)</span></h3>
+    <p>If \(f\) and \(f^{-1}\) are the <b>same</b> function, then \(f\) is called a <b>self-inverse function</b>.<span class="tr">Jika \(f\) dan \(f^{-1}\) adalah fungsi yang <b>sama</b>, maka \(f\) disebut <b>fungsi invers diri</b>.</span></p>
+    <p>Example: \(f(x)=\dfrac1x\) for \(x\ne0\). Swap: \(x=\dfrac1y\Rightarrow y=\dfrac1x\). So \(f^{-1}(x)=\dfrac1x=f(x)\).<span class="tr">Contoh: \(f(x)=\dfrac1x\) untuk \(x\ne0\). Tukar: \(x=\dfrac1y\Rightarrow y=\dfrac1x\). Jadi \(f^{-1}(x)=\dfrac1x=f(x)\).</span></p>
+    <p class="hint">Useful fact: any function of the form \(f(x)=\dfrac{ax+b}{cx-a}\) is self-inverse (the coefficient of \(x\) on top is the negative of the constant at the bottom).<span class="tr">Fakta berguna: setiap fungsi berbentuk \(f(x)=\dfrac{ax+b}{cx-a}\) adalah invers diri (koefisien \(x\) di pembilang sama dengan lawan konstanta di penyebut).</span></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">The graphs of \(f\) and \(f^{-1}\): a mirror in \(y=x\)<span class="tr">Grafik \(f\) dan \(f^{-1}\): cermin pada \(y=x\)</span></h3>
+    <p>Swapping \(x\) and \(y\) turns every point \((a,b)\) on \(f\) into \((b,a)\) on \(f^{-1}\). So the graph of \(f^{-1}\) is the <b>reflection</b> of the graph of \(f\) in the line \(y=x\). Choose a function:<span class="tr">Menukar \(x\) dan \(y\) mengubah setiap titik \((a,b)\) pada \(f\) menjadi \((b,a)\) pada \(f^{-1}\). Jadi grafik \(f^{-1}\) adalah <b>pencerminan</b> grafik \(f\) terhadap garis \(y=x\). Pilih sebuah fungsi:</span></p>
+    <div class="tfrow" id="mirBtns">
+      <button class="tfb sel" data-m="0">\(3x-1\)</button>
+      <button class="tfb" data-m="1">\((x-2)^2+1,\;x\ge2\)</button>
+      <button class="tfb" data-m="2">\(\sqrt{x+2}-1,\;x\ge-2\)</button>
+      <button class="tfb" data-m="3">\(\frac{x^3}{8}+1\)</button>
+    </div>
+    <div class="fig" style="max-width:460px"><svg id="plotMirror" viewBox="0 0 300 300"></svg></div>
+    <div class="leg"><span><i style="background:var(--teal)"></i>\(y=f(x)\)</span><span><i style="background:var(--coral)"></i>\(y=f^{-1}(x)\)</span><span><i style="background:var(--mute)"></i>\(y=x\)</span></div>
+    <p id="mirTxt" style="text-align:center"></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">EXPLORE 2.2<span class="tr">EKSPLORASI 2.2</span></h3>
+    <p>The diagram shows \(f(x)=(x-2)^2+1\) for \(x\in\mathbb{R}\). Discuss each question, then open the answer.<span class="tr">Diagram menunjukkan \(f(x)=(x-2)^2+1\) untuk \(x\in\mathbb{R}\). Diskusikan setiap pertanyaan, lalu buka jawabannya.</span></p>
+    <div class="fig" style="max-width:380px"><svg id="plotExplore" viewBox="0 0 300 240"></svg></div>
+    <details class="sol"><summary>1. What type of mapping is this function? <span class="tri">· Pemetaan jenis apa fungsi ini?</span></summary><p><b>Many-one</b>, e.g. \(f(1)=f(3)=2\).<span class="tr"><b>Banyak-satu</b>, misalnya \(f(1)=f(3)=2\).</span></p></details>
+    <details class="sol"><summary>2. Coordinates of the vertex? <span class="tri">· Koordinat titik puncak?</span></summary><p>From \((x-2)^2+1\): vertex \((2,\,1)\).<span class="tr">Dari \((x-2)^2+1\): titik puncak \((2,\,1)\).</span></p></details>
+    <details class="sol"><summary>3. Domain of the function? <span class="tri">· Domain fungsi?</span></summary><p>\(x\in\mathbb{R}\) (all real numbers).<span class="tr">\(x\in\mathbb{R}\) (semua bilangan real).</span></p></details>
+    <details class="sol"><summary>4. Range of the function? <span class="tri">· Range fungsi?</span></summary><p>\(f(x)\ge1\), because \((x-2)^2\ge0\).<span class="tr">\(f(x)\ge1\), karena \((x-2)^2\ge0\).</span></p></details>
+    <details class="sol"><summary>5. Does this function have an inverse? <span class="tri">· Apakah fungsi ini punya invers?</span></summary><p><b>No</b>, because it is not one-one (Key Point 2.4).<span class="tr"><b>Tidak</b>, karena fungsi ini tidak satu-satu (Poin Kunci 2.4).</span></p></details>
+    <details class="sol"><summary>6. How could you change the domain so that it has an inverse? <span class="tri">· Bagaimana mengubah domain agar punya invers?</span></summary>
+      <p>Restrict the domain to one side of the vertex, e.g. \(x\ge2\). Then:<span class="tr">Batasi domain pada satu sisi titik puncak, misalnya \(x\ge2\). Maka:</span></p>
+      \[\begin{aligned}x&=(y-2)^2+1\\(y-2)^2&=x-1\\y-2&=\sqrt{x-1}\quad(\text{positive root because }y\ge2)\\f^{-1}(x)&=2+\sqrt{x-1},\quad x\ge1\end{aligned}\]
+      <p>(Choosing \(x\le2\) instead gives \(f^{-1}(x)=2-\sqrt{x-1}\).)<span class="tr">(Jika memilih \(x\le2\), diperoleh \(f^{-1}(x)=2-\sqrt{x-1}\).)</span></p>
+    </details>
+  </div>
+
+  <div class="card ex">
+    <h4>WORKED EXAMPLE 2.7<span class="tr">CONTOH SOAL 2.7</span></h4>
+    <p>\(f(x)=\sqrt{x+2}-7\) for \(x\in\mathbb{R},\;x\ge-2\).</p>
+    <p><b>a</b> Find an expression for \(f^{-1}(x)\). &nbsp; <b>b</b> Solve the equation \(f^{-1}(x)=f(62)\).<span class="tr"><b>a</b> Tentukan rumus \(f^{-1}(x)\). &nbsp; <b>b</b> Selesaikan persamaan \(f^{-1}(x)=f(62)\).</span></p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>Write the function as \(y=\dots\)<span class="tr">Tulis sebagai \(y=\dots\)</span>\[y=\sqrt{x+2}-7\]</div></div>
+      <div class="step"><span class="sn">2</span><div>Interchange \(x\) and \(y\).<span class="tr">Tukar \(x\) dan \(y\).</span>\[x=\sqrt{y+2}-7\]</div></div>
+      <div class="step"><span class="sn">3</span><div>Make \(y\) the subject.<span class="tr">Jadikan \(y\) subjek.</span>\[\begin{aligned}x+7&=\sqrt{y+2}\\(x+7)^2&=y+2\\y&=(x+7)^2-2\end{aligned}\]So \(f^{-1}(x)=(x+7)^2-2\).</div></div>
+      <div class="step"><span class="sn">b</span><div>Find \(f(62)\) first.<span class="tr">Cari \(f(62)\) dulu.</span>\[f(62)=\sqrt{62+2}-7=\sqrt{64}-7=8-7=1\]</div></div>
+      <div class="step"><span class="sn">b</span><div>Solve \(f^{-1}(x)=1\).<span class="tr">Selesaikan \(f^{-1}(x)=1\).</span>\[\begin{aligned}(x+7)^2-2&=1\\(x+7)^2&=3\\x+7&=\pm\sqrt3\\x&=-7-\sqrt3\;\text{ or }\;x=-7+\sqrt3\end{aligned}\]</div></div>
+      <div class="step"><span class="sn">!</span><div>Check the domain of \(f^{-1}\). The range of \(f\) is \(f(x)\ge-7\) (since \(\sqrt{x+2}\ge0\)), so the domain of \(f^{-1}\) is \(x\ge-7\).<span class="tr">Periksa domain \(f^{-1}\). Range \(f\) adalah \(f(x)\ge-7\) (karena \(\sqrt{x+2}\ge0\)), jadi domain \(f^{-1}\) adalah \(x\ge-7\).</span>\[-7-\sqrt3\approx-8.73\lt -7\;(\text{reject}),\qquad -7+\sqrt3\approx-5.27\ge-7\;✔\]Hence the only solution is \(x=-7+\sqrt3\).<span class="tr">Jadi satu-satunya solusi adalah \(x=-7+\sqrt3\).</span></div></div>
+    </div>
+  </div>
+
+  <div class="card ex">
+    <h4>WORKED EXAMPLE 2.8<span class="tr">CONTOH SOAL 2.8</span></h4>
+    <p>\(f(x)=5-(x-2)^2\) for \(x\in\mathbb{R},\;k\le x\le6\).</p>
+    <p><b>a</b> State the smallest value of \(k\) for which \(f\) has an inverse. <b>b</b> For this value of \(k\), find \(f^{-1}(x)\) and state its domain and range.<span class="tr"><b>a</b> Nyatakan nilai \(k\) terkecil agar \(f\) memiliki invers. <b>b</b> Untuk nilai \(k\) tersebut, tentukan \(f^{-1}(x)\) serta domain dan range-nya.</span></p>
+    <div class="fig" style="max-width:360px"><svg id="plotWE28" viewBox="0 0 300 260"></svg></div>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">a</span><div>The vertex of \(y=5-(x-2)^2\) is \((2,5)\). When \(x=6\), \(y=5-4^2=-11\). For an inverse, \(f\) must be one-one, so the domain must not go past the vertex.<span class="tr">Titik puncak \(y=5-(x-2)^2\) adalah \((2,5)\). Saat \(x=6\), \(y=5-4^2=-11\). Agar punya invers, \(f\) harus satu-satu, jadi domain tidak boleh melewati titik puncak.</span>\[k=2\]</div></div>
+      <div class="step"><span class="sn">1</span><div>\[y=5-(x-2)^2\]</div></div>
+      <div class="step"><span class="sn">2</span><div>\[x=5-(y-2)^2\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[\begin{aligned}(y-2)^2&=5-x\\y-2&=\sqrt{5-x}\quad(\text{positive, since }y\ge2)\\y&=2+\sqrt{5-x}\end{aligned}\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=2+\sqrt{5-x}\).<br>Domain of \(f^{-1}\) = range of \(f\): \(-11\le x\le5\).<br>Range of \(f^{-1}\) = domain of \(f\): \(2\le f^{-1}(x)\le6\).<span class="tr">Domain \(f^{-1}\) = range \(f\): \(-11\le x\le5\). Range \(f^{-1}\) = domain \(f\): \(2\le f^{-1}(x)\le6\).</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Inverse of a composite function<span class="tr">Invers dari fungsi komposisi</span></h3>
+    <p>To undo “do \(g\), then \(f\)”, you must undo \(f\) first, then undo \(g\) (like taking off shoes before socks):<span class="tr">Untuk membatalkan “lakukan \(g\), lalu \(f\)”, kamu harus membatalkan \(f\) dulu, lalu \(g\) (seperti melepas sepatu sebelum kaus kaki):</span></p>
+    \[(fg)^{-1}(x)=g^{-1}f^{-1}(x)\]
+  </div>
+
+  <div class="card key">
+    <h4>Formula summary<span class="tr">Ringkasan rumus</span></h4>
+    <div class="scroll"><table class="t">
+      <tr><th>Rule<span class="tr">Aturan</span></th><th>Formula<span class="tr">Rumus</span></th></tr>
+      <tr><td>Inverse undoes the function<span class="tr">Invers membatalkan fungsi</span></td><td>\(ff^{-1}(x)=f^{-1}f(x)=x\)</td></tr>
+      <tr><td>Domain/range swap<span class="tr">Pertukaran domain/range</span></td><td>\(D_{f^{-1}}=R_f,\quad R_{f^{-1}}=D_f\)</td></tr>
+      <tr><td>Existence<span class="tr">Syarat ada</span></td><td>\(f^{-1}\) exists \(\iff f\) is one-one</td></tr>
+      <tr><td>Linear<span class="tr">Linear</span></td><td>\(f(x)=ax+b\Rightarrow f^{-1}(x)=\dfrac{x-b}{a}\)</td></tr>
+      <tr><td>Restricted quadratic<span class="tr">Kuadrat terbatas</span></td><td>\(f(x)=a(x-h)^2+k,\;x\ge h\Rightarrow f^{-1}(x)=h+\sqrt{\dfrac{x-k}{a}}\)</td></tr>
+      <tr><td>Graph<span class="tr">Grafik</span></td><td>reflection of \(y=f(x)\) in \(y=x\)</td></tr>
+      <tr><td>Composite<span class="tr">Komposisi</span></td><td>\((fg)^{-1}=g^{-1}f^{-1}\)</td></tr>
+      <tr><td>Self-inverse<span class="tr">Invers diri</span></td><td>\(f^{-1}(x)=f(x)\), e.g. \(\dfrac1x,\;\dfrac{ax+b}{cx-a}\)</td></tr>
+    </table></div>
+  </div>
+  <div class="pager"><button data-go="prior">← Prior Knowledge</button><button data-go="guided">Next: Guided Practice →</button></div>
+</section>
+
+<!-- ============ 5 GUIDED PRACTICE ============ -->
+<section id="guided">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 5 · Tahap 5</span>
+      <h2>Guided Practice<span class="tr">Latihan Terbimbing</span></h2>
+      <p>Each example matches a type of question in the exercise. Try it yourself first, then press <b>Next step</b> to compare one step at a time.<span class="tr">Setiap contoh sesuai dengan satu tipe soal di latihan. Coba kerjakan sendiri dulu, lalu tekan <b>Next step</b> untuk membandingkan langkah demi langkah.</span></p>
+    </div>
+    <svg viewBox="0 0 300 180" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M20 160h260" stroke="#ffffff55" stroke-width="2"/><path d="M40 160v-30h50v-30h50v-30h50v-30h50" stroke="#fff" stroke-width="5"/></g><circle cx="240" cy="30" r="16" fill="#ff7a5f"/><path d="M233 30l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/><g font-family="Lexend" font-size="14" fill="#d9f1ea"><text x="48" y="150">1</text><text x="98" y="120">2</text><text x="148" y="90">3</text><text x="198" y="60">4</text></g></svg>
+  </div>
+
+  <!-- G1 -->
+  <div class="card ex">
+    <h4>Example 1 · Linear function <span class="tri">· Fungsi linear</span> <span class="qtype">like Q1a</span></h4>
+    <p>Find \(f^{-1}(x)\) for \(f(x)=\dfrac{2x+5}{3},\;x\in\mathbb{R}\).<span class="tr">Tentukan \(f^{-1}(x)\) untuk \(f(x)=\dfrac{2x+5}{3},\;x\in\mathbb{R}\).</span></p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>\[y=\frac{2x+5}{3}\]</div></div>
+      <div class="step"><span class="sn">2</span><div>Swap \(x\) and \(y\):<span class="tr">Tukar \(x\) dan \(y\):</span>\[x=\frac{2y+5}{3}\]</div></div>
+      <div class="step"><span class="sn">3</span><div>Multiply by 3, subtract 5, divide by 2:<span class="tr">Kalikan 3, kurangi 5, bagi 2:</span>\[3x=2y+5\;\Rightarrow\;3x-5=2y\;\Rightarrow\;y=\frac{3x-5}{2}\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\[f^{-1}(x)=\frac{3x-5}{2},\quad x\in\mathbb{R}\]Check: \(f(1)=\tfrac73\) and \(f^{-1}\!\left(\tfrac73\right)=\tfrac{7-5}{2}=1\) ✔<span class="tr">Cek: \(f(1)=\tfrac73\) dan \(f^{-1}\!\left(\tfrac73\right)=\tfrac{7-5}{2}=1\) ✔</span></div></div>
+    </div>
+  </div>
+
+  <!-- G2 -->
+  <div class="card ex">
+    <h4>Example 2 · Quadratic, complete the square first <span class="tri">· Kuadrat, lengkapkan kuadrat dulu</span> <span class="qtype">like Q2, Q13</span></h4>
+    <p>\(f(x)=x^2-8x+3\) for \(x\ge4\). Find \(f^{-1}(x)\) and state its domain and range.<span class="tr">\(f(x)=x^2-8x+3\) untuk \(x\ge4\). Tentukan \(f^{-1}(x)\) serta domain dan range-nya.</span></p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">0</span><div>Complete the square:<span class="tr">Lengkapkan kuadrat:</span>\[x^2-8x+3=(x-4)^2-16+3=(x-4)^2-13\]Vertex \((4,-13)\); since \(x\ge4\), range of \(f\) is \(f(x)\ge-13\).<span class="tr">Titik puncak \((4,-13)\); karena \(x\ge4\), range \(f\) adalah \(f(x)\ge-13\).</span></div></div>
+      <div class="step"><span class="sn">1</span><div>\[y=(x-4)^2-13\]</div></div>
+      <div class="step"><span class="sn">2</span><div>\[x=(y-4)^2-13\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[\begin{aligned}(y-4)^2&=x+13\\y-4&=+\sqrt{x+13}\quad(y\ge4)\\y&=4+\sqrt{x+13}\end{aligned}\]We take the <b>positive</b> root because the range of \(f^{-1}\) must be \(y\ge4\) (the domain of \(f\)).<span class="tr">Kita ambil akar <b>positif</b> karena range \(f^{-1}\) harus \(y\ge4\) (domain \(f\)).</span></div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=4+\sqrt{x+13}\); domain \(x\ge-13\); range \(f^{-1}(x)\ge4\).<span class="tr">\(f^{-1}(x)=4+\sqrt{x+13}\); domain \(x\ge-13\); range \(f^{-1}(x)\ge4\).</span></div></div>
+    </div>
+  </div>
+
+  <!-- G3 -->
+  <div class="card ex">
+    <h4>Example 3 · Quadratic with \(a\ne1\) <span class="tri">· Kuadrat dengan \(a\ne1\)</span> <span class="qtype">like Q5, Q6</span></h4>
+    <p>\(f(x)=3x^2+12x+5\) for \(x\ge k\). <b>a</b> Find the least \(k\) for which \(f\) is one-one. <b>b</b> Find \(f^{-1}(x)\).<span class="tr"><b>a</b> Tentukan \(k\) terkecil agar \(f\) satu-satu. <b>b</b> Tentukan \(f^{-1}(x)\).</span></p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">a</span><div>\[\begin{aligned}3x^2+12x+5&=3(x^2+4x)+5\\&=3\left[(x+2)^2-4\right]+5\\&=3(x+2)^2-7\end{aligned}\]Vertex \((-2,-7)\). The function is one-one to the right of the vertex, so the least \(k=-2\).<span class="tr">Titik puncak \((-2,-7)\). Fungsi satu-satu di sebelah kanan titik puncak, jadi \(k\) terkecil \(=-2\).</span></div></div>
+      <div class="step"><span class="sn">1-2</span><div>\[y=3(x+2)^2-7\;\to\;x=3(y+2)^2-7\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[\begin{aligned}3(y+2)^2&=x+7\\(y+2)^2&=\frac{x+7}{3}\\y&=-2+\sqrt{\frac{x+7}{3}}\end{aligned}\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=-2+\sqrt{\dfrac{x+7}{3}}\), domain \(x\ge-7\).</div></div>
+    </div>
+  </div>
+
+  <!-- G4 -->
+  <div class="card ex">
+    <h4>Example 4 · Reciprocal function and its domain <span class="tri">· Fungsi pecahan dan domainnya</span> <span class="qtype">like Q1d, Q3</span></h4>
+    <p>\(f(x)=\dfrac{6}{x+4}\) for \(x\ge0\). Find \(f^{-1}(x)\) and the domain of \(f^{-1}\).<span class="tr">Tentukan \(f^{-1}(x)\) dan domain \(f^{-1}\).</span></p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1-2</span><div>\[y=\frac{6}{x+4}\;\to\;x=\frac{6}{y+4}\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[\begin{aligned}x(y+4)&=6\\y+4&=\frac6x\\y&=\frac6x-4=\frac{6-4x}{x}\end{aligned}\]</div></div>
+      <div class="step"><span class="sn">D</span><div>Range of \(f\): when \(x=0\), \(f(0)=\tfrac64=\tfrac32\). As \(x\) increases, \(f(x)\) decreases towards 0 but never reaches 0.<span class="tr">Range \(f\): saat \(x=0\), \(f(0)=\tfrac64=\tfrac32\). Saat \(x\) bertambah, \(f(x)\) turun mendekati 0 tetapi tidak pernah mencapai 0.</span>\[0\lt f(x)\le\tfrac32\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=\dfrac{6-4x}{x}\), domain \(0\lt x\le\tfrac32\).</div></div>
+    </div>
+  </div>
+
+  <!-- G5 -->
+  <div class="card ex">
+    <h4>Example 5 · \(x\) on top and bottom <span class="tri">· \(x\) di pembilang dan penyebut</span> <span class="qtype">like Q1e, Q14, Q15</span></h4>
+    <p>Find \(f^{-1}(x)\) for \(f(x)=\dfrac{2x+3}{x-1},\;x\ne1\).</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1-2</span><div>\[x=\frac{2y+3}{y-1}\]</div></div>
+      <div class="step"><span class="sn">3a</span><div>Multiply both sides by \((y-1)\) and expand:<span class="tr">Kalikan kedua ruas dengan \((y-1)\) dan jabarkan:</span>\[xy-x=2y+3\]</div></div>
+      <div class="step"><span class="sn">3b</span><div>Collect all \(y\) terms on one side:<span class="tr">Kumpulkan semua suku \(y\) di satu ruas:</span>\[xy-2y=x+3\]</div></div>
+      <div class="step"><span class="sn">3c</span><div>Factorise \(y\), then divide:<span class="tr">Faktorkan \(y\), lalu bagi:</span>\[y(x-2)=x+3\;\Rightarrow\;y=\frac{x+3}{x-2}\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=\dfrac{x+3}{x-2},\;x\ne2\). (Not self-inverse, because \(f^{-1}\ne f\).)<span class="tr">(Bukan invers diri, karena \(f^{-1}\ne f\).)</span></div></div>
+    </div>
+  </div>
+
+  <!-- G6 -->
+  <div class="card ex">
+    <h4>Example 6 · Cubic with restricted domain <span class="tri">· Kubik dengan domain terbatas</span> <span class="qtype">like Q1f, Q4, Q12</span></h4>
+    <p>\(f(x)=(3x+1)^3+2\) for \(0\le x\le1\). Find \(f^{-1}(x)\) and the domain of \(f^{-1}\).</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1-2</span><div>\[x=(3y+1)^3+2\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[\begin{aligned}(3y+1)^3&=x-2\\3y+1&=\sqrt[3]{x-2}\\y&=\frac{\sqrt[3]{x-2}-1}{3}\end{aligned}\]</div></div>
+      <div class="step"><span class="sn">D</span><div>\(f\) is increasing, so the range is from \(f(0)\) to \(f(1)\):<span class="tr">\(f\) naik, jadi range-nya dari \(f(0)\) sampai \(f(1)\):</span>\[f(0)=1^3+2=3,\qquad f(1)=4^3+2=66\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=\dfrac{\sqrt[3]{x-2}-1}{3}\), domain \(3\le x\le66\).</div></div>
+    </div>
+  </div>
+
+  <!-- G7 -->
+  <div class="card ex">
+    <h4>Example 7 · Downward parabola, find \(k\) <span class="tri">· Parabola terbuka ke bawah, cari \(k\)</span> <span class="qtype">like Q8</span></h4>
+    <p>\(f(x)=10-(x+1)^2\) for \(k\le x\le3\). Find the smallest \(k\), then \(f^{-1}(x)\) with its domain and range.</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">a</span><div>Vertex \((-1,10)\), so smallest \(k=-1\). Also \(f(3)=10-16=-6\), so range of \(f\): \(-6\le f(x)\le10\).<span class="tr">Titik puncak \((-1,10)\), jadi \(k\) terkecil \(=-1\). Juga \(f(3)=10-16=-6\), jadi range \(f\): \(-6\le f(x)\le10\).</span></div></div>
+      <div class="step"><span class="sn">b</span><div>\[\begin{aligned}x&=10-(y+1)^2\\(y+1)^2&=10-x\\y&=-1+\sqrt{10-x}\end{aligned}\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=-1+\sqrt{10-x}\); domain \(-6\le x\le10\); range \(-1\le f^{-1}(x)\le3\).</div></div>
+    </div>
+  </div>
+
+  <!-- G8 -->
+  <div class="card ex">
+    <h4>Example 8 · Find \(f\) from \(f^{-1}\) <span class="tri">· Cari \(f\) dari \(f^{-1}\)</span> <span class="qtype">like Q9</span></h4>
+    <p>\(f^{-1}(x)=\dfrac{3x+2}{x}\) for \(0\lt x\le2\). Find \(f(x)\) and the domain of \(f\).</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>The inverse of \(f^{-1}\) is \(f\). Apply the same 3 steps to \(f^{-1}\):<span class="tr">Invers dari \(f^{-1}\) adalah \(f\). Terapkan 3 langkah yang sama pada \(f^{-1}\):</span>\[x=\frac{3y+2}{y}\;\Rightarrow\;xy=3y+2\;\Rightarrow\;y(x-3)=2\;\Rightarrow\;y=\frac{2}{x-3}\]</div></div>
+      <div class="step"><span class="sn">D</span><div>Domain of \(f\) = range of \(f^{-1}\). Write \(f^{-1}(x)=3+\dfrac2x\): at \(x=2\) it equals \(4\); as \(x\to0^+\) it grows without limit.<span class="tr">Domain \(f\) = range \(f^{-1}\). Tulis \(f^{-1}(x)=3+\dfrac2x\): di \(x=2\) nilainya \(4\); saat \(x\to0^+\) nilainya membesar tanpa batas.</span></div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f(x)=\dfrac{2}{x-3}\), domain \(x\ge4\).</div></div>
+    </div>
+  </div>
+
+  <!-- G9 -->
+  <div class="card ex">
+    <h4>Example 9 · Find unknown constants <span class="tri">· Cari konstanta yang belum diketahui</span> <span class="qtype">like Q10</span></h4>
+    <p>\(f(x)=2x+a\) and \(g(x)=b-3x\). Given \(fg(1)=5\) and \(g^{-1}(4)=2\), find \(a\) and \(b\).</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>\(g^{-1}(4)=2\) means \(g(2)=4\) (the inverse swaps input and output):<span class="tr">\(g^{-1}(4)=2\) berarti \(g(2)=4\) (invers menukar input dan output):</span>\[b-3(2)=4\;\Rightarrow\;b=10\]</div></div>
+      <div class="step"><span class="sn">2</span><div>\[g(1)=10-3=7,\qquad fg(1)=f(7)=14+a=5\;\Rightarrow\;a=-9\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(a=-9,\;b=10\)</div></div>
+    </div>
+  </div>
+
+  <!-- G10 -->
+  <div class="card ex">
+    <h4>Example 10 · Solve \(f(x)=f^{-1}(x)\) <span class="tri">· Selesaikan \(f(x)=f^{-1}(x)\)</span> <span class="qtype">like Q11, Q14</span></h4>
+    <p>\(f(x)=\dfrac{2}{x+1},\;x\ne-1\). Find \(f^{-1}(x)\) and solve \(f(x)=f^{-1}(x)\).</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>\[x=\frac{2}{y+1}\Rightarrow y+1=\frac2x\Rightarrow f^{-1}(x)=\frac{2-x}{x},\;x\ne0\]</div></div>
+      <div class="step"><span class="sn">2</span><div>Cross-multiply:<span class="tr">Kali silang:</span>\[\frac{2}{x+1}=\frac{2-x}{x}\;\Rightarrow\;2x=(2-x)(x+1)=2x+2-x^2-x\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[x^2+x-2=0\;\Rightarrow\;(x+2)(x-1)=0\;\Rightarrow\;x=-2\text{ or }x=1\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>Both values are allowed (\(x\ne-1,\,0\)). Check: \(f(1)=1\), \(f(-2)=-2\). The intersections lie on \(y=x\).<span class="tr">Kedua nilai diperbolehkan. Cek: \(f(1)=1\), \(f(-2)=-2\). Titik potongnya terletak pada \(y=x\).</span><br>To show two real roots in a quadratic \(ax^2+bx+c=0\), show the discriminant \(b^2-4ac>0\). Here \(1+8=9>0\).<span class="tr">Untuk menunjukkan dua akar real pada \(ax^2+bx+c=0\), tunjukkan diskriminan \(b^2-4ac>0\). Di sini \(1+8=9>0\).</span></div></div>
+    </div>
+  </div>
+
+  <!-- G11 -->
+  <div class="card ex">
+    <h4>Example 11 · Is it self-inverse? <span class="tri">· Apakah invers diri?</span> <span class="qtype">like Q15</span></h4>
+    <p>Determine whether \(f(x)=\dfrac{4x-1}{x-4},\;x\ne4\) is self-inverse.</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>\[x=\frac{4y-1}{y-4}\Rightarrow xy-4x=4y-1\]</div></div>
+      <div class="step"><span class="sn">2</span><div>\[xy-4y=4x-1\Rightarrow y(x-4)=4x-1\Rightarrow y=\frac{4x-1}{x-4}\]</div></div>
+      <div class="step"><span class="sn">✔</span><div>\(f^{-1}(x)=f(x)\), so \(f\) <b>is</b> self-inverse. (It fits \(\frac{ax+b}{cx-a}\) with \(a=4\).)<span class="tr">\(f^{-1}(x)=f(x)\), jadi \(f\) <b>adalah</b> invers diri.</span></div></div>
+    </div>
+  </div>
+
+  <!-- G12 -->
+  <div class="card ex">
+    <h4>Example 12 · Inverse of a composite <span class="tri">· Invers fungsi komposisi</span> <span class="qtype">like Q16</span></h4>
+    <p>\(f(x)=2x+1\), \(g(x)=x-3\). Find \((fg)^{-1}(x)\) and check it equals \(g^{-1}f^{-1}(x)\).</p>
+    <div class="stepper" data-reveal>
+      <div class="step"><span class="sn">1</span><div>\[fg(x)=2(x-3)+1=2x-5\;\Rightarrow\;(fg)^{-1}(x)=\frac{x+5}{2}\]</div></div>
+      <div class="step"><span class="sn">2</span><div>\[f^{-1}(x)=\frac{x-1}{2},\quad g^{-1}(x)=x+3\]</div></div>
+      <div class="step"><span class="sn">3</span><div>\[g^{-1}f^{-1}(x)=\frac{x-1}{2}+3=\frac{x+5}{2}\;✔\]</div></div>
+    </div>
+  </div>
+
+  <h3>Your turn · Giliranmu</h3>
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">Y1</span>\(f(x)=\sqrt{x-3}+2\), \(x\ge3\). Then \(f^{-1}(x)=(x-a)^2+b\). Find \(a\), \(b\) and the solution of \(f^{-1}(x)=f(19)\) in the form \(x=p+\sqrt q\).<span class="qtype">Fill in the blank</span><span class="tr">Tentukan \(a\), \(b\), dan solusi \(f^{-1}(x)=f(19)\) dalam bentuk \(x=p+\sqrt q\).</span></p>
+    <p>\(a=\)<input class="blank" data-ans="2"> \(b=\)<input class="blank" data-ans="3"> \(p=\)<input class="blank" data-ans="2"> \(q=\)<input class="blank" data-ans="3"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      \[x=\sqrt{y-3}+2\Rightarrow x-2=\sqrt{y-3}\Rightarrow y=(x-2)^2+3\]
+      <p>Range of \(f\) is \(f(x)\ge2\), so domain of \(f^{-1}\) is \(x\ge2\).<span class="tr">Range \(f\) adalah \(f(x)\ge2\), jadi domain \(f^{-1}\) adalah \(x\ge2\).</span></p>
+      \[f(19)=\sqrt{16}+2=6;\quad (x-2)^2+3=6\Rightarrow(x-2)^2=3\Rightarrow x=2\pm\sqrt3\]
+      <p>Only \(x=2+\sqrt3\) satisfies \(x\ge2\).<span class="tr">Hanya \(x=2+\sqrt3\) yang memenuhi \(x\ge2\).</span></p>
+    </details>
+  </div>
+  <div class="q" data-type="sort">
+    <p class="qt"><span class="num">Y2</span>Put the steps for finding the inverse of \(f(x)=\dfrac{x+1}{x-3}\) in the correct order. Drag, or use the arrows.<span class="qtype">Sorting</span><span class="tr">Urutkan langkah mencari invers \(f(x)=\dfrac{x+1}{x-3}\). Seret, atau gunakan tombol panah.</span></p>
+    <ol class="sortlist">
+      <li data-k="5"><span class="body">\(y(x-1)=3x+1\)</span></li>
+      <li data-k="2"><span class="body">\(x=\dfrac{y+1}{y-3}\)</span></li>
+      <li data-k="4"><span class="body">\(xy-y=3x+1\)</span></li>
+      <li data-k="1"><span class="body">\(y=\dfrac{x+1}{x-3}\)</span></li>
+      <li data-k="6"><span class="body">\(f^{-1}(x)=\dfrac{3x+1}{x-1}\)</span></li>
+      <li data-k="3"><span class="body">\(xy-3x=y+1\)</span></li>
+    </ol>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      \[y=\frac{x+1}{x-3}\to x=\frac{y+1}{y-3}\to xy-3x=y+1\to xy-y=3x+1\to y(x-1)=3x+1\to f^{-1}(x)=\frac{3x+1}{x-1}\]
+      <p>Write → swap → multiply out → collect \(y\) → factorise → divide.<span class="tr">Tulis → tukar → kali silang → kumpulkan \(y\) → faktorkan → bagi.</span></p>
+    </details>
+  </div>
+  <div class="pager"><button data-go="problem">← Problem Introduction</button><button data-go="independent">Next: Independent Practice →</button></div>
+</section>
+
+<!-- ============ 6 INDEPENDENT PRACTICE ============ -->
+<section id="independent">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 6 · Tahap 6</span>
+      <h2>Independent Practice<span class="tr">Latihan Mandiri</span></h2>
+      <p><b>Part A</b>: interactive tasks with instant feedback. <b>Part B</b>: the full exercise (questions 1–16) with a complete worked solution for every question.<span class="tr"><b>Bagian A</b>: tugas interaktif dengan umpan balik langsung. <b>Bagian B</b>: latihan lengkap (soal 1–16) dengan pembahasan lengkap untuk setiap soal.</span></p>
+    </div>
+    <svg viewBox="0 0 300 180" aria-hidden="true"><rect x="40" y="18" width="160" height="150" rx="12" fill="#fff"/><g stroke="#cfe0dc" stroke-width="6" stroke-linecap="round"><path d="M70 55h100M70 85h100M70 115h70"/></g><circle cx="60" cy="55" r="5" fill="#0e5a64"/><circle cx="60" cy="85" r="5" fill="#0e5a64"/><circle cx="60" cy="115" r="5" fill="#0e5a64"/><g transform="rotate(35 230 100)"><rect x="222" y="30" width="18" height="110" rx="4" fill="#f2c15b"/><path d="M222 140l9 22 9-22z" fill="#13252b"/><rect x="222" y="30" width="18" height="14" fill="#ff7a5f"/></g></svg>
+  </div>
+
+  <h3>Part A · Interactive tasks <span class="tri">· Bagian A · Tugas interaktif</span></h3>
+
+  <div class="q" data-type="radio" data-ans="a">
+    <p class="qt"><span class="num">A1</span>\(f(x)=4x+7\). Which is \(f^{-1}(x)\)?<span class="qtype">Multiple choice</span><span class="tr">\(f(x)=4x+7\). Manakah \(f^{-1}(x)\)?</span></p>
+    <label class="opt"><input type="radio" name="a1" value="a"> \(\dfrac{x-7}{4}\)</label>
+    <label class="opt"><input type="radio" name="a1" value="b"> \(\dfrac{x+7}{4}\)</label>
+    <label class="opt"><input type="radio" name="a1" value="c"> \(4x-7\)</label>
+    <label class="opt"><input type="radio" name="a1" value="d"> \(\dfrac{1}{4x+7}\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[x=4y+7\Rightarrow x-7=4y\Rightarrow y=\frac{x-7}{4}\]<p>Option D is \(\frac{1}{f(x)}\), which is <b>not</b> the inverse.<span class="tr">Pilihan D adalah \(\frac{1}{f(x)}\), yang <b>bukan</b> invers.</span></p></details>
+  </div>
+
+  <div class="q" data-type="check" data-ans="b,c,e">
+    <p class="qt"><span class="num">A2</span>Which functions have an inverse? Select all that apply.<span class="qtype">Checkbox</span><span class="tr">Fungsi mana yang memiliki invers? Pilih semua yang benar.</span></p>
+    <label class="opt"><input type="checkbox" value="a"> \(f(x)=x^2+1,\;x\in\mathbb{R}\)</label>
+    <label class="opt"><input type="checkbox" value="b"> \(f(x)=x^2+1,\;x\ge0\)</label>
+    <label class="opt"><input type="checkbox" value="c"> \(f(x)=(x-3)^2,\;x\ge3\)</label>
+    <label class="opt"><input type="checkbox" value="d"> \(f(x)=x^2-6x,\;x\in\mathbb{R}\)</label>
+    <label class="opt"><input type="checkbox" value="e"> \(f(x)=x^3+2,\;x\in\mathbb{R}\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>Only one-one functions have inverses.<span class="tr">Hanya fungsi satu-satu yang memiliki invers.</span></p>
+      <p>(a) many-one: \(f(-1)=f(1)=2\). (b) restricted to \(x\ge0\) (right of vertex \(0\)) → one-one. (c) restricted to \(x\ge3\) (vertex at \(3\)) → one-one. (d) \(x^2-6x=(x-3)^2-9\) over \(\mathbb{R}\): \(f(0)=f(6)=0\) → many-one. (e) cubic, always increasing → one-one.<span class="tr">(a) banyak-satu. (b) dibatasi \(x\ge0\) → satu-satu. (c) dibatasi \(x\ge3\) → satu-satu. (d) banyak-satu: \(f(0)=f(6)=0\). (e) kubik, selalu naik → satu-satu.</span></p>
+    </details>
+  </div>
+
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">A3</span>\(f(x)=x^2-4x+1\) for \(x\ge2\). Complete:<span class="qtype">Fill in the blank</span><span class="tr">Lengkapi:</span></p>
+    <p>\(f(x)=(x-\)<input class="blank" data-ans="2">\()^2-\)<input class="blank" data-ans="3">, so \(f^{-1}(x)=2+\sqrt{x+3}\) with domain \(x\ge\)<input class="blank" data-ans="-3"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[x^2-4x+1=(x-2)^2-4+1=(x-2)^2-3\]<p>Range of \(f\): \(f(x)\ge-3\) → domain of \(f^{-1}\): \(x\ge-3\).<span class="tr">Range \(f\): \(f(x)\ge-3\) → domain \(f^{-1}\): \(x\ge-3\).</span></p></details>
+  </div>
+
+  <div class="q" data-type="tf" data-ans="F">
+    <p class="qt"><span class="num">A4</span>True or false: \(f^{-1}(x)=\dfrac{1}{f(x)}\) for every function.<span class="qtype">True / False</span><span class="tr">Benar atau salah: \(f^{-1}(x)=\dfrac{1}{f(x)}\) untuk setiap fungsi.</span></p>
+    <div class="tfrow"><button class="tfb" data-v="T">True <span class="tri">· Benar</span></button><button class="tfb" data-v="F">False <span class="tri">· Salah</span></button></div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary><p><b>False.</b> For \(f(x)=x+1\): \(f^{-1}(x)=x-1\) but \(\frac{1}{f(x)}=\frac{1}{x+1}\).<span class="tr"><b>Salah.</b> Untuk \(f(x)=x+1\): \(f^{-1}(x)=x-1\) tetapi \(\frac{1}{f(x)}=\frac{1}{x+1}\).</span></p></details>
+  </div>
+
+  <div class="q" data-type="tf" data-ans="T">
+    <p class="qt"><span class="num">A5</span>True or false: the domain of \(f^{-1}\) is the range of \(f\).<span class="qtype">True / False</span><span class="tr">Benar atau salah: domain \(f^{-1}\) adalah range \(f\).</span></p>
+    <div class="tfrow"><button class="tfb" data-v="T">True <span class="tri">· Benar</span></button><button class="tfb" data-v="F">False <span class="tri">· Salah</span></button></div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary><p><b>True</b> (Key Point 2.3). The outputs of \(f\) become the inputs of \(f^{-1}\).<span class="tr"><b>Benar</b> (Poin Kunci 2.3). Output \(f\) menjadi input \(f^{-1}\).</span></p></details>
+  </div>
+
+  <div class="q" data-type="pair">
+    <p class="qt"><span class="num">A6</span>Match each function with its inverse. Click a function, then click its inverse.<span class="qtype">Pairing</span><span class="tr">Pasangkan setiap fungsi dengan inversnya. Klik sebuah fungsi, lalu klik inversnya.</span></p>
+    <div class="pairs">
+      <div class="pcol"><button class="pi pl" data-k="1"><span class="badge"></span>\(2x+6\)</button><button class="pi pl" data-k="2"><span class="badge"></span>\(x^3-1\)</button><button class="pi pl" data-k="3"><span class="badge"></span>\(\frac{1}{x+2}\)</button><button class="pi pl" data-k="4"><span class="badge"></span>\(\sqrt x,\;x\ge0\)</button><button class="pi pl" data-k="5"><span class="badge"></span>\(7-x\)</button></div>
+      <div class="pcol"><button class="pi pr" data-k="3"><span class="badge"></span>\(\frac1x-2\)</button><button class="pi pr" data-k="5"><span class="badge"></span>\(7-x\)</button><button class="pi pr" data-k="1"><span class="badge"></span>\(\frac x2-3\)</button><button class="pi pr" data-k="4"><span class="badge"></span>\(x^2,\;x\ge0\)</button><button class="pi pr" data-k="2"><span class="badge"></span>\(\sqrt[3]{x+1}\)</button></div>
+    </div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>\(x=2y+6\Rightarrow y=\frac x2-3\) · \(x=y^3-1\Rightarrow y=\sqrt[3]{x+1}\) · \(x=\frac1{y+2}\Rightarrow y=\frac1x-2\) · \(x=\sqrt y\Rightarrow y=x^2\) (with \(x\ge0\)) · \(x=7-y\Rightarrow y=7-x\) (self-inverse).<span class="tr">Gunakan tiga langkah untuk setiap fungsi; \(7-x\) adalah invers diri.</span></p>
+    </details>
+  </div>
+
+  <div class="q" data-type="dd">
+    <p class="qt"><span class="num">A7</span>Drag each function into the correct box (or tap a card, then tap a box).<span class="qtype">Drag &amp; drop</span><span class="tr">Seret setiap fungsi ke kotak yang benar (atau ketuk kartu, lalu ketuk kotak).</span></p>
+    <div class="bank">
+      <div class="chip" data-c="s">\(\frac1x\)</div><div class="chip" data-c="n">\(2x\)</div><div class="chip" data-c="s">\(5-x\)</div><div class="chip" data-c="n">\(x+3\)</div><div class="chip" data-c="s">\(\frac{x+1}{x-1}\)</div><div class="chip" data-c="n">\(\frac{3}{x-1}\)</div><div class="chip" data-c="s">\(-x\)</div>
+    </div>
+    <div class="zones"><div class="zone" data-c="s"><h5>Self-inverse<span class="tr">Invers diri</span></h5></div><div class="zone" data-c="n"><h5>Not self-inverse<span class="tr">Bukan invers diri</span></h5></div></div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>
+      <p>Find each inverse and compare:<span class="tr">Cari setiap invers dan bandingkan:</span></p>
+      <p>\(\frac1x\to\frac1x\) ✔; \(5-x\to5-x\) ✔; \(-x\to-x\) ✔; \(\frac{x+1}{x-1}\to\frac{x+1}{x-1}\) ✔ (form \(\frac{ax+b}{cx-a}\), \(a=1\)).</p>
+      <p>\(2x\to\frac x2\) ✘; \(x+3\to x-3\) ✘; \(\frac3{x-1}\to\frac3x+1\) ✘.</p>
+    </details>
+  </div>
+
+  <div class="q" data-type="dd">
+    <p class="qt"><span class="num">A8</span>\(f(x)=\sqrt{x-2}+1\) for \(x\ge2\). Drag the correct statement into each box. Two cards are not used.<span class="qtype">Drag &amp; drop</span><span class="tr">Seret pernyataan yang benar ke setiap kotak. Dua kartu tidak dipakai.</span></p>
+    <div class="bank">
+      <div class="chip" data-c="bank">\(x\ge2\)</div><div class="chip" data-c="r">\(f^{-1}(x)\ge2\)</div><div class="chip" data-c="d">\(x\ge1\)</div><div class="chip" data-c="f">\((x-1)^2+2\)</div><div class="chip" data-c="bank">\((x+1)^2-2\)</div>
+    </div>
+    <div class="zones"><div class="zone" data-c="f"><h5>\(f^{-1}(x)=\)</h5></div><div class="zone" data-c="d"><h5>Domain of \(f^{-1}\)<span class="tr">Domain \(f^{-1}\)</span></h5></div><div class="zone" data-c="r"><h5>Range of \(f^{-1}\)<span class="tr">Range \(f^{-1}\)</span></h5></div></div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[x=\sqrt{y-2}+1\Rightarrow(x-1)^2=y-2\Rightarrow f^{-1}(x)=(x-1)^2+2\]<p>Range of \(f\): \(f(x)\ge1\) → domain of \(f^{-1}\): \(x\ge1\). Domain of \(f\): \(x\ge2\) → range of \(f^{-1}\): \(f^{-1}(x)\ge2\).<span class="tr">Range \(f\): \(f(x)\ge1\) → domain \(f^{-1}\): \(x\ge1\). Domain \(f\): \(x\ge2\) → range \(f^{-1}\): \(f^{-1}(x)\ge2\).</span></p></details>
+  </div>
+
+  <div class="q" data-type="radio" data-ans="c">
+    <p class="qt"><span class="num">A9</span>\(f(x)=3x^2-12x+1\) for \(x\ge k\). What is the least \(k\) for which \(f\) is one-one?<span class="qtype">Multiple choice</span><span class="tr">Berapakah \(k\) terkecil agar \(f\) satu-satu?</span></p>
+    <label class="opt"><input type="radio" name="a9" value="a"> \(-2\)</label><label class="opt"><input type="radio" name="a9" value="b"> \(-11\)</label><label class="opt"><input type="radio" name="a9" value="c"> \(2\)</label><label class="opt"><input type="radio" name="a9" value="d"> \(4\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[3x^2-12x+1=3(x^2-4x)+1=3(x-2)^2-12+1=3(x-2)^2-11\]<p>Vertex \((2,-11)\), so \(k=2\). (\(-11\) is the \(y\)-coordinate, not \(k\).)<span class="tr">Titik puncak \((2,-11)\), jadi \(k=2\). (\(-11\) adalah koordinat \(y\), bukan \(k\).)</span></p></details>
+  </div>
+
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">A10</span>\(g(x)=\dfrac{4}{x+1}\) for \(x\ge1\). Complete.<span class="qtype">Fill in the blank</span><span class="tr">Lengkapi.</span></p>
+    <p>Domain of \(g^{-1}\): \(0\lt x\le\)<input class="blank" data-ans="2"> &nbsp; and &nbsp; \(g^{-1}(1)=\)<input class="blank" data-ans="3"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary><p>\(g(1)=\frac42=2\); \(g\) decreases towards 0, so range of \(g\) is \(0\lt g(x)\le2\).<span class="tr">\(g(1)=2\); \(g\) turun menuju 0, jadi range \(g\) adalah \(0\lt g(x)\le2\).</span></p>\[x=\frac4{y+1}\Rightarrow g^{-1}(x)=\frac4x-1,\qquad g^{-1}(1)=4-1=3\]<p>Check: \(g(3)=\frac44=1\) ✔</p></details>
+  </div>
+
+  <div class="q" data-type="radio" data-ans="b">
+    <p class="qt"><span class="num">A11</span>Which expression always equals \((fg)^{-1}(x)\)?<span class="qtype">Multiple choice</span><span class="tr">Ekspresi mana yang selalu sama dengan \((fg)^{-1}(x)\)?</span></p>
+    <label class="opt"><input type="radio" name="a11" value="a"> \(f^{-1}g^{-1}(x)\)</label><label class="opt"><input type="radio" name="a11" value="b"> \(g^{-1}f^{-1}(x)\)</label><label class="opt"><input type="radio" name="a11" value="c"> \(\frac{1}{fg(x)}\)</label><label class="opt"><input type="radio" name="a11" value="d"> \(gf(x)\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary><p>\(fg\) does \(g\) first then \(f\). To undo, undo \(f\) first (\(f^{-1}\)), then undo \(g\) (\(g^{-1}\)). Written as a composite: \(g^{-1}f^{-1}(x)\).<span class="tr">\(fg\) melakukan \(g\) dulu lalu \(f\). Untuk membatalkan, batalkan \(f\) dulu (\(f^{-1}\)), lalu \(g\) (\(g^{-1}\)). Ditulis: \(g^{-1}f^{-1}(x)\).</span></p></details>
+  </div>
+
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">A12</span>\(f(x)=3x-4\). Solve \(f(x)=f^{-1}(x)\).<span class="qtype">Fill in the blank</span><span class="tr">Selesaikan \(f(x)=f^{-1}(x)\).</span></p>
+    <p>\(x=\)<input class="blank" data-ans="2"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[f^{-1}(x)=\frac{x+4}{3};\quad 3x-4=\frac{x+4}{3}\Rightarrow9x-12=x+4\Rightarrow8x=16\Rightarrow x=2\]</details>
+  </div>
+
+  <div class="q" data-type="sort">
+    <p class="qt"><span class="num">A13</span>Order the steps to find \(f^{-1}\) for \(f(x)=2x^2+12x-14,\;x\ge-3\).<span class="qtype">Sorting</span><span class="tr">Urutkan langkah mencari \(f^{-1}\).</span></p>
+    <ol class="sortlist">
+      <li data-k="3"><span class="body">\((y+3)^2=\dfrac{x+32}{2}\)</span></li>
+      <li data-k="1"><span class="body">\(y=2(x+3)^2-32\)</span></li>
+      <li data-k="4"><span class="body">\(f^{-1}(x)=-3+\sqrt{\dfrac{x+32}{2}}\)</span></li>
+      <li data-k="2"><span class="body">\(x=2(y+3)^2-32\)</span></li>
+    </ol>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary><p>Complete the square → swap → isolate the square → square root (positive, since \(y\ge-3\)).<span class="tr">Lengkapkan kuadrat → tukar → pisahkan bentuk kuadrat → akar (positif, karena \(y\ge-3\)).</span></p></details>
+  </div>
+
+  <h3>Part B · Exercise questions 1–16 <span class="tri">· Bagian B · Soal latihan 1–16</span></h3>
+  <p class="hint">Work on paper first. Then open “Full solution” to check every step.<span class="tr">Kerjakan di kertas dulu. Lalu buka “Full solution” untuk memeriksa setiap langkah.</span></p>
+
+  <div class="q">
+    <p class="qt"><span class="num">1</span>Find an expression for \(f^{-1}(x)\) for each function.<span class="tr">Tentukan rumus \(f^{-1}(x)\) untuk setiap fungsi.</span></p>
+    <p>a \(f(x)=5x-8,\;x\in\mathbb{R}\) &nbsp; b \(f(x)=x^2+3,\;x\ge0\) &nbsp; c \(f(x)=(x-5)^2+3,\;x\ge5\)<br>d \(f(x)=\dfrac{8}{x-3},\;x\ne3\) &nbsp; e \(f(x)=\dfrac{x+7}{x+2},\;x\ne-2\) &nbsp; f \(f(x)=(x-2)^3-1,\;x\ge2\)</p>
+    <details class="sol"><summary>Full solution 1a–1c <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b> \(y=5x-8\to x=5y-8\to x+8=5y\)</p>\[f^{-1}(x)=\frac{x+8}{5},\;x\in\mathbb{R}\]
+      <p><b>b</b> \(y=x^2+3\to x=y^2+3\to y^2=x-3\to y=\sqrt{x-3}\) (positive root because the range of \(f^{-1}\) is the domain of \(f\), \(y\ge0\)).<span class="tr">(akar positif karena range \(f^{-1}\) = domain \(f\), yaitu \(y\ge0\)).</span></p>\[f^{-1}(x)=\sqrt{x-3},\;x\ge3\]
+      <p><b>c</b> \(x=(y-5)^2+3\to(y-5)^2=x-3\to y-5=\sqrt{x-3}\) (positive since \(y\ge5\)).<span class="tr">(positif karena \(y\ge5\)).</span></p>\[f^{-1}(x)=5+\sqrt{x-3},\;x\ge3\]
+    </details>
+    <details class="sol"><summary>Full solution 1d–1f <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>d</b></p>\[x=\frac{8}{y-3}\Rightarrow y-3=\frac8x\Rightarrow f^{-1}(x)=3+\frac8x=\frac{3x+8}{x},\;x\ne0\]
+      <p><b>e</b></p>\[\begin{aligned}x&=\frac{y+7}{y+2}\\xy+2x&=y+7\\xy-y&=7-2x\\y(x-1)&=7-2x\\f^{-1}(x)&=\frac{7-2x}{x-1},\;x\ne1\end{aligned}\]
+      <p><b>f</b></p>\[x=(y-2)^3-1\Rightarrow(y-2)^3=x+1\Rightarrow y-2=\sqrt[3]{x+1}\]\[f^{-1}(x)=2+\sqrt[3]{x+1},\;x\ge-1\]
+      <p>(The range of \(f\) is \(f(x)\ge(2-2)^3-1=-1\), so the domain of \(f^{-1}\) is \(x\ge-1\).)<span class="tr">(Range \(f\) adalah \(f(x)\ge-1\), jadi domain \(f^{-1}\) adalah \(x\ge-1\).)</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">2</span>\(f:x\mapsto x^2+4x\) for \(x\ge-2\). a State the domain and range of \(f^{-1}\). b Find an expression for \(f^{-1}(x)\).<span class="tr">a Nyatakan domain dan range \(f^{-1}\). b Tentukan rumus \(f^{-1}(x)\).</span></p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      \[x^2+4x=(x+2)^2-4\]
+      <p><b>a</b> Vertex \((-2,-4)\); domain of \(f\) starts at the vertex, so range of \(f\) is \(f(x)\ge-4\).<span class="tr">Titik puncak \((-2,-4)\); domain \(f\) dimulai di titik puncak, jadi range \(f\) adalah \(f(x)\ge-4\).</span></p>
+      <p>Domain of \(f^{-1}\): \(x\ge-4\). Range of \(f^{-1}\): \(f^{-1}(x)\ge-2\).<span class="tr">Domain \(f^{-1}\): \(x\ge-4\). Range \(f^{-1}\): \(f^{-1}(x)\ge-2\).</span></p>
+      <p><b>b</b></p>\[x=(y+2)^2-4\Rightarrow(y+2)^2=x+4\Rightarrow f^{-1}(x)=-2+\sqrt{x+4}\]
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">3</span>\(f:x\mapsto\dfrac{5}{2x+1}\) for \(x\ge2\). a Find \(f^{-1}(x)\). b Find the domain of \(f^{-1}\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[\begin{aligned}x&=\frac{5}{2y+1}\\2y+1&=\frac5x\\2y&=\frac5x-1=\frac{5-x}{x}\\f^{-1}(x)&=\frac{5-x}{2x}\end{aligned}\]
+      <p><b>b</b> \(f(2)=\frac{5}{5}=1\). As \(x\) increases, \(2x+1\) increases, so \(f(x)\) decreases towards 0 (never 0). Range of \(f\): \(0\lt f(x)\le1\).<span class="tr">\(f(2)=1\). Saat \(x\) bertambah, \(f(x)\) turun mendekati 0 (tidak pernah 0). Range \(f\): \(0\lt f(x)\le1\).</span></p>
+      <p>Domain of \(f^{-1}\): \(0\lt x\le1\).<span class="tr">Domain \(f^{-1}\): \(0\lt x\le1\).</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">4</span>\(f:x\mapsto(x+1)^3-4\) for \(x\ge0\). a Find \(f^{-1}(x)\). b Find the domain of \(f^{-1}\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[x=(y+1)^3-4\Rightarrow(y+1)^3=x+4\Rightarrow f^{-1}(x)=\sqrt[3]{x+4}-1\]
+      <p><b>b</b> \(f\) is increasing; \(f(0)=1^3-4=-3\), so range of \(f\) is \(f(x)\ge-3\). Domain of \(f^{-1}\): \(x\ge-3\).<span class="tr">\(f\) naik; \(f(0)=-3\), jadi range \(f\) adalah \(f(x)\ge-3\). Domain \(f^{-1}\): \(x\ge-3\).</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">5</span>\(g:x\mapsto2x^2-8x+10\) for \(x\ge3\). a Explain why \(g\) has an inverse. b Find \(g^{-1}(x)\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      \[2x^2-8x+10=2(x^2-4x)+10=2\left[(x-2)^2-4\right]+10=2(x-2)^2+2\]
+      <p><b>a</b> The vertex is at \(x=2\). The domain \(x\ge3\) lies entirely to the right of the vertex, where \(g\) is increasing, so \(g\) is one-one and has an inverse.<span class="tr">Titik puncak di \(x=2\). Domain \(x\ge3\) seluruhnya di kanan titik puncak, di mana \(g\) naik, jadi \(g\) satu-satu dan memiliki invers.</span></p>
+      <p><b>b</b></p>\[\begin{aligned}x&=2(y-2)^2+2\\(y-2)^2&=\frac{x-2}{2}\\g^{-1}(x)&=2+\sqrt{\frac{x-2}{2}}\end{aligned}\]
+      <p>(Domain of \(g^{-1}\): \(g(3)=2+2=4\), so \(x\ge4\).)<span class="tr">(Domain \(g^{-1}\): \(g(3)=4\), jadi \(x\ge4\).)</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">6</span>\(f:x\mapsto2x^2+12x-14\) for \(x\ge k\). a Find the least \(k\) for which \(f\) is one-one. b Find \(f^{-1}(x)\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      \[2x^2+12x-14=2(x^2+6x)-14=2\left[(x+3)^2-9\right]-14=2(x+3)^2-32\]
+      <p><b>a</b> Vertex \((-3,-32)\), so least \(k=-3\).<span class="tr">Titik puncak \((-3,-32)\), jadi \(k\) terkecil \(=-3\).</span></p>
+      <p><b>b</b></p>\[\begin{aligned}x&=2(y+3)^2-32\\(y+3)^2&=\frac{x+32}{2}\\f^{-1}(x)&=-3+\sqrt{\frac{x+32}{2}},\;x\ge-32\end{aligned}\]
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">7</span>\(f:x\mapsto x^2-6x\) for \(x\in\mathbb{R}\). a Find the range of \(f\). b State, with a reason, whether \(f\) has an inverse.</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      \[x^2-6x=(x-3)^2-9\]
+      <p><b>a</b> \((x-3)^2\ge0\), so \(f(x)\ge-9\).</p>
+      <p><b>b</b> No inverse. \(f\) is not one-one because its domain is all of \(\mathbb{R}\), on both sides of the vertex \(x=3\). For example \(f(0)=f(6)=0\).<span class="tr">Tidak punya invers. \(f\) tidak satu-satu karena domainnya seluruh \(\mathbb{R}\), di kedua sisi titik puncak \(x=3\). Contoh \(f(0)=f(6)=0\).</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">8</span>\(f(x)=9-(x-3)^2\) for \(k\le x\le7\). a State the smallest \(k\) for which \(f\) has an inverse. b For this \(k\): i find \(f^{-1}(x)\); ii state the domain and range of \(f^{-1}\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b> Vertex \((3,9)\) (maximum), so smallest \(k=3\).<span class="tr">Titik puncak \((3,9)\) (maksimum), jadi \(k\) terkecil \(=3\).</span></p>
+      <p><b>b i</b></p>\[\begin{aligned}x&=9-(y-3)^2\\(y-3)^2&=9-x\\f^{-1}(x)&=3+\sqrt{9-x}\end{aligned}\]
+      <p><b>b ii</b> \(f(3)=9\), \(f(7)=9-16=-7\). Range of \(f\): \(-7\le f(x)\le9\).<span class="tr">Range \(f\): \(-7\le f(x)\le9\).</span></p>
+      <p>Domain of \(f^{-1}\): \(-7\le x\le9\). Range of \(f^{-1}\): \(3\le f^{-1}(x)\le7\).</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">9</span>The graph shows \(y=f^{-1}(x)\), where \(f^{-1}(x)=\dfrac{5x-1}{x}\) for \(0\lt x\le3\). a Find \(f(x)\). b State the domain of \(f\).</p>
+    <div class="fig" style="max-width:340px"><svg id="plotQ9" viewBox="0 0 300 220"></svg></div>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b> \(f\) is the inverse of \(f^{-1}\):<span class="tr">\(f\) adalah invers dari \(f^{-1}\):</span></p>\[\begin{aligned}x&=\frac{5y-1}{y}\\xy&=5y-1\\xy-5y&=-1\\y(x-5)&=-1\\f(x)&=\frac{-1}{x-5}=\frac{1}{5-x}\end{aligned}\]
+      <p><b>b</b> Domain of \(f\) = range of \(f^{-1}\). \(f^{-1}(x)=5-\frac1x\) is increasing (see graph). At \(x=3\): \(5-\frac13=\frac{14}{3}\). As \(x\to0^+\), \(f^{-1}(x)\to-\infty\).<span class="tr">Domain \(f\) = range \(f^{-1}\). \(f^{-1}(x)=5-\frac1x\) naik (lihat grafik). Di \(x=3\): \(\frac{14}{3}\). Saat \(x\to0^+\), \(f^{-1}(x)\to-\infty\).</span></p>
+      <p>Domain of \(f\): \(x\le\dfrac{14}{3}\).</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">10</span>\(f(x)=3x+a\), \(g(x)=b-5x\) for \(x\in\mathbb{R}\). Given \(gf(-1)=2\) and \(g^{-1}(7)=1\), find \(a\) and \(b\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p>\(g^{-1}(7)=1\) means \(g(1)=7\):<span class="tr">\(g^{-1}(7)=1\) berarti \(g(1)=7\):</span></p>\[b-5=7\Rightarrow b=12\]
+      <p>\(gf(-1)\): first \(f(-1)=-3+a\), then apply \(g\):<span class="tr">\(gf(-1)\): pertama \(f(-1)=-3+a\), lalu terapkan \(g\):</span></p>\[g(a-3)=12-5(a-3)=27-5a=2\Rightarrow5a=25\Rightarrow a=5\]
+      <p>\(a=5,\;b=12\).</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">11</span>\(f(x)=3x-1\), \(g(x)=\dfrac{3}{2x-4},\;x\ne2\). a Find \(f^{-1}(x)\) and \(g^{-1}(x)\). b Show that \(f^{-1}(x)=g^{-1}(x)\) has two real roots.</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[f^{-1}(x)=\frac{x+1}{3}\]\[x=\frac{3}{2y-4}\Rightarrow2y-4=\frac3x\Rightarrow y=\frac{3+4x}{2x},\;\text{so }g^{-1}(x)=\frac{4x+3}{2x},\;x\ne0\]
+      <p><b>b</b></p>\[\begin{aligned}\frac{x+1}{3}&=\frac{4x+3}{2x}\\2x(x+1)&=3(4x+3)\\2x^2+2x&=12x+9\\2x^2-10x-9&=0\end{aligned}\]
+      \[b^2-4ac=(-10)^2-4(2)(-9)=100+72=172>0\]
+      <p>The discriminant is positive, so there are two real roots (and neither is \(x=0\)).<span class="tr">Diskriminan positif, jadi ada dua akar real (dan tidak ada yang \(x=0\)).</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">12</span>\(f:x\mapsto(2x-1)^3-3\) for \(1\le x\le3\). a Find \(f^{-1}(x)\). b Find the domain of \(f^{-1}\).</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[x=(2y-1)^3-3\Rightarrow2y-1=\sqrt[3]{x+3}\Rightarrow f^{-1}(x)=\frac{1+\sqrt[3]{x+3}}{2}\]
+      <p><b>b</b> \(f\) is increasing: \(f(1)=1^3-3=-2\), \(f(3)=5^3-3=122\).<span class="tr">\(f\) naik: \(f(1)=-2\), \(f(3)=122\).</span></p>
+      <p>Domain of \(f^{-1}\): \(-2\le x\le122\).</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">13</span>\(f:x\mapsto x^2-10x\) for \(x\ge5\). a Express \(f(x)\) as \((x-a)^2-b\). b Find \(f^{-1}(x)\) and state its domain.</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[x^2-10x=(x-5)^2-25\quad(a=5,\;b=25)\]
+      <p><b>b</b></p>\[x=(y-5)^2-25\Rightarrow(y-5)^2=x+25\Rightarrow f^{-1}(x)=5+\sqrt{x+25}\]
+      <p>Range of \(f\) is \(f(x)\ge-25\), so domain of \(f^{-1}\): \(x\ge-25\).</p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">14</span>\(f(x)=\dfrac{1}{x-1},\;x\ne1\). a Find \(f^{-1}(x)\). b Show that if \(f(x)=f^{-1}(x)\), then \(x^2-x-1=0\). c Find the values of \(x\) for which \(f(x)=f^{-1}(x)\), in surd form.</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[x=\frac1{y-1}\Rightarrow y-1=\frac1x\Rightarrow f^{-1}(x)=1+\frac1x=\frac{x+1}{x},\;x\ne0\]
+      <p><b>b</b></p>\[\frac1{x-1}=\frac{x+1}{x}\Rightarrow x=(x+1)(x-1)=x^2-1\Rightarrow x^2-x-1=0\]
+      <p><b>c</b> Quadratic formula with \(a=1,\;b=-1,\;c=-1\):<span class="tr">Rumus kuadrat dengan \(a=1,\;b=-1,\;c=-1\):</span></p>\[x=\frac{1\pm\sqrt{1+4}}{2}=\frac{1\pm\sqrt5}{2}\]
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">15</span>Determine which functions are self-inverse.<span class="tr">Tentukan fungsi mana yang invers diri.</span></p>
+    <p>a \(f(x)=\dfrac{1}{3-x},\;x\ne3\) &nbsp; b \(f(x)=\dfrac{2x+1}{x-2},\;x\ne2\) &nbsp; c \(f(x)=\dfrac{3x+5}{4x-3},\;x\ne\tfrac34\)</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[x=\frac1{3-y}\Rightarrow3-y=\frac1x\Rightarrow f^{-1}(x)=3-\frac1x=\frac{3x-1}{x}\ne f(x)\]<p>Not self-inverse.<span class="tr">Bukan invers diri.</span></p>
+      <p><b>b</b></p>\[x=\frac{2y+1}{y-2}\Rightarrow xy-2x=2y+1\Rightarrow y(x-2)=2x+1\Rightarrow f^{-1}(x)=\frac{2x+1}{x-2}=f(x)\]<p>Self-inverse ✔<span class="tr">Invers diri ✔</span></p>
+      <p><b>c</b></p>\[x=\frac{3y+5}{4y-3}\Rightarrow4xy-3x=3y+5\Rightarrow y(4x-3)=3x+5\Rightarrow f^{-1}(x)=\frac{3x+5}{4x-3}=f(x)\]<p>Self-inverse ✔. So <b>b and c</b> are self-inverse.<span class="tr">Invers diri ✔. Jadi <b>b dan c</b> adalah invers diri.</span></p>
+    </details>
+  </div>
+
+  <div class="q">
+    <p class="qt"><span class="num">16</span>\(f:x\mapsto3x-5\), \(g:x\mapsto4-2x\). a Find \((fg)^{-1}(x)\). b Find i \(f^{-1}g^{-1}(x)\) ii \(g^{-1}f^{-1}(x)\). c Comment on your results.</p>
+    <details class="sol"><summary>Full solution <span class="tri">· Pembahasan lengkap</span></summary>
+      <p><b>a</b></p>\[fg(x)=3(4-2x)-5=7-6x;\quad x=7-6y\Rightarrow(fg)^{-1}(x)=\frac{7-x}{6}\]
+      <p><b>b</b> \(f^{-1}(x)=\dfrac{x+5}{3}\), \(g^{-1}(x)=\dfrac{4-x}{2}\).</p>
+      \[\text{i}\quad f^{-1}g^{-1}(x)=\frac{\frac{4-x}{2}+5}{3}=\frac{4-x+10}{6}=\frac{14-x}{6}\]
+      \[\text{ii}\quad g^{-1}f^{-1}(x)=\frac{4-\frac{x+5}{3}}{2}=\frac{12-x-5}{6}=\frac{7-x}{6}\]
+      <p><b>c</b> \((fg)^{-1}(x)=g^{-1}f^{-1}(x)\), but \(f^{-1}g^{-1}(x)\) is different. This is true for all one-one functions: to undo a composite, undo the functions in reverse order.<span class="tr">\((fg)^{-1}(x)=g^{-1}f^{-1}(x)\), tetapi \(f^{-1}g^{-1}(x)\) berbeda. Ini berlaku untuk semua fungsi satu-satu: untuk membatalkan komposisi, batalkan fungsinya dalam urutan terbalik.</span></p>
+    </details>
+  </div>
+  <div class="pager"><button data-go="guided">← Guided Practice</button><button data-go="consolidation">Next: Consolidation →</button></div>
+</section>
+
+<!-- ============ 7 CONSOLIDATION ============ -->
+<section id="consolidation">
+  <div class="card hero">
+    <div>
+      <span class="tag">Stage 7 · Tahap 7</span>
+      <h2>Consolidation &amp; Reflection<span class="tr">Penguatan &amp; Refleksi</span></h2>
+      <p>Let’s lock in the big ideas, avoid common mistakes, and check how confident you feel.<span class="tr">Mari kita kunci ide-ide besar, hindari kesalahan umum, dan cek seberapa yakin kamu.</span></p>
+    </div>
+    <svg viewBox="0 0 300 180" aria-hidden="true"><path d="M150 20l26 52 58 8-42 40 10 57-52-27-52 27 10-57-42-40 58-8z" fill="#f2c15b" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="card key">
+    <h4>Big ideas<span class="tr">Ide besar</span></h4>
+    <p>1. \(f^{-1}\) undoes \(f\): \(ff^{-1}(x)=f^{-1}f(x)=x\).<span class="tr">1. \(f^{-1}\) membatalkan \(f\).</span></p>
+    <p>2. \(f^{-1}\) exists only when \(f\) is one-one; restrict the domain of a quadratic to one side of its vertex.<span class="tr">2. \(f^{-1}\) hanya ada jika \(f\) satu-satu; batasi domain fungsi kuadrat pada satu sisi titik puncaknya.</span></p>
+    <p>3. Method: write \(y=f(x)\) → swap \(x\) and \(y\) → make \(y\) the subject.<span class="tr">3. Metode: tulis \(y=f(x)\) → tukar \(x\) dan \(y\) → jadikan \(y\) subjek.</span></p>
+    <p>4. Domain of \(f^{-1}\) = range of \(f\); range of \(f^{-1}\) = domain of \(f\).<span class="tr">4. Domain \(f^{-1}\) = range \(f\); range \(f^{-1}\) = domain \(f\).</span></p>
+    <p>5. The graph of \(f^{-1}\) is the reflection of \(f\) in \(y=x\); \((fg)^{-1}=g^{-1}f^{-1}\).<span class="tr">5. Grafik \(f^{-1}\) adalah pencerminan \(f\) terhadap \(y=x\); \((fg)^{-1}=g^{-1}f^{-1}\).</span></p>
+  </div>
+
+  <div class="card note">
+    <h4>Common mistakes<span class="tr">Kesalahan umum</span></h4>
+    <div class="scroll"><table class="t">
+      <tr><th>✘ Mistake<span class="tr">Kesalahan</span></th><th>✔ Correct<span class="tr">Yang benar</span></th></tr>
+      <tr><td>\(f^{-1}(x)=\frac1{f(x)}\)</td><td>\(f^{-1}\) is the undo function, found by swapping \(x\) and \(y\).<span class="tr">\(f^{-1}\) adalah fungsi pembatal, dicari dengan menukar \(x\) dan \(y\).</span></td></tr>
+      <tr><td>Writing \(\pm\sqrt{\;}\) in the final answer<span class="tr">Menulis \(\pm\sqrt{\;}\) di jawaban akhir</span></td><td>Choose one sign, using the range of \(f^{-1}\) (= domain of \(f\)).<span class="tr">Pilih satu tanda, berdasarkan range \(f^{-1}\) (= domain \(f\)).</span></td></tr>
+      <tr><td>Forgetting to state the domain of \(f^{-1}\)<span class="tr">Lupa menyatakan domain \(f^{-1}\)</span></td><td>Find the range of \(f\) first (vertex and end points).<span class="tr">Cari range \(f\) dulu (titik puncak dan titik ujung).</span></td></tr>
+      <tr><td>Using the \(y\)-coordinate of the vertex as \(k\)<span class="tr">Memakai koordinat \(y\) titik puncak sebagai \(k\)</span></td><td>\(k\) is the \(x\)-coordinate of the vertex.<span class="tr">\(k\) adalah koordinat \(x\) titik puncak.</span></td></tr>
+      <tr><td>Keeping every solution of \(f^{-1}(x)=c\)<span class="tr">Menyimpan semua solusi \(f^{-1}(x)=c\)</span></td><td>Reject values outside the domain of \(f^{-1}\) (Worked Example 2.7).<span class="tr">Tolak nilai di luar domain \(f^{-1}\) (Contoh Soal 2.7).</span></td></tr>
+    </table></div>
+  </div>
+
+  <h3>Exit ticket · Tiket keluar</h3>
+  <div class="q" data-type="radio" data-ans="d">
+    <p class="qt"><span class="num">E1</span>\(f(x)=(x+1)^2-5\) for \(x\ge-1\). Which is \(f^{-1}(x)\)?<span class="qtype">Multiple choice</span></p>
+    <label class="opt"><input type="radio" name="e1" value="a"> \(1+\sqrt{x+5}\)</label><label class="opt"><input type="radio" name="e1" value="b"> \(-1\pm\sqrt{x+5}\)</label><label class="opt"><input type="radio" name="e1" value="c"> \(-1+\sqrt{x-5}\)</label><label class="opt"><input type="radio" name="e1" value="d"> \(-1+\sqrt{x+5}\)</label>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[x=(y+1)^2-5\Rightarrow(y+1)^2=x+5\Rightarrow y=-1+\sqrt{x+5}\]<p>Positive root because \(y\ge-1\); domain \(x\ge-5\).<span class="tr">Akar positif karena \(y\ge-1\); domain \(x\ge-5\).</span></p></details>
+  </div>
+  <div class="q" data-type="fill">
+    <p class="qt"><span class="num">E2</span>\(h(x)=\dfrac{x+4}{x-2},\;x\ne2\). Then \(h^{-1}(x)=\dfrac{2x+a}{x-b}\).<span class="qtype">Fill in the blank</span></p>
+    <p>\(a=\)<input class="blank" data-ans="4"> \(b=\)<input class="blank" data-ans="1"></p>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary>\[x=\frac{y+4}{y-2}\Rightarrow xy-2x=y+4\Rightarrow y(x-1)=2x+4\Rightarrow h^{-1}(x)=\frac{2x+4}{x-1}\]</details>
+  </div>
+  <div class="q" data-type="tf" data-ans="T">
+    <p class="qt"><span class="num">E3</span>True or false: if \(f(3)=10\), then \(f^{-1}(10)=3\).<span class="qtype">True / False</span><span class="tr">Benar atau salah: jika \(f(3)=10\), maka \(f^{-1}(10)=3\).</span></p>
+    <div class="tfrow"><button class="tfb" data-v="T">True <span class="tri">· Benar</span></button><button class="tfb" data-v="F">False <span class="tri">· Salah</span></button></div>
+    <details class="sol"><summary>Explanation <span class="tri">· Pembahasan</span></summary><p><b>True.</b> The inverse maps each output back to its input: \(f^{-1}(10)=f^{-1}f(3)=3\).<span class="tr"><b>Benar.</b> Invers memetakan output kembali ke input-nya.</span></p></details>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Self-assessment · Penilaian diri</h3>
+    <p class="hint">Tick what you can do now.<span class="tr">Centang yang sudah bisa kamu lakukan.</span></p>
+    <label class="opt"><input type="checkbox" class="self"> I can explain what an inverse function is and when it exists.<span class="tri"> · Saya bisa menjelaskan apa itu fungsi invers dan kapan ia ada.</span></label>
+    <label class="opt"><input type="checkbox" class="self"> I can find \(f^{-1}(x)\) for linear, quadratic, cubic and fractional functions.<span class="tri"> · Saya bisa mencari \(f^{-1}(x)\) untuk fungsi linear, kuadrat, kubik, dan pecahan.</span></label>
+    <label class="opt"><input type="checkbox" class="self"> I can state the domain and range of \(f^{-1}\).<span class="tri"> · Saya bisa menyatakan domain dan range \(f^{-1}\).</span></label>
+    <label class="opt"><input type="checkbox" class="self"> I can find the value of \(k\) that makes a function one-one.<span class="tri"> · Saya bisa mencari nilai \(k\) yang membuat fungsi satu-satu.</span></label>
+    <label class="opt"><input type="checkbox" class="self"> I can identify self-inverse functions and use \((fg)^{-1}=g^{-1}f^{-1}\).<span class="tri"> · Saya bisa mengenali fungsi invers diri dan memakai \((fg)^{-1}=g^{-1}f^{-1}\).</span></label>
+    <p id="selfMsg" class="fb"></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Reflection 3-2-1 · Refleksi 3-2-1</h3>
+    <div class="grid2">
+      <div class="mini"><b>3</b> things I learned today<span class="tr">3 hal yang saya pelajari hari ini</span></div>
+      <div class="mini"><b>2</b> mistakes I will avoid<span class="tr">2 kesalahan yang akan saya hindari</span></div>
+      <div class="mini"><b>1</b> question I still have<span class="tr">1 pertanyaan yang masih saya miliki</span></div>
+    </div>
+    <p class="hint" style="margin-top:12px">Share your answers with your tutor at the end of the Zoom lesson.<span class="tr">Bagikan jawabanmu kepada tutor di akhir pelajaran Zoom.</span></p>
+  </div>
+  <div class="pager"><button data-go="independent">← Independent Practice</button><button data-go="warmup">Back to start ↺</button></div>
+</section>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const DELIMS=[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}];
+const renderMath=el=>{try{renderMathInElement(el,{delimiters:DELIMS,throwOnError:false})}catch(e){}};
+
+/* ---------- translation toggle ---------- */
+const trBtn=$('#trBtn');
+const setTr=on=>{document.body.classList.toggle('no-tr',!on);trBtn.textContent=on?'Translation: ON · Terjemahan':'Translation: OFF · Terjemahan';trBtn.classList.toggle('on',on);trBtn.setAttribute('aria-pressed',on);try{localStorage.setItem('inv-tr',on?'1':'0')}catch(e){}};
+let trOn=true;try{trOn=localStorage.getItem('inv-tr')!=='0'}catch(e){}
+setTr(trOn);
+trBtn.addEventListener('click',()=>{trOn=!trOn;setTr(trOn)});
+
+/* ---------- class rules modal ---------- */
+const modal=$('#rulesModal');
+$('#rulesBtn').addEventListener('click',()=>{modal.classList.add('open');$('#rulesClose').focus()});
+$('#rulesClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+
+/* ---------- section navigation ---------- */
+const secs=$$('main section').map(s=>s.id);
+const show=id=>{
+  if(!secs.includes(id))id='warmup';
+  $$('main section').forEach(s=>s.classList.toggle('show',s.id===id));
+  $$('#side a').forEach(a=>{const on=a.dataset.s===id;a.classList.toggle('act',on);if(on){a.classList.add('done');a.scrollIntoView({block:'nearest',inline:'nearest'})}});
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='problem')drawMirror(curMirror);
+};
+$$('#side a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.dataset.s}));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.go}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- scoring ---------- */
+const graded=$$('.q[data-type]');
+const correctSet=new Set();
+const updScore=()=>{$('#scoreTxt').textContent=correctSet.size+' / '+graded.length;$('#scoreBar').style.width=(100*correctSet.size/graded.length)+'%'};
+const MSG={ok:'Correct! Well done. <span class="tri">· Benar! Bagus sekali.</span>',no:'Not yet — try again or open the explanation. <span class="tri">· Belum tepat — coba lagi atau buka pembahasan.</span>',inc:'Please complete every part first. <span class="tri">· Lengkapi semua bagian dulu.</span>'};
+const norm=s=>s.replace(/[−–]/g,'-').replace(/\s+/g,'').toLowerCase();
+
+/* ---------- build question controls ---------- */
+const COLORS=['#0e5a64','#e8553a','#b7791f','#6b46c1','#18794e','#2b6cb0'];
+graded.forEach((q,i)=>{
+  q.dataset.id='q'+i;
+  const bar=document.createElement('div');bar.className='qbar';
+  bar.innerHTML='<button class="chk">Check <span class="tri" style="color:#d9f1ea">· Periksa</span></button><button class="rst">Reset <span class="tri">· Ulang</span></button><span class="fb" aria-live="polite"></span>';
+  const sol=$('details.sol',q);
+  sol?q.insertBefore(bar,sol):q.appendChild(bar);
+  const t=q.dataset.type;
+  if(t==='tf')$$('.tfb',q).forEach(b=>b.addEventListener('click',()=>{$$('.tfb',q).forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}));
+  if(t==='sort')setupSort(q);
+  if(t==='pair')setupPair(q);
+  if(t==='dd')setupDD(q);
+  $('.chk',bar).addEventListener('click',()=>check(q));
+  $('.rst',bar).addEventListener('click',()=>reset(q));
+});
+
+function feedback(q,state){const fb=$('.fb',q);fb.className='fb '+(state==='ok'?'ok':'no');fb.innerHTML=MSG[state];
+  if(state==='ok'){correctSet.add(q.dataset.id)}else{correctSet.delete(q.dataset.id)}updScore()}
+
+function check(q){
+  const t=q.dataset.type, ans=q.dataset.ans;
+  if(t==='radio'){
+    const sel=$('input:checked',q);if(!sel)return feedback(q,'inc');
+    $$('.opt',q).forEach(o=>o.classList.remove('right','wrong'));
+    const ok=sel.value===ans;sel.closest('.opt').classList.add(ok?'right':'wrong');feedback(q,ok?'ok':'no');
+  }else if(t==='check'){
+    const want=ans.split(',');const sel=$$('input:checked',q).map(x=>x.value);
+    if(!sel.length)return feedback(q,'inc');
+    $$('.opt',q).forEach(o=>{const v=$('input',o).value,c=$('input',o).checked;o.classList.remove('right','wrong');if(c)o.classList.add(want.includes(v)?'right':'wrong')});
+    const ok=want.length===sel.length&&want.every(v=>sel.includes(v));feedback(q,ok?'ok':'no');
+  }else if(t==='fill'){
+    const bl=$$('.blank',q);if(bl.some(b=>!b.value.trim()))return feedback(q,'inc');
+    let all=true;bl.forEach(b=>{const ok=b.dataset.ans.split('|').some(a=>norm(a)===norm(b.value));b.classList.toggle('right',ok);b.classList.toggle('wrong',!ok);if(!ok)all=false});
+    feedback(q,all?'ok':'no');
+  }else if(t==='tf'){
+    const s=$('.tfb.sel',q);if(!s)return feedback(q,'inc');feedback(q,s.dataset.v===ans?'ok':'no');
+  }else if(t==='sort'){
+    const items=$$('.sortlist li',q);let all=true;
+    items.forEach((li,i)=>{const ok=+li.dataset.k===i+1;li.classList.toggle('right',ok);li.classList.toggle('wrong',!ok);if(!ok)all=false});
+    feedback(q,all?'ok':'no');
+  }else if(t==='pair'){
+    const L=$$('.pl',q);if(L.some(l=>!l._mate))return feedback(q,'inc');
+    let all=true;L.forEach(l=>{const ok=l._mate.dataset.k===l.dataset.k;[l,l._mate].forEach(x=>{x.classList.toggle('right',ok);x.classList.toggle('wrong',!ok)});if(!ok)all=false});
+    feedback(q,all?'ok':'no');
+  }else if(t==='dd'){
+    const chips=$$('.chip',q);const bank=$('.bank',q);
+    if(chips.some(c=>c.dataset.c!=='bank'&&c.parentElement===bank))return feedback(q,'inc');
+    let all=true;chips.forEach(c=>{const z=c.parentElement;const ok=c.dataset.c==='bank'?z===bank:z.dataset.c===c.dataset.c;
+      if(z===bank&&c.dataset.c==='bank'){c.classList.remove('right','wrong')}else{c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok)}if(!ok)all=false});
+    feedback(q,all?'ok':'no');
+  }
+}
+function reset(q){
+  const t=q.dataset.type;
+  $$('input',q).forEach(i=>{if(i.type==='radio'||i.type==='checkbox')i.checked=false;else i.value=''});
+  $$('.right,.wrong,.sel',q).forEach(e=>e.classList.remove('right','wrong','sel'));
+  if(t==='pair'){$$('.pi',q).forEach(p=>{p._mate=null;p.classList.remove('paired');p.style.borderColor=''})}
+  if(t==='dd'){const bank=$('.bank',q);$$('.chip',q).sort((a,b)=>a._i-b._i).forEach(c=>bank.appendChild(c))}
+  if(t==='sort'){const ol=$('.sortlist',q);q._orig.forEach(li=>ol.appendChild(li))}
+  const fb=$('.fb',q);fb.textContent='';fb.className='fb';correctSet.delete(q.dataset.id);updScore();
+}
+
+/* ---------- sorting ---------- */
+function setupSort(q){
+  const ol=$('.sortlist',q);q._orig=$$('li',ol);let drag=null;
+  q._orig.forEach(li=>{
+    li.draggable=true;
+    const up=document.createElement('button');up.className='mv';up.textContent='▲';up.setAttribute('aria-label','Move up');
+    const dn=document.createElement('button');dn.className='mv';dn.textContent='▼';dn.setAttribute('aria-label','Move down');
+    li.append(up,dn);
+    up.addEventListener('click',()=>{const p=li.previousElementSibling;if(p)ol.insertBefore(li,p)});
+    dn.addEventListener('click',()=>{const n=li.nextElementSibling;if(n)ol.insertBefore(n,li)});
+    li.addEventListener('dragstart',e=>{drag=li;li.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','')}catch(_){}});
+    li.addEventListener('dragend',()=>{li.classList.remove('dragging');drag=null});
+  });
+  ol.addEventListener('dragover',e=>{e.preventDefault();if(!drag)return;
+    const after=$$('li:not(.dragging)',ol).find(el=>{const r=el.getBoundingClientRect();return e.clientY<r.top+r.height/2});
+    after?ol.insertBefore(drag,after):ol.appendChild(drag)});
+}
+
+/* ---------- pairing ---------- */
+function setupPair(q){
+  let selL=null;
+  const L=$$('.pl',q),R=$$('.pr',q);
+  const recolor=()=>{let n=0;[...L,...R].forEach(p=>{p.classList.remove('paired');p.style.borderColor='';$('.badge',p).textContent=''});
+    L.forEach(l=>{if(l._mate){n++;const c=COLORS[(n-1)%COLORS.length];[l,l._mate].forEach(x=>{x.classList.add('paired');x.style.borderColor=c;const b=$('.badge',x);b.textContent=n;b.style.background=c})}})};
+  L.forEach(l=>l.addEventListener('click',()=>{
+    $$('.right,.wrong',q).forEach(e=>e.classList.remove('right','wrong'));
+    if(l._mate){l._mate._mate=null;l._mate=null}
+    L.forEach(x=>x.classList.remove('sel'));selL=l;l.classList.add('sel');recolor()}));
+  R.forEach(r=>r.addEventListener('click',()=>{
+    if(!selL)return;
+    $$('.right,.wrong',q).forEach(e=>e.classList.remove('right','wrong'));
+    if(r._mate){r._mate._mate=null}
+    selL._mate=r;r._mate=selL;selL.classList.remove('sel');selL=null;recolor()}));
+}
+
+/* ---------- drag & drop ---------- */
+function setupDD(q){
+  let drag=null,picked=null;
+  const chips=$$('.chip',q);chips.forEach((c,i)=>{c._i=i;c.draggable=true;c.tabIndex=0;c.setAttribute('role','button');
+    c.addEventListener('dragstart',e=>{drag=c;try{e.dataTransfer.setData('text/plain','')}catch(_){}});
+    c.addEventListener('dragend',()=>{drag=null});
+    const pick=e=>{e.stopPropagation();if(picked===c){c.classList.remove('sel');picked=null;return}chips.forEach(x=>x.classList.remove('sel'));picked=c;c.classList.add('sel')};
+    c.addEventListener('click',pick);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+  });
+  [$('.bank',q),...$$('.zone',q)].forEach(z=>{
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});
+    z.addEventListener('dragleave',()=>z.classList.remove('over'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');if(drag){z.appendChild(drag);drag.classList.remove('right','wrong')}});
+    z.addEventListener('click',()=>{if(picked){z.appendChild(picked);picked.classList.remove('sel','right','wrong');picked=null}});
+  });
+}
+
+/* ---------- step-by-step reveal ---------- */
+$$('.stepper[data-reveal]').forEach(st=>{
+  const steps=$$('.step',st);steps.forEach((s,i)=>{if(i>0)s.classList.add('hid')});
+  const bar=document.createElement('div');
+  bar.innerHTML='<button class="nextstep">Next step ▸ <span class="tri">· Langkah berikutnya</span></button><button class="allstep">Show all <span class="tri">· Tampilkan semua</span></button>';
+  st.after(bar);
+  const nb=$('.nextstep',bar),ab=$('.allstep',bar);
+  const upd=()=>{const left=steps.filter(s=>s.classList.contains('hid')).length;nb.disabled=!left;nb.style.opacity=left?1:.4;ab.style.display=left?'':'none'};
+  nb.addEventListener('click',()=>{const h=steps.find(s=>s.classList.contains('hid'));if(h)h.classList.remove('hid');upd()});
+  ab.addEventListener('click',()=>{steps.forEach(s=>s.classList.remove('hid'));upd()});
+  upd();
+});
+
+/* ---------- self-assessment ---------- */
+$$('.self').forEach(c=>c.addEventListener('change',()=>{const n=$$('.self:checked').length;const m=$('#selfMsg');
+  m.className='fb ok';m.innerHTML=n===5?'Excellent! You are ready for the next topic. <span class="tri">· Luar biasa! Kamu siap untuk topik berikutnya.</span>':n?n+' / 5 — review the stages you have not ticked. <span class="tri">· Ulangi tahap yang belum kamu centang.</span>':''}));
+
+/* ---------- graph plotter ---------- */
+function plot(id,o){
+  const s=document.getElementById(id);if(!s)return;
+  const vb=s.viewBox.baseVal,W=vb.width,H=vb.height,p=22;
+  const X=x=>p+(x-o.x0)/(o.x1-o.x0)*(W-2*p), Y=y=>H-p-(y-o.y0)/(o.y1-o.y0)*(H-2*p);
+  const sx=o.sx||1,sy=o.sy||1;let h=`<defs><clipPath id="c-${id}"><rect x="${p}" y="${p}" width="${W-2*p}" height="${H-2*p}"/></clipPath></defs>`;
+  for(let i=Math.ceil(o.x0/sx)*sx;i<=o.x1;i+=sx)h+=`<line x1="${X(i)}" y1="${Y(o.y0)}" x2="${X(i)}" y2="${Y(o.y1)}" stroke="var(--line)" stroke-width="1"/>`;
+  for(let j=Math.ceil(o.y0/sy)*sy;j<=o.y1;j+=sy)h+=`<line x1="${X(o.x0)}" y1="${Y(j)}" x2="${X(o.x1)}" y2="${Y(j)}" stroke="var(--line)" stroke-width="1"/>`;
+  if(o.y0<=0&&o.y1>=0)h+=`<line x1="${X(o.x0)}" y1="${Y(0)}" x2="${X(o.x1)}" y2="${Y(0)}" stroke="var(--mute)" stroke-width="1.6"/><text x="${X(o.x1)-10}" y="${Y(0)-6}" font-size="13" fill="var(--mute)" font-style="italic">x</text>`;
+  if(o.x0<=0&&o.x1>=0)h+=`<line x1="${X(0)}" y1="${Y(o.y0)}" x2="${X(0)}" y2="${Y(o.y1)}" stroke="var(--mute)" stroke-width="1.6"/><text x="${X(0)+6}" y="${Y(o.y1)+12}" font-size="13" fill="var(--mute)" font-style="italic">y</text><text x="${X(0)-12}" y="${Y(0)+14}" font-size="12" fill="var(--mute)">O</text>`;
+  (o.hl||[]).forEach(y=>h+=`<line x1="${X(o.x0)}" y1="${Y(y)}" x2="${X(o.x1)}" y2="${Y(y)}" stroke="var(--gold)" stroke-width="2.4" stroke-dasharray="7 5"/>`);
+  let g='';
+  (o.c||[]).forEach(c=>{let d='',pen=false;const n=300;
+    for(let k=0;k<=n;k++){const x=c.a+(c.b-c.a)*k/n,y=c.f(x);
+      if(!isFinite(y)||y<o.y0-50||y>o.y1+50){pen=false;continue}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+    g+=`<path d="${d}" fill="none" stroke="${c.col}" stroke-width="${c.w||3}" ${c.dash?'stroke-dasharray="'+c.dash+'"':''} stroke-linecap="round" opacity="${c.op||1}"/>`});
+  h+=`<g clip-path="url(#c-${id})">${g}</g>`;
+  (o.pts||[]).forEach(t=>{h+=`<circle cx="${X(t[0])}" cy="${Y(t[1])}" r="5" fill="${t[3]||'var(--coral)'}" stroke="var(--card)" stroke-width="2"/>`;
+    if(t[2])h+=`<text x="${X(t[0])+(t[4]||8)}" y="${Y(t[1])+(t[5]||-8)}" font-size="13" font-family="Lexend" fill="var(--ink)" ${t[4]<0?'text-anchor="end"':''}>${t[2]}</text>`});
+  (o.lab||[]).forEach(t=>h+=`<text x="${X(t[0])}" y="${Y(t[1])}" font-size="13" font-family="Lexend" fill="${t[3]||'var(--ink)'}" ${t[4]?'text-anchor="'+t[4]+'"':''}>${t[2]}</text>`);
+  s.innerHTML=h;
+}
+const T='var(--teal)',C='var(--coral)';
+plot('plotOne',{x0:-4,x1:4,y0:-4,y1:6,hl:[2],c:[{f:x=>x**3/6+1,a:-4,b:4,col:T}],pts:[[Math.cbrt(6),2,'1 point',null,8,-10]],lab:[[-3.8,5.2,'y = x³/6 + 1',T]]});
+plot('plotMany',{x0:-4,x1:4,y0:-4,y1:6,hl:[1],c:[{f:x=>(x-1)**2-2,a:-4,b:4,col:T}],pts:[[1-Math.sqrt(3),1,'',null],[1+Math.sqrt(3),1,'2 points',null,8,-10]],lab:[[2.6,-3.4,'y = (x − 1)² − 2',T,'middle']]});
+plot('plotExplore',{x0:-1,x1:5,y0:-1,y1:10,c:[{f:x=>(x-2)**2+1,a:-1,b:5,col:T}],pts:[[2,1,'vertex (2, 1)',null,10,16]],lab:[[3.3,9.2,'f(x) = (x − 2)² + 1',T,'middle']]});
+plot('plotWE28',{x0:-1,x1:7,y0:-12,y1:7,sy:2,c:[{f:x=>5-(x-2)**2,a:-1,b:2,col:'var(--mute)',dash:'5 5',w:2},{f:x=>5-(x-2)**2,a:2,b:6,col:T}],pts:[[2,5,'(2, 5)',null,8,-8],[6,-11,'(6, −11)',null,-8,-6]],lab:[[4.6,3.6,'y = 5 − (x − 2)²',T,'start']]});
+plot('plotQ9',{x0:-0.5,x1:3.5,y0:-4,y1:6.5,c:[{f:x=>(5*x-1)/x,a:0.15,b:3,col:T},{f:x=>5,a:-0.5,b:3.5,col:'var(--mute)',dash:'4 5',w:1.5}],pts:[[3,14/3,'(3, 14/3)',null,-8,18]],lab:[[0.6,5.5,'y = 5 (asymptote)','var(--mute)']]});
+
+/* ---------- mirror explorer ---------- */
+const MIR=[
+ {f:x=>3*x-1,fa:-3,fb:7,g:x=>(x+1)/3,ga:-3,gb:7,p:[1,2],t:'\\(f(x)=3x-1,\\;f^{-1}(x)=\\dfrac{x+1}{3}\\).'},
+ {f:x=>(x-2)**2+1,fa:2,fb:5,g:x=>2+Math.sqrt(x-1),ga:1,gb:7,p:[3,2],t:'\\(f(x)=(x-2)^2+1,\\;x\\ge2\\;\\Rightarrow\\;f^{-1}(x)=2+\\sqrt{x-1},\\;x\\ge1\\).'},
+ {f:x=>Math.sqrt(x+2)-1,fa:-2,fb:7,g:x=>(x+1)**2-2,ga:-1,gb:3,p:[2,1],t:'\\(f(x)=\\sqrt{x+2}-1,\\;x\\ge-2\\;\\Rightarrow\\;f^{-1}(x)=(x+1)^2-2,\\;x\\ge-1\\).'},
+ {f:x=>x**3/8+1,fa:-3,fb:3.7,g:x=>2*Math.cbrt(x-1),ga:-3,gb:7,p:[-2,0],t:'\\(f(x)=\\dfrac{x^3}{8}+1\\;\\Rightarrow\\;f^{-1}(x)=2\\sqrt[3]{x-1}\\).'}];
+let curMirror=0;
+function drawMirror(i){curMirror=i;const m=MIR[i];
+  plot('plotMirror',{x0:-3,x1:7,y0:-3,y1:7,c:[{f:x=>x,a:-3,b:7,col:'var(--mute)',dash:'6 6',w:2},{f:m.f,a:m.fa,b:m.fb,col:T},{f:m.g,a:m.ga,b:m.gb,col:C}],
+    pts:[[m.p[0],m.p[1],'('+m.p[0]+', '+m.p[1]+')',T,8,-8],[m.p[1],m.p[0],'('+m.p[1]+', '+m.p[0]+')',C,8,16]],lab:[[6.2,6.6,'y = x','var(--mute)','end']]});
+  const el=$('#mirTxt');el.innerHTML=m.t+' Point \\(('+m.p[0]+','+m.p[1]+')\\) on \\(f\\) ↔ \\(('+m.p[1]+','+m.p[0]+')\\) on \\(f^{-1}\\).<span class="tr">Titik \\(('+m.p[0]+','+m.p[1]+')\\) pada \\(f\\) ↔ \\(('+m.p[1]+','+m.p[0]+')\\) pada \\(f^{-1}\\): koordinatnya tertukar.</span>';renderMath(el)}
+$$('#mirBtns .tfb').forEach(b=>b.addEventListener('click',()=>{$$('#mirBtns .tfb').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');drawMirror(+b.dataset.m)}));
+drawMirror(0);
+
+/* ---------- start ---------- */
+renderMath(document.body);
+updScore();
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
