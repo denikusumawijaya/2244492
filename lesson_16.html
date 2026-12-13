@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The graph of a function and its inverse</title>
+<meta name="claude:search" content="An interactive bilingual maths lesson (English with small Indonesian translations) on the graph of a function and its inverse: reflection in the line y = x, swapping domain and range, restricting domains, finding inverses, intersections and self-inverse functions. It has a draggable explorer that mirrors a point across y = x and 50 practice questions with step-by-step collapsible solutions and graphs. Styled like a clean scientific plate in carmine and prussian blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf0);--mut:light-dark(#5a6070,#9aa2b2);--line:light-dark(#e2e5eb,#272c36);--soft:light-dark(#f5f6f8,#161a21);--f:light-dark(#c1121f,#ff6b6b);--g:light-dark(#0b4f8a,#6cb6ff);--deep:light-dark(#0b4f8a,#0b2440);--card:light-dark(#ffffff,#12161c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,4vw,34px);margin-top:.2em}h3{font-size:20px}
+.tr{display:block;font-size:.84em;font-style:italic;color:var(--mut);font-family:Manrope,sans-serif;font-weight:400;line-height:1.45;margin-top:2px}
+.tr.in{display:inline;margin:0}
+body.notr .tr{display:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+html{scroll-padding-top:72px}.scroll{overflow-x:auto}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Class rules modal -->
+<style>
+#rules{position:fixed;inset:0;z-index:50;background:rgba(8,12,20,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+#rules.off{display:none}
+#rules .box{background:var(--card);color:var(--ink);max-width:520px;width:100%;border-radius:18px;padding:28px 26px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
+#rules h2{font-size:28px}
+#rules ol{padding-left:0;list-style:none;margin:18px 0 22px;display:grid;gap:12px}
+#rules li{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px}
+#rules li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:16px}
+.btn{font:600 16px Manrope,sans-serif;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--f);color:#fff}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+</style>
+<div id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+ <div class="box">
+  <h2 id="rt">Class rules<span class="tr">Aturan kelas</span></h2>
+  <p>Before we start, please agree to these rules.<span class="tr">Sebelum mulai, mohon setujui aturan berikut.</span></p>
+  <ol>
+   <li><b>1</b><div>Speak in turns.<span class="tr">Berbicara secara bergantian.</span></div></li>
+   <li><b>2</b><div>Ask permission if you want to leave the class.<span class="tr">Meminta izin jika ingin meninggalkan kelas.</span></div></li>
+   <li><b>3</b><div>Turn on your camera and microphone when needed.<span class="tr">Menyalakan kamera dan mikrofon jika diperlukan.</span></div></li>
+  </ol>
+  <button class="btn" id="agree" type="button">I understand, let's start<span class="tr" style="color:#ffe3e3">Saya mengerti, ayo mulai</span></button>
+ </div>
+</div>
+
+<!-- Top bar -->
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-block:6px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.bar nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px}
+.bar nav a:hover{background:var(--soft)}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.tog i{width:40px;height:24px;border-radius:12px;background:var(--mut);position:relative;transition:.2s}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tog[aria-pressed=true] i{background:var(--g)}.tog[aria-pressed=true] i::after{left:19px}
+</style>
+<header class="bar"><div class="wrap">
+ <nav aria-label="Sections">
+  <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a>
+    <a href="#summary">Summary <span class="tr in">· Ringkasan</span></a>
+ </nav>
+ <button class="tog" id="trBtn" type="button" aria-pressed="true">Translation <span style="color:var(--mut)">/ Terjemahan</span><i></i></button>
+</div></header>
+
+<!-- Hero with explorer -->
+<style>
+.hero{background:var(--deep);color:#fff;padding:36px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+.hero .tr{color:#bcd3ea}
+.hero .lead{font-size:18px;margin:0 0 14px}
+.key{background:rgba(255,255,255,.1);border-left:4px solid #ffb3b3;border-radius:10px;padding:14px 16px;margin:18px 0}
+.ex{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.ex .tr{color:var(--mut)}
+.ex .fns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ex .fns button{font:600 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:44px;cursor:pointer}
+.ex .fns button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.ex svg{width:100%;height:auto;display:block;max-width:460px;margin:0 auto}
+.ex .ctl{display:grid;gap:8px;margin-top:8px}
+.ex input[type=range]{width:100%;accent-color:var(--f);height:30px}
+.ex .chk{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.ex .chk label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.ex .chk input{width:20px;height:20px;accent-color:var(--g)}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px}
+.ro div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.ro b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.fx{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:4px 0 6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.ro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>The graph of a function and its inverse<span class="tr" style="font-size:.42em;margin-top:8px">Grafik suatu fungsi dan inversnya</span></h1>
+  <p class="lead">An inverse function undoes what the function does.<span class="tr">Fungsi invers membatalkan apa yang dilakukan oleh fungsi.</span></p>
+  <div class="key">
+   <p style="margin:0"><b>Key idea:</b> the graph of $y=f^{-1}(x)$ is the reflection of the graph of $y=f(x)$ in the line $y=x$.<span class="tr">Ide utama: grafik $y=f^{-1}(x)$ adalah pencerminan grafik $y=f(x)$ terhadap garis $y=x$.</span></p>
+  </div>
+  <p style="margin:0">Move the slider and watch the point $P$ and its mirror image $P'$.<span class="tr">Geser slider dan amati titik $P$ beserta bayangan cerminnya $P'$.</span></p>
+ </div>
+ <div class="ex" id="ex">
+  <div class="fns" id="fns" role="group" aria-label="Choose a function">
+   <button type="button" data-i="0" aria-pressed="true">$y=2x+1$</button>
+   <button type="button" data-i="1">$y=x^2,\ x\ge0$</button>
+   <button type="button" data-i="2">$y=x^3$</button>
+   <button type="button" data-i="3">$y=e^x$</button>
+   <button type="button" data-i="4">$y=\frac1x$</button>
+  </div>
+  <div class="fx"><span id="exF" style="color:var(--f)"></span><span id="exG" style="color:var(--g)"></span></div>
+  <div id="exSvg"></div>
+  <div class="ctl">
+   <label for="aS" style="font-size:14px;font-weight:600">Move point $P$ along $y=f(x)$<span class="tr">Gerakkan titik $P$ sepanjang $y=f(x)$</span></label>
+   <input type="range" id="aS" min="0" max="1" step="0.01" value="0.5">
+   <div class="chk">
+    <label><input type="checkbox" id="cInv" checked> Show $f^{-1}$ <span class="tr in">(tampilkan)</span></label>
+    <label><input type="checkbox" id="cYx" checked> Show $y=x$ <span class="tr in">(tampilkan)</span></label>
+    <label><input type="checkbox" id="cSeg" checked> Show mirror line <span class="tr in">(garis cermin)</span></label>
+   </div>
+   <div class="ro">
+    <div>Point on $f$<span class="tr">Titik pada $f$</span><b id="rP" style="color:var(--f)"></b></div>
+    <div>Point on $f^{-1}$<span class="tr">Titik pada $f^{-1}$</span><b id="rQ" style="color:var(--g)"></b></div>
+    <div>Midpoint (on $y=x$)<span class="tr">Titik tengah (pada $y=x$)</span><b id="rM"></b></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- Lesson -->
+<style>
+.les{padding:40px 0 10px}
+.les .wrap{max-width:900px}
+.sec{padding:30px 0;border-bottom:1px solid var(--line)}
+.sec p{margin:.2em 0 .9em}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--f);color:#fff;font:700 16px Manrope;margin-right:10px;vertical-align:middle}
+.box{background:var(--soft);border-radius:14px;padding:16px 18px;margin:14px 0}
+.box.warn{border-left:4px solid var(--f)}
+.box.good{border-left:4px solid var(--g)}
+.kp{border:2px solid var(--f);border-radius:14px;margin:16px 0;overflow:hidden}
+.kp h4{margin:0;background:var(--f);color:#fff;padding:8px 16px;font:700 15px Manrope}
+.kp h4 .tr{color:#ffe3e3}
+.kp div{padding:12px 16px}.kp p{margin:.3em 0 .6em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.pair .arr{font-weight:700;color:var(--g);text-align:center;font-size:14px}
+.fig svg{width:100%;height:auto;max-width:380px;display:block;margin:0 auto}
+.fig{margin:10px 0}
+.cap{font-size:13px;color:var(--mut);text-align:center;margin:4px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps>li{counter-increment:s;position:relative;padding-left:44px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.les .katex-display>.katex{text-align:left;padding-left:4px}
+.mach{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;font-size:17px}
+.mach .io{min-width:46px;text-align:center;font-weight:700;padding:8px 10px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
+.mach .op{padding:8px 14px;border-radius:10px;color:#fff;font-weight:700}
+.mach .op.r{background:var(--f)}.mach .op.b{background:var(--g)}
+.mach .ar{color:var(--mut);font-weight:700}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.try input{font:600 16px Manrope;width:90px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px}
+.card h3{font-size:17px;margin-bottom:.4em}
+.card p{margin:.2em 0 .5em;font-size:15.5px}
+/* practice sets */
+.qset{margin-top:26px;border:2px solid var(--g);border-radius:16px;background:var(--card);overflow:hidden}
+.qhead{background:var(--g);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qhead h3{margin:0;font-size:20px}.qhead .tr{color:#d6e6f5}
+.qnav{display:flex;flex-wrap:wrap;gap:6px}
+.qnav button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;font:700 14px Manrope;cursor:pointer}
+.qnav button[aria-current=true]{background:#fff;color:var(--g)}
+.qbody{padding:16px 18px}
+.q header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.q header b{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--f);color:#fff;display:grid;place-items:center;font-size:15px}
+.q header span{font-size:13px;color:var(--mut);font-weight:600}
+.q>p{margin:.2em 0 .7em}
+.parts{list-style:none;padding:0;margin:.3em 0 .8em;display:grid;gap:8px}
+.parts>li{padding-left:34px;position:relative}
+.parts>li>i.pl{position:absolute;left:0;top:0;font-style:normal;font-weight:700;color:var(--g)}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--f);min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--f);color:#fff;font-size:16px;flex:none}
+details[open] summary::before{content:"−"}
+ol.sol{padding-left:24px;margin:8px 0}ol.sol>li{margin:.7em 0}
+.ans{background:light-dark(#eef4fb,#13243a);border-radius:10px;padding:10px 14px;margin:12px 0 2px}
+.q .fig svg{max-width:320px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.figs .fig{margin:0}.figs .lb{font-weight:700;font-size:14px;margin-bottom:2px}
+.qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.qfoot button{font:600 15px Manrope;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.qfoot button:disabled{opacity:.4;cursor:default}
+.qfoot .cnt{font-weight:700;color:var(--mut)}
+@media(max-width:700px){.two,.pair,.cards,.figs{grid-template-columns:minmax(0,1fr)}.pair .arr{transform:rotate(90deg)}}
+</style>
+<main class="les" id="learn"><div class="wrap">
+
+<!-- ================= SECTION 1 ================= -->
+<section class="sec" id="s1">
+ <h2><span class="num">1</span>A function is a machine<span class="tr">Fungsi itu seperti mesin</span></h2>
+ <p>Think of $f(x)=2x+1$ as a machine: it multiplies by $2$, then adds $1$.<span class="tr">Bayangkan $f(x)=2x+1$ sebagai mesin: mengalikan dengan $2$, lalu menambah $1$.</span></p>
+ <div class="mach"><span class="io">3</span><span class="ar">→</span><span class="op r">× 2</span><span class="ar">→</span><span class="op r">+ 1</span><span class="ar">→</span><span class="io">7</span></div>
+ <p>The inverse $f^{-1}$ is the <b>reverse machine</b>. It does the opposite steps in the opposite order.<span class="tr">Invers $f^{-1}$ adalah <b>mesin kebalikan</b>. Ia melakukan langkah yang berlawanan dengan urutan terbalik.</span></p>
+ <div class="mach"><span class="io">7</span><span class="ar">→</span><span class="op b">− 1</span><span class="ar">→</span><span class="op b">÷ 2</span><span class="ar">→</span><span class="io">3</span></div>
+ <p>So $f(3)=7$ and $f^{-1}(7)=3$. The inverse takes you back to where you started.<span class="tr">Jadi $f(3)=7$ dan $f^{-1}(7)=3$. Invers membawamu kembali ke titik awal.</span></p>
+ <div class="box good">
+  <p style="margin:0 0 6px"><b>Try it:</b> type any number and watch it go through $f$ and come back through $f^{-1}$.<span class="tr">Coba: ketik bilangan apa saja dan lihat bilangan itu masuk ke $f$ lalu kembali lewat $f^{-1}$.</span></p>
+  <div class="try"><label for="mx">$x=$</label><input id="mx" type="number" value="3" step="any"><span>→ $f(x)=$ <b id="mf" style="color:var(--f)"></b></span><span>→ $f^{-1}\big(f(x)\big)=$ <b id="mb" style="color:var(--g)"></b></span></div>
+ </div>
+ <div class="box warn"><p style="margin:0">$f^{-1}(x)$ does <b>not</b> mean $\dfrac{1}{f(x)}$. The "$-1$" means "reverse", not "one over".<span class="tr">$f^{-1}(x)$ <b>bukan</b> berarti $\dfrac{1}{f(x)}$. Tanda "$-1$" artinya "kebalikan mesin", bukan "satu per".</span></p></div>
+
+ <div class="qset"><div class="qhead"><h3>Practice 1<span class="tr in"> · Latihan 1</span></h3><div class="qnav"></div></div><div class="qbody">
+
+ <article class="q"><header><b>1</b><span>Machine <span class="tr in">· Mesin</span></span></header>
+ <p>$f(x)=x+5$.</p>
+ <ol class="parts"><li><i class="pl">(a)</i>Find $f(2)$.<span class="tr">Tentukan $f(2)$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(7)$.<span class="tr">Tentukan $f^{-1}(7)$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Put $2$ into the machine "$+5$".<span class="tr">(a) Masukkan $2$ ke mesin "$+5$".</span>$$f(2)=2+5=7$$</li>
+ <li>(b) The reverse machine is "$-5$".<span class="tr">(b) Mesin kebalikannya adalah "$-5$".</span>$$f^{-1}(7)=7-5=2$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $7$<br>(b) $2$</p></details></article>
+
+ <article class="q"><header><b>2</b><span>Machine <span class="tr in">· Mesin</span></span></header>
+ <p>$f(x)=3x$. Find $f^{-1}(12)$.<span class="tr">$f(x)=3x$. Tentukan $f^{-1}(12)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>The machine $f$ is "$\times3$", so the reverse machine is "$\div3$".<span class="tr">Mesin $f$ adalah "$\times3$", jadi mesin kebalikannya "$\div3$".</span>$$f^{-1}(12)=12\div3=4$$</li>
+ <li>Check: $f(4)=3\times4=12$. ✓<span class="tr">Cek: $f(4)=3\times4=12$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(12)=4$</p></details></article>
+
+ <article class="q"><header><b>3</b><span>Machine <span class="tr in">· Mesin</span></span></header>
+ <p>$f(x)=2x+3$.</p>
+ <ol class="parts"><li><i class="pl">(a)</i>Write the steps of the machine $f$.<span class="tr">Tuliskan langkah-langkah mesin $f$.</span></li><li><i class="pl">(b)</i>Write the steps of the reverse machine $f^{-1}$.<span class="tr">Tuliskan langkah-langkah mesin kebalikan $f^{-1}$.</span></li><li><i class="pl">(c)</i>Find $f^{-1}(11)$.<span class="tr">Tentukan $f^{-1}(11)$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) $f$: multiply by $2$, then add $3$.<span class="tr">(a) $f$: kalikan $2$, lalu tambah $3$.</span></li>
+ <li>(b) $f^{-1}$: opposite steps in opposite order: subtract $3$, then divide by $2$.<span class="tr">(b) $f^{-1}$: langkah berlawanan dengan urutan terbalik: kurangi $3$, lalu bagi $2$.</span></li>
+ <li>(c) Put $11$ into the reverse machine.<span class="tr">(c) Masukkan $11$ ke mesin kebalikan.</span>$$\begin{aligned}11-3&=8\\8\div2&=4\end{aligned}$$</li>
+ <li>Check: $f(4)=2(4)+3=11$. ✓<span class="tr">Cek: $f(4)=2(4)+3=11$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $\times2,\ +3$<br>(b) $-3,\ \div2$<br>(c) $4$</p></details></article>
+
+ <article class="q"><header><b>4</b><span>Values <span class="tr in">· Nilai</span></span></header>
+ <p>$f(x)=4x-1$. Find $f^{-1}(19)$.<span class="tr">$f(x)=4x-1$. Tentukan $f^{-1}(19)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>$f$ is "$\times4$, then $-1$". The reverse machine is "$+1$, then $\div4$".<span class="tr">$f$ adalah "$\times4$, lalu $-1$". Mesin kebalikannya "$+1$, lalu $\div4$".</span>$$\begin{aligned}19+1&=20\\20\div4&=5\end{aligned}$$</li>
+ <li>Check: $f(5)=4(5)-1=19$. ✓<span class="tr">Cek: $f(5)=4(5)-1=19$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(19)=5$</p></details></article>
+
+ <article class="q"><header><b>5</b><span>Values <span class="tr in">· Nilai</span></span></header>
+ <p>$f(x)=x^3+1$. Find $f^{-1}(28)$.<span class="tr">$f(x)=x^3+1$. Tentukan $f^{-1}(28)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>$f$ is "cube, then $+1$". The reverse machine is "$-1$, then cube root".<span class="tr">$f$ adalah "pangkat tiga, lalu $+1$". Mesin kebalikannya "$-1$, lalu akar pangkat tiga".</span>$$\begin{aligned}28-1&=27\\\sqrt[3]{27}&=3\end{aligned}$$</li>
+ <li>Check: $f(3)=27+1=28$. ✓<span class="tr">Cek: $f(3)=27+1=28$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(28)=3$</p></details></article>
+
+ <article class="q"><header><b>6</b><span>Values <span class="tr in">· Nilai</span></span></header>
+ <p>Given that $f(2)=-5$, find $f^{-1}(-5)$.<span class="tr">Diketahui $f(2)=-5$, tentukan $f^{-1}(-5)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>$f$ takes $2$ to $-5$.<span class="tr">$f$ membawa $2$ ke $-5$.</span></li>
+ <li>The reverse machine takes $-5$ back to $2$.<span class="tr">Mesin kebalikan membawa $-5$ kembali ke $2$.</span>$$f^{-1}(-5)=2$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(-5)=2$</p></details></article>
+
+ <article class="q"><header><b>7</b><span>Undoing <span class="tr in">· Membatalkan</span></span></header>
+ <p>$f(x)=5x-2$. Find $f^{-1}\big(f(4)\big)$.<span class="tr">$f(x)=5x-2$. Tentukan $f^{-1}\big(f(4)\big)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>First put $4$ into $f$.<span class="tr">Pertama, masukkan $4$ ke $f$.</span>$$f(4)=5(4)-2=18$$</li>
+ <li>Then put $18$ into the reverse machine "$+2$, then $\div5$".<span class="tr">Lalu masukkan $18$ ke mesin kebalikan "$+2$, lalu $\div5$".</span>$$\begin{aligned}18+2&=20\\20\div5&=4\end{aligned}$$</li>
+ <li>We are back at $4$: the reverse machine always undoes $f$.<span class="tr">Kita kembali ke $4$: mesin kebalikan selalu membatalkan $f$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $4$</p></details></article>
+
+ <article class="q"><header><b>8</b><span>Machine <span class="tr in">· Mesin</span></span></header>
+ <p>$f(x)=\dfrac{x}{2}+3$.</p>
+ <ol class="parts"><li><i class="pl">(a)</i>Write the steps of the reverse machine.<span class="tr">Tuliskan langkah-langkah mesin kebalikan.</span></li><li><i class="pl">(b)</i>Hence write $f^{-1}(x)$.<span class="tr">Dari situ, tuliskan $f^{-1}(x)$.</span></li><li><i class="pl">(c)</i>Find $f^{-1}(10)$.<span class="tr">Tentukan $f^{-1}(10)$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) $f$ is "$\div2$, then $+3$". The reverse machine is "$-3$, then $\times2$".<span class="tr">(a) $f$ adalah "$\div2$, lalu $+3$". Mesin kebalikannya "$-3$, lalu $\times2$".</span></li>
+ <li>(b) Start with $x$, subtract $3$, then multiply by $2$.<span class="tr">(b) Mulai dari $x$, kurangi $3$, lalu kalikan $2$.</span>$$f^{-1}(x)=2(x-3)=2x-6$$</li>
+ <li>(c)<span class="tr">(c)</span>$$f^{-1}(10)=2(10)-6=14$$</li>
+ <li>Check: $f(14)=7+3=10$. ✓<span class="tr">Cek: $f(14)=7+3=10$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $-3,\ \times2$<br>(b) $f^{-1}(x)=2x-6$<br>(c) $14$</p></details></article>
+
+ </div><div class="qfoot"><button type="button" class="prev">← Previous <span class="tr in">· Sebelumnya</span></button><span class="cnt"></span><button type="button" class="next">Next <span class="tr in">· Berikutnya</span> →</button></div></div>
+</section>
+
+<!-- ================= SECTION 2 ================= -->
+<section class="sec" id="s2">
+ <h2><span class="num">2</span>Finding $f^{-1}(x)$ in 3 steps<span class="tr">Mencari $f^{-1}(x)$ dalam 3 langkah</span></h2>
+ <p>For harder functions, use these three steps. They always work.<span class="tr">Untuk fungsi yang lebih sulit, gunakan tiga langkah ini. Cara ini selalu berhasil.</span></p>
+ <ol class="steps">
+  <li>Write the function as $y=\dots$<span class="tr">Tulis fungsinya sebagai $y=\dots$</span>$$y=2x+1$$</li>
+  <li>Swap $x$ and $y$.<span class="tr">Tukar $x$ dan $y$.</span>$$x=2y+1$$</li>
+  <li>Make $y$ the subject.<span class="tr">Jadikan $y$ subjek (pindahkan semua yang lain ke ruas kanan).</span>$$\begin{aligned}2y&=x-1\\y&=\dfrac{x-1}{2}\end{aligned}$$</li>
+ </ol>
+ <p>So $f^{-1}(x)=\dfrac{x-1}{2}$, the same answer as the reverse machine.<span class="tr">Jadi $f^{-1}(x)=\dfrac{x-1}{2}$, sama dengan jawaban dari mesin kebalikan.</span></p>
+ <p><b>Check:</b> $f(3)=7$ and $f^{-1}(7)=\frac{7-1}{2}=3$. ✓<span class="tr">Cek: $f(3)=7$ dan $f^{-1}(7)=\frac{7-1}{2}=3$. ✓</span></p>
+
+ <div class="qset"><div class="qhead"><h3>Practice 2<span class="tr in"> · Latihan 2</span></h3><div class="qnav"></div></div><div class="qbody">
+
+ <article class="q"><header><b>9</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=x+4$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=x+4$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1: write $y=\dots$<span class="tr">Langkah 1: tulis $y=\dots$</span>$$y=x+4$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=y+4$$</li>
+ <li>Step 3: make $y$ the subject.<span class="tr">Langkah 3: jadikan $y$ subjek.</span>$$y=x-4$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=x-4$</p></details></article>
+
+ <article class="q"><header><b>10</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=5x-2$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=5x-2$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1: write $y=\dots$<span class="tr">Langkah 1: tulis $y=\dots$</span>$$y=5x-2$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=5y-2$$</li>
+ <li>Step 3: make $y$ the subject.<span class="tr">Langkah 3: jadikan $y$ subjek.</span>$$\begin{aligned}5y&=x+2\\y&=\dfrac{x+2}{5}\end{aligned}$$</li>
+ <li>Check: $f(1)=3$ and $f^{-1}(3)=\frac55=1$. ✓<span class="tr">Cek: $f(1)=3$ dan $f^{-1}(3)=\frac55=1$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\dfrac{x+2}{5}$</p></details></article>
+
+ <article class="q"><header><b>11</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=7-2x$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=7-2x$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=7-2x$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=7-2y$$</li>
+ <li>Step 3: move $2y$ to the left and $x$ to the right.<span class="tr">Langkah 3: pindahkan $2y$ ke kiri dan $x$ ke kanan.</span>$$\begin{aligned}2y&=7-x\\y&=\dfrac{7-x}{2}\end{aligned}$$</li>
+ <li>Check: $f(2)=3$ and $f^{-1}(3)=\frac42=2$. ✓<span class="tr">Cek: $f(2)=3$ dan $f^{-1}(3)=\frac42=2$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\dfrac{7-x}{2}$</p></details></article>
+
+ <article class="q"><header><b>12</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=\dfrac{3x+1}{4}$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=\dfrac{3x+1}{4}$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=\dfrac{3x+1}{4}$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=\dfrac{3y+1}{4}$$</li>
+ <li>Step 3: multiply both sides by $4$, then solve for $y$.<span class="tr">Langkah 3: kalikan kedua ruas dengan $4$, lalu selesaikan untuk $y$.</span>$$\begin{aligned}4x&=3y+1\\3y&=4x-1\\y&=\dfrac{4x-1}{3}\end{aligned}$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\dfrac{4x-1}{3}$</p></details></article>
+
+ <article class="q"><header><b>13</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=x^3-8$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=x^3-8$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=x^3-8$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=y^3-8$$</li>
+ <li>Step 3: add $8$, then take the cube root.<span class="tr">Langkah 3: tambahkan $8$, lalu ambil akar pangkat tiga.</span>$$\begin{aligned}y^3&=x+8\\y&=\sqrt[3]{x+8}\end{aligned}$$</li>
+ <li>Check: $f(2)=0$ and $f^{-1}(0)=\sqrt[3]{8}=2$. ✓<span class="tr">Cek: $f(2)=0$ dan $f^{-1}(0)=\sqrt[3]{8}=2$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\sqrt[3]{x+8}$</p></details></article>
+
+ <article class="q"><header><b>14</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=\dfrac{1}{x+3},\ x\ne-3$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=\dfrac{1}{x+3},\ x\ne-3$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=\dfrac{1}{x+3}$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=\dfrac{1}{y+3}$$</li>
+ <li>Step 3: flip both sides, then subtract $3$.<span class="tr">Langkah 3: balik kedua ruas, lalu kurangi $3$.</span>$$\begin{aligned}y+3&=\dfrac1x\\y&=\dfrac1x-3\end{aligned}$$</li>
+ <li>We cannot divide by $0$, so $x\ne0$.<span class="tr">Kita tidak bisa membagi dengan $0$, jadi $x\ne0$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\dfrac1x-3,\ x\ne0$</p></details></article>
+
+ <article class="q"><header><b>15</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=\sqrt{2x-1},\ x\ge\tfrac12$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=\sqrt{2x-1},\ x\ge\tfrac12$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=\sqrt{2x-1}$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=\sqrt{2y-1}$$</li>
+ <li>Step 3: square both sides, then solve for $y$.<span class="tr">Langkah 3: kuadratkan kedua ruas, lalu selesaikan untuk $y$.</span>$$\begin{aligned}x^2&=2y-1\\2y&=x^2+1\\y&=\dfrac{x^2+1}{2}\end{aligned}$$</li>
+ <li>A square root is never negative, so the outputs of $f$ are $\ge0$. These become the inputs of $f^{-1}$: $x\ge0$.<span class="tr">Akar kuadrat tidak pernah negatif, jadi output $f$ adalah $\ge0$. Output ini menjadi input $f^{-1}$: $x\ge0$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\dfrac{x^2+1}{2},\ x\ge0$</p></details></article>
+
+ <article class="q"><header><b>16</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=\dfrac{2x+1}{x-3},\ x\ne3$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=\dfrac{2x+1}{x-3},\ x\ne3$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=\dfrac{2x+1}{x-3}$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=\dfrac{2y+1}{y-3}$$</li>
+ <li>Step 3a: multiply both sides by $(y-3)$ and expand.<span class="tr">Langkah 3a: kalikan kedua ruas dengan $(y-3)$ lalu jabarkan.</span>$$\begin{aligned}x(y-3)&=2y+1\\xy-3x&=2y+1\end{aligned}$$</li>
+ <li>Step 3b: put all $y$ terms on the left, everything else on the right.<span class="tr">Langkah 3b: kumpulkan suku $y$ di kiri, sisanya di kanan.</span>$$xy-2y=3x+1$$</li>
+ <li>Step 3c: factorise $y$, then divide.<span class="tr">Langkah 3c: faktorkan $y$, lalu bagi.</span>$$\begin{aligned}y(x-2)&=3x+1\\y&=\dfrac{3x+1}{x-2}\end{aligned}$$</li>
+ <li>Check: $f(4)=9$ and $f^{-1}(9)=\frac{28}{7}=4$. ✓<span class="tr">Cek: $f(4)=9$ dan $f^{-1}(9)=\frac{28}{7}=4$. ✓</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\dfrac{3x+1}{x-2},\ x\ne2$</p></details></article>
+
+ <article class="q"><header><b>17</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=e^x+2$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=e^x+2$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=e^x+2$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=e^y+2$$</li>
+ <li>Step 3: subtract $2$, then take $\ln$ of both sides ($\ln$ undoes $e$).<span class="tr">Langkah 3: kurangi $2$, lalu ambil $\ln$ kedua ruas ($\ln$ membatalkan $e$).</span>$$\begin{aligned}e^y&=x-2\\y&=\ln(x-2)\end{aligned}$$</li>
+ <li>$\ln$ needs a positive number, so $x-2&gt;0$, i.e. $x&gt;2$.<span class="tr">$\ln$ membutuhkan bilangan positif, jadi $x-2&gt;0$, yaitu $x&gt;2$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\ln(x-2),\ x&gt;2$</p></details></article>
+
+ <article class="q"><header><b>18</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>Find $f^{-1}(x)$ when $f(x)=\ln(x-1),\ x&gt;1$.<span class="tr">Tentukan $f^{-1}(x)$ jika $f(x)=\ln(x-1),\ x&gt;1$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Step 1:<span class="tr">Langkah 1:</span>$$y=\ln(x-1)$$</li>
+ <li>Step 2: swap $x$ and $y$.<span class="tr">Langkah 2: tukar $x$ dan $y$.</span>$$x=\ln(y-1)$$</li>
+ <li>Step 3: use $e$ on both sides ($e$ undoes $\ln$), then add $1$.<span class="tr">Langkah 3: gunakan $e$ pada kedua ruas ($e$ membatalkan $\ln$), lalu tambah $1$.</span>$$\begin{aligned}y-1&=e^x\\y&=e^x+1\end{aligned}$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=e^x+1$</p></details></article>
+
+ </div><div class="qfoot"><button type="button" class="prev">← Previous <span class="tr in">· Sebelumnya</span></button><span class="cnt"></span><button type="button" class="next">Next <span class="tr in">· Berikutnya</span> →</button></div></div>
+</section>
+
+<!-- ================= SECTION 3 ================= -->
+<section class="sec" id="s3">
+ <h2><span class="num">3</span>The graph: swap every point<span class="tr">Grafiknya: tukar setiap titik</span></h2>
+ <div class="two">
+  <div>
+   <p>The inverse swaps input and output, so every point $(x,y)$ on $f$ becomes $(y,x)$ on $f^{-1}$.<span class="tr">Invers menukar input dan output, jadi setiap titik $(x,y)$ pada $f$ menjadi $(y,x)$ pada $f^{-1}$.</span></p>
+   <div class="scroll"><table>
+    <thead><tr><th>On $f$<span class="tr">Pada $f$</span></th><th>On $f^{-1}$<span class="tr">Pada $f^{-1}$</span></th></tr></thead>
+    <tbody><tr><td>$(0,1)$</td><td>$(1,0)$</td></tr><tr><td>$(1,3)$</td><td>$(3,1)$</td></tr><tr><td>$(2,5)$</td><td>$(5,2)$</td></tr></tbody>
+   </table></div>
+   <p style="margin-top:12px">Swapping all the points is the same as <b>folding the paper along the line $y=x$</b>.<span class="tr">Menukar semua titik sama dengan <b>melipat kertas sepanjang garis $y=x$</b>.</span></p>
+  </div>
+  <div class="fig" data-fig="M1"></div>
+ </div>
+ <div class="kp"><h4>KEY POINT<span class="tr in"> · POIN PENTING</span></h4><div>
+  <p>The graph of $f^{-1}$ is the reflection (mirror image) of the graph of $f$ in the line $y=x$.<span class="tr">Grafik $f^{-1}$ adalah pencerminan (bayangan cermin) dari grafik $f$ terhadap garis $y=x$.</span></p>
+  <p style="margin:0">This works because $ff^{-1}(x)=x=f^{-1}f(x)$: the two machines cancel each other out.<span class="tr">Ini berlaku karena $ff^{-1}(x)=x=f^{-1}f(x)$: kedua mesin saling membatalkan.</span></p>
+ </div></div>
+ <p>Use the explorer at the top of the page to see this for other functions.<span class="tr">Gunakan grafik interaktif di bagian atas halaman untuk melihatnya pada fungsi lain.</span></p>
+
+ <div class="qset"><div class="qhead"><h3>Practice 3<span class="tr in"> · Latihan 3</span></h3><div class="qnav"></div></div><div class="qbody">
+
+ <article class="q"><header><b>19</b><span>Swap a point <span class="tr in">· Tukar titik</span></span></header>
+ <p>The point $(3,7)$ is on the graph of $y=f(x)$. Which point is on the graph of $y=f^{-1}(x)$?<span class="tr">Titik $(3,7)$ ada pada grafik $y=f(x)$. Titik mana yang ada pada grafik $y=f^{-1}(x)$?</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Swap the coordinates: $(x,y)\to(y,x)$.<span class="tr">Tukar koordinatnya: $(x,y)\to(y,x)$.</span>$$(3,7)\to(7,3)$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $(7,3)$</p></details></article>
+
+ <article class="q"><header><b>20</b><span>Swap points <span class="tr in">· Tukar titik</span></span></header>
+ <p>The graph of $y=f(x)$ passes through $(0,4)$, $(2,0)$ and $(-1,6)$.<span class="tr">Grafik $y=f(x)$ melalui $(0,4)$, $(2,0)$, dan $(-1,6)$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Write down three points on $y=f^{-1}(x)$.<span class="tr">Tuliskan tiga titik pada $y=f^{-1}(x)$.</span></li><li><i class="pl">(b)</i>Where does $y=f^{-1}(x)$ cross the $y$-axis?<span class="tr">Di mana $y=f^{-1}(x)$ memotong sumbu-$y$?</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Swap each point.<span class="tr">(a) Tukar setiap titik.</span>$$\begin{aligned}(0,4)&\to(4,0)\\(2,0)&\to(0,2)\\(-1,6)&\to(6,-1)\end{aligned}$$</li>
+ <li>(b) A point on the $y$-axis has $x=0$. That is $(0,2)$.<span class="tr">(b) Titik pada sumbu-$y$ memiliki $x=0$. Yaitu $(0,2)$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $(4,0)$, $(0,2)$, $(6,-1)$<br>(b) $(0,2)$</p></details></article>
+
+ <article class="q"><header><b>21</b><span>Swap points <span class="tr in">· Tukar titik</span></span></header>
+ <p>$f(x)=3x-4$. The point $(k,5)$ is on the graph of $y=f^{-1}(x)$. Find $k$.<span class="tr">$f(x)=3x-4$. Titik $(k,5)$ ada pada grafik $y=f^{-1}(x)$. Tentukan $k$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Swap back: if $(k,5)$ is on $f^{-1}$, then $(5,k)$ is on $f$.<span class="tr">Tukar balik: jika $(k,5)$ ada pada $f^{-1}$, maka $(5,k)$ ada pada $f$.</span></li>
+ <li>So $k=f(5)$.<span class="tr">Jadi $k=f(5)$.</span>$$k=3(5)-4=11$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $k=11$</p></details></article>
+
+ <article class="q"><header><b>22</b><span>Draw the inverse <span class="tr in">· Gambar invers</span></span></header>
+ <p>The graph of $y=f(x)$ is made of two line segments joining $(-2,-3)$, $(0,1)$ and $(3,4)$. Draw $y=f^{-1}(x)$.<span class="tr">Grafik $y=f(x)$ terdiri dari dua ruas garis yang menghubungkan $(-2,-3)$, $(0,1)$, dan $(3,4)$. Gambar $y=f^{-1}(x)$.</span></p>
+ <div class="fig" data-fig="q27"></div>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Swap the three corner points.<span class="tr">Tukar ketiga titik sudutnya.</span>$$\begin{aligned}(-2,-3)&\to(-3,-2)\\(0,1)&\to(1,0)\\(3,4)&\to(4,3)\end{aligned}$$</li>
+ <li>Join the new points with straight lines.<span class="tr">Hubungkan titik-titik baru dengan garis lurus.</span></li>
+ </ol><div class="fig" data-fig="q27s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> segments joining $(-3,-2)$, $(1,0)$, $(4,3)$</p></details></article>
+
+ <article class="q"><header><b>23</b><span>Draw the inverse <span class="tr in">· Gambar invers</span></span></header>
+ <p>The diagram shows $y=e^x$. Its inverse is $y=\ln x$. Sketch $y=\ln x$.<span class="tr">Diagram menunjukkan $y=e^x$. Inversnya adalah $y=\ln x$. Buat sketsa $y=\ln x$.</span></p>
+ <div class="fig" data-fig="q28"></div>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Swap the point $(0,1)$.<span class="tr">Tukar titik $(0,1)$.</span>$$(0,1)\to(1,0)$$</li>
+ <li>$e^x$ gets close to the line $y=0$ but never touches it. After swapping, $\ln x$ gets close to the line $x=0$.<span class="tr">$e^x$ mendekati garis $y=0$ tetapi tidak pernah menyentuhnya. Setelah ditukar, $\ln x$ mendekati garis $x=0$.</span></li>
+ <li>Fold the graph along $y=x$.<span class="tr">Lipat grafiknya di garis $y=x$.</span></li>
+ </ol><div class="fig" data-fig="q28s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $y=\ln x$ passes through $(1,0)$ and gets close to $x=0$</p></details></article>
+
+ <article class="q"><header><b>24</b><span>Draw the inverse <span class="tr in">· Gambar invers</span></span></header>
+ <p>The diagram shows $f(x)=\tfrac12x+1$ for $-4\le x\le4$. Draw the graph of $f^{-1}(x)$.<span class="tr">Diagram menunjukkan $f(x)=\tfrac12x+1$ untuk $-4\le x\le4$. Gambar grafik $f^{-1}(x)$.</span></p>
+ <div class="fig" data-fig="q31a"></div>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Find the end points of $f$.<span class="tr">Tentukan titik ujung $f$.</span>$$\begin{aligned}f(-4)&=-1\\f(4)&=3\end{aligned}$$</li>
+ <li>Swap them.<span class="tr">Tukar keduanya.</span>$$\begin{aligned}(-4,-1)&\to(-1,-4)\\(4,3)&\to(3,4)\end{aligned}$$</li>
+ <li>Join them with a straight line.<span class="tr">Hubungkan dengan garis lurus.</span></li>
+ </ol><div class="fig" data-fig="q31as"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> a line from $(-1,-4)$ to $(3,4)$</p></details></article>
+
+ <article class="q"><header><b>25</b><span>Draw the inverse <span class="tr in">· Gambar invers</span></span></header>
+ <p>The diagram shows $f(x)=\sqrt{x+3}+1$ for $x\ge-3$. Draw the graph of $f^{-1}(x)$.<span class="tr">Diagram menunjukkan $f(x)=\sqrt{x+3}+1$ untuk $x\ge-3$. Gambar grafik $f^{-1}(x)$.</span></p>
+ <div class="fig" data-fig="q31b"></div>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Pick easy points on $f$.<span class="tr">Pilih titik-titik yang mudah pada $f$.</span>$$\begin{aligned}f(-3)&=1\\f(1)&=3\\f(6)&=4\end{aligned}$$</li>
+ <li>Swap them.<span class="tr">Tukar titik-titiknya.</span>$$\begin{aligned}(-3,1)&\to(1,-3)\\(1,3)&\to(3,1)\\(6,4)&\to(4,6)\end{aligned}$$</li>
+ <li>Join them with the same curved shape.<span class="tr">Hubungkan dengan bentuk lengkung yang sama.</span></li>
+ </ol><div class="fig" data-fig="q31bs"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> a curve starting at $(1,-3)$, through $(3,1)$ and $(4,6)$</p></details></article>
+
+ <article class="q"><header><b>26</b><span>Gradient <span class="tr in">· Gradien</span></span></header>
+ <p>$f(x)=4x+1$. The gradient of $y=f(x)$ is $4$. What is the gradient of $y=f^{-1}(x)$?<span class="tr">$f(x)=4x+1$. Gradien $y=f(x)$ adalah $4$. Berapa gradien $y=f^{-1}(x)$?</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Find $f^{-1}(x)$ with the 3 steps.<span class="tr">Cari $f^{-1}(x)$ dengan 3 langkah.</span>$$\begin{aligned}y&=4x+1\\x&=4y+1\\4y&=x-1\\y&=\tfrac14x-\tfrac14\end{aligned}$$</li>
+ <li>The number in front of $x$ is the gradient: $\tfrac14$.<span class="tr">Angka di depan $x$ adalah gradiennya: $\tfrac14$.</span></li>
+ <li>Swapping $x$ and $y$ turns a gradient $m$ into $\dfrac1m$.<span class="tr">Menukar $x$ dan $y$ mengubah gradien $m$ menjadi $\dfrac1m$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $\tfrac14$</p></details></article>
+
+ </div><div class="qfoot"><button type="button" class="prev">← Previous <span class="tr in">· Sebelumnya</span></button><span class="cnt"></span><button type="button" class="next">Next <span class="tr in">· Berikutnya</span> →</button></div></div>
+</section>
+
+<!-- ================= SECTION 4 ================= -->
+<section class="sec" id="s4">
+ <h2><span class="num">4</span>Domain and range swap too<span class="tr">Domain dan range juga bertukar</span></h2>
+ <div class="two">
+  <div>
+   <p>Domain = the $x$-values you may put in. Range = the $y$-values that come out.<span class="tr">Domain = nilai $x$ yang boleh dimasukkan. Range = nilai $y$ yang keluar.</span></p>
+   <p>Since $x$ and $y$ swap, the domain and range swap.<span class="tr">Karena $x$ dan $y$ bertukar, domain dan range juga bertukar.</span></p>
+   <p>Example: $f(x)=2x+1$ for $0\le x\le3$. The outputs go from $f(0)=1$ to $f(3)=7$.<span class="tr">Contoh: $f(x)=2x+1$ untuk $0\le x\le3$. Outputnya dari $f(0)=1$ sampai $f(3)=7$.</span></p>
+   <div class="scroll"><table>
+    <thead><tr><th></th><th>$f$</th><th>$f^{-1}$</th></tr></thead>
+    <tbody><tr><td>Domain</td><td>$0\le x\le3$</td><td>$1\le x\le7$</td></tr><tr><td>Range</td><td>$1\le f(x)\le7$</td><td>$0\le f^{-1}(x)\le3$</td></tr></tbody>
+   </table></div>
+  </div>
+  <div><div class="fig" data-fig="M2"></div><p class="cap">End points $(0,1)\to(1,0)$ and $(3,7)\to(7,3)$<span class="tr">Titik ujung ikut ditukar</span></p></div>
+ </div>
+
+ <div class="qset"><div class="qhead"><h3>Practice 4<span class="tr in"> · Latihan 4</span></h3><div class="qnav"></div></div><div class="qbody">
+
+ <article class="q"><header><b>27</b><span>Domain and range <span class="tr in">· Domain dan range</span></span></header>
+ <p>$f(x)=3x-2$ for $-1\le x\le3$.<span class="tr">$f(x)=3x-2$ untuk $-1\le x\le3$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Find the range of $f$.<span class="tr">Tentukan range $f$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(c)</i>State the domain and range of $f^{-1}$.<span class="tr">Tuliskan domain dan range $f^{-1}$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Put in the end points.<span class="tr">(a) Masukkan titik ujungnya.</span>$$\begin{aligned}f(-1)&=-5\\f(3)&=7\end{aligned}$$ So the range is $-5\le f(x)\le7$.<span class="tr">Jadi range-nya $-5\le f(x)\le7$.</span></li>
+ <li>(b) Use the 3 steps.<span class="tr">(b) Gunakan 3 langkah.</span>$$\begin{aligned}y&=3x-2\\x&=3y-2\\3y&=x+2\\y&=\dfrac{x+2}{3}\end{aligned}$$</li>
+ <li>(c) Swap domain and range of $f$.<span class="tr">(c) Tukar domain dan range $f$.</span>$$\begin{aligned}\text{domain of } f^{-1}&:\ -5\le x\le7\\\text{range of } f^{-1}&:\ -1\le f^{-1}(x)\le3\end{aligned}$$</li>
+ </ol><div class="fig" data-fig="q8s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $-5\le f(x)\le7$<br>(b) $f^{-1}(x)=\dfrac{x+2}{3}$<br>(c) domain $-5\le x\le7$, range $-1\le f^{-1}(x)\le3$</p></details></article>
+
+ <article class="q"><header><b>28</b><span>Domain and range <span class="tr in">· Domain dan range</span></span></header>
+ <p>$f(x)=x+3$ for $0\le x\le5$.<span class="tr">$f(x)=x+3$ untuk $0\le x\le5$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Find the range of $f$.<span class="tr">Tentukan range $f$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(c)</i>State the domain and range of $f^{-1}$.<span class="tr">Tuliskan domain dan range $f^{-1}$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) $f(0)=3$ and $f(5)=8$, so $3\le f(x)\le8$.<span class="tr">(a) $f(0)=3$ dan $f(5)=8$, jadi $3\le f(x)\le8$.</span></li>
+ <li>(b) The reverse machine of "$+3$" is "$-3$".<span class="tr">(b) Mesin kebalikan dari "$+3$" adalah "$-3$".</span>$$f^{-1}(x)=x-3$$</li>
+ <li>(c) Swap: domain $3\le x\le8$, range $0\le f^{-1}(x)\le5$.<span class="tr">(c) Tukar: domain $3\le x\le8$, range $0\le f^{-1}(x)\le5$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $3\le f(x)\le8$<br>(b) $x-3$<br>(c) domain $3\le x\le8$, range $0\le f^{-1}(x)\le5$</p></details></article>
+
+ <article class="q"><header><b>29</b><span>Domain and range <span class="tr in">· Domain dan range</span></span></header>
+ <p>$f(x)=\sqrt{x-4}+1$ for $x\ge4$.<span class="tr">$f(x)=\sqrt{x-4}+1$ untuk $x\ge4$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>State the range of $f$.<span class="tr">Tuliskan range $f$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(c)</i>State the domain of $f^{-1}$.<span class="tr">Tuliskan domain $f^{-1}$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) $\sqrt{x-4}$ is never negative, so the smallest output is $0+1=1$. Range: $f(x)\ge1$.<span class="tr">(a) $\sqrt{x-4}$ tidak pernah negatif, jadi output terkecil adalah $0+1=1$. Range: $f(x)\ge1$.</span></li>
+ <li>(b) Use the 3 steps.<span class="tr">(b) Gunakan 3 langkah.</span>$$\begin{aligned}y&=\sqrt{x-4}+1\\x&=\sqrt{y-4}+1\\x-1&=\sqrt{y-4}\\(x-1)^2&=y-4\\y&=(x-1)^2+4\end{aligned}$$</li>
+ <li>(c) Domain of $f^{-1}$ = range of $f$: $x\ge1$.<span class="tr">(c) Domain $f^{-1}$ = range $f$: $x\ge1$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f(x)\ge1$<br>(b) $f^{-1}(x)=(x-1)^2+4$<br>(c) $x\ge1$</p></details></article>
+
+ <article class="q"><header><b>30</b><span>Domain and range <span class="tr in">· Domain dan range</span></span></header>
+ <p>$f(x)=e^x$ for all $x$, and $f^{-1}(x)=\ln x$.<span class="tr">$f(x)=e^x$ untuk semua $x$, dan $f^{-1}(x)=\ln x$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>State the range of $f$.<span class="tr">Tuliskan range $f$.</span></li><li><i class="pl">(b)</i>State the domain of $f^{-1}$.<span class="tr">Tuliskan domain $f^{-1}$.</span></li><li><i class="pl">(c)</i>Explain why $\ln(-2)$ does not exist.<span class="tr">Jelaskan mengapa $\ln(-2)$ tidak ada.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) $e^x$ is always positive. Range: $f(x)&gt;0$.<span class="tr">(a) $e^x$ selalu positif. Range: $f(x)&gt;0$.</span></li>
+ <li>(b) Domain of $f^{-1}$ = range of $f$: $x&gt;0$.<span class="tr">(b) Domain $f^{-1}$ = range $f$: $x&gt;0$.</span></li>
+ <li>(c) $-2$ is not an output of $e^x$, so the reverse machine $\ln$ cannot take it as an input.<span class="tr">(c) $-2$ bukan output dari $e^x$, jadi mesin kebalikan $\ln$ tidak bisa menerimanya sebagai input.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f(x)&gt;0$<br>(b) $x&gt;0$<br>(c) $-2$ is not in the domain of $\ln x$</p></details></article>
+
+ <article class="q"><header><b>31</b><span>Graph and inverse <span class="tr in">· Grafik dan invers</span></span></header>
+ <p>The diagram shows $f(x)=\dfrac{6}{x+3}$ for $x\ge0$.<span class="tr">Diagram menunjukkan $f(x)=\dfrac{6}{x+3}$ untuk $x\ge0$.</span></p>
+ <div class="fig" data-fig="q23"></div>
+ <ol class="parts"><li><i class="pl">(a)</i>State the range of $f$.<span class="tr">Tuliskan range $f$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(c)</i>State the domain of $f^{-1}$.<span class="tr">Tuliskan domain $f^{-1}$.</span></li><li><i class="pl">(d)</i>Sketch $y=f^{-1}(x)$ on the same diagram.<span class="tr">Buat sketsa $y=f^{-1}(x)$ pada diagram yang sama.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) The graph starts at $f(0)=2$ and goes down towards $0$, but never reaches $0$.<span class="tr">(a) Grafik mulai dari $f(0)=2$ lalu turun mendekati $0$, tetapi tidak pernah mencapai $0$.</span>$$0&lt;f(x)\le2$$</li>
+ <li>(b) Use the 3 steps.<span class="tr">(b) Gunakan 3 langkah.</span>$$\begin{aligned}y&=\dfrac{6}{x+3}\\x&=\dfrac{6}{y+3}\\y+3&=\dfrac6x\\y&=\dfrac6x-3\end{aligned}$$</li>
+ <li>(c) Domain of $f^{-1}$ = range of $f$: $0&lt;x\le2$.<span class="tr">(c) Domain $f^{-1}$ = range $f$: $0&lt;x\le2$.</span></li>
+ <li>(d) Swap $(0,2)\to(2,0)$ and fold along $y=x$.<span class="tr">(d) Tukar $(0,2)\to(2,0)$ lalu lipat di $y=x$.</span></li>
+ </ol><div class="fig" data-fig="q23s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $0&lt;f(x)\le2$<br>(b) $f^{-1}(x)=\dfrac6x-3$<br>(c) $0&lt;x\le2$</p></details></article>
+
+ <article class="q"><header><b>32</b><span>Domain and range <span class="tr in">· Domain dan range</span></span></header>
+ <p>$f(x)=\dfrac{4}{x-1}$ for $x&gt;1$.<span class="tr">$f(x)=\dfrac{4}{x-1}$ untuk $x&gt;1$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>State the range of $f$.<span class="tr">Tuliskan range $f$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$ and state its domain.<span class="tr">Tentukan $f^{-1}(x)$ dan tuliskan domainnya.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) For $x&gt;1$, the bottom $x-1$ is positive, so $f(x)&gt;0$.<span class="tr">(a) Untuk $x&gt;1$, penyebut $x-1$ positif, jadi $f(x)&gt;0$.</span></li>
+ <li>(b) Use the 3 steps.<span class="tr">(b) Gunakan 3 langkah.</span>$$\begin{aligned}y&=\dfrac{4}{x-1}\\x&=\dfrac{4}{y-1}\\y-1&=\dfrac4x\\y&=\dfrac4x+1\end{aligned}$$</li>
+ <li>Domain of $f^{-1}$ = range of $f$: $x&gt;0$.<span class="tr">Domain $f^{-1}$ = range $f$: $x&gt;0$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f(x)&gt;0$<br>(b) $f^{-1}(x)=\dfrac4x+1,\ x&gt;0$</p></details></article>
+
+ <article class="q"><header><b>33</b><span>Domain and range <span class="tr in">· Domain dan range</span></span></header>
+ <p>$f(x)=\dfrac1x+2$ for $x&gt;0$.<span class="tr">$f(x)=\dfrac1x+2$ untuk $x&gt;0$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>State the range of $f$.<span class="tr">Tuliskan range $f$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$ and state its domain.<span class="tr">Tentukan $f^{-1}(x)$ dan tuliskan domainnya.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) For $x&gt;0$, $\dfrac1x&gt;0$, so $f(x)&gt;2$.<span class="tr">(a) Untuk $x&gt;0$, $\dfrac1x&gt;0$, jadi $f(x)&gt;2$.</span></li>
+ <li>(b) Use the 3 steps.<span class="tr">(b) Gunakan 3 langkah.</span>$$\begin{aligned}y&=\dfrac1x+2\\x&=\dfrac1y+2\\\dfrac1y&=x-2\\y&=\dfrac{1}{x-2}\end{aligned}$$</li>
+ <li>Domain of $f^{-1}$ = range of $f$: $x&gt;2$.<span class="tr">Domain $f^{-1}$ = range $f$: $x&gt;2$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f(x)&gt;2$<br>(b) $f^{-1}(x)=\dfrac{1}{x-2},\ x&gt;2$</p></details></article>
+
+ <article class="q"><header><b>34</b><span>Working backwards <span class="tr in">· Bekerja mundur</span></span></header>
+ <p>The inverse of $f$ is $f^{-1}(x)=\sqrt{x-2}$ for $x\ge2$.<span class="tr">Invers dari $f$ adalah $f^{-1}(x)=\sqrt{x-2}$ untuk $x\ge2$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Find $f(x)$.<span class="tr">Tentukan $f(x)$.</span></li><li><i class="pl">(b)</i>State the range of $f$.<span class="tr">Tuliskan range $f$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) The reverse of the reverse machine is the original machine. Use the 3 steps on $\sqrt{x-2}$.<span class="tr">(a) Kebalikan dari mesin kebalikan adalah mesin aslinya. Gunakan 3 langkah pada $\sqrt{x-2}$.</span>$$\begin{aligned}y&=\sqrt{x-2}\\x&=\sqrt{y-2}\\x^2&=y-2\\y&=x^2+2\end{aligned}$$</li>
+ <li>(b) Range of $f$ = domain of $f^{-1}$: $f(x)\ge2$.<span class="tr">(b) Range $f$ = domain $f^{-1}$: $f(x)\ge2$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f(x)=x^2+2,\ x\ge0$<br>(b) $f(x)\ge2$</p></details></article>
+
+ </div><div class="qfoot"><button type="button" class="prev">← Previous <span class="tr in">· Sebelumnya</span></button><span class="cnt"></span><button type="button" class="next">Next <span class="tr in">· Berikutnya</span> →</button></div></div>
+</section>
+
+<!-- ================= SECTION 5 ================= -->
+<section class="sec" id="s5">
+ <h2><span class="num">5</span>When is there no inverse?<span class="tr">Kapan tidak ada invers?</span></h2>
+ <div class="two">
+  <div>
+   <p>Look at $f(x)=x^2$: both $2$ and $-2$ give $4$.<span class="tr">Lihat $f(x)=x^2$: $2$ dan $-2$ sama-sama menghasilkan $4$.</span></p>
+   <p>The reverse machine gets confused: should $4$ go back to $2$ or to $-2$? So there is no inverse.<span class="tr">Mesin kebalikannya bingung: $4$ harus kembali ke $2$ atau ke $-2$? Jadi tidak ada invers.</span></p>
+   <p><b>Quick test:</b> if a horizontal line cuts the graph twice, there is no inverse.<span class="tr">Tes cepat: jika garis mendatar memotong grafik dua kali, tidak ada invers.</span></p>
+   <p><b>Fix:</b> keep only one side of the graph, for example $x\ge0$. Then each output comes from one input only.<span class="tr">Solusi: ambil satu sisi grafik saja, misalnya $x\ge0$. Maka setiap output berasal dari satu input saja.</span></p>
+  </div>
+  <div class="fig" data-fig="L1"></div>
+ </div>
+ <div class="box">
+  <h3>Example<span class="tr">Contoh</span></h3>
+  <p>$f(x)=(x-1)^2+1$ for $1\le x\le3$. Here we keep only the right side of the curve, so $f^{-1}$ exists.<span class="tr">$f(x)=(x-1)^2+1$ untuk $1\le x\le3$. Di sini kita hanya mengambil sisi kanan kurva, jadi $f^{-1}$ ada.</span></p>
+  $$\begin{aligned}y&=(x-1)^2+1&&\text{Step 1}\\x&=(y-1)^2+1&&\text{Step 2: swap}\\(y-1)^2&=x-1&&\text{Step 3}\\y-1&=\sqrt{x-1}\\y&=1+\sqrt{x-1}\end{aligned}$$
+  <p>We use $+\sqrt{\ }$ because we kept the right side, where $y\ge1$.<span class="tr">Kita pakai $+\sqrt{\ }$ karena kita mengambil sisi kanan, yaitu $y\ge1$.</span></p>
+  <div class="pair">
+   <div><div class="fig" data-fig="LWa"></div></div>
+   <div class="arr">Fold along $y=x$ →<span class="tr">Lipat di $y=x$</span></div>
+   <div><div class="fig" data-fig="LWb"></div></div>
+  </div>
+ </div>
+
+ <div class="qset"><div class="qhead"><h3>Practice 5<span class="tr in"> · Latihan 5</span></h3><div class="qnav"></div></div><div class="qbody">
+
+ <article class="q"><header><b>35</b><span>No inverse <span class="tr in">· Tidak ada invers</span></span></header>
+ <p>$f(x)=x^2+2$ for all $x$. Explain why $f$ has no inverse.<span class="tr">$f(x)=x^2+2$ untuk semua $x$. Jelaskan mengapa $f$ tidak memiliki invers.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Find two inputs with the same output.<span class="tr">Cari dua input yang menghasilkan output sama.</span>$$\begin{aligned}f(1)&=3\\f(-1)&=3\end{aligned}$$</li>
+ <li>The reverse machine would not know whether $3$ goes back to $1$ or to $-1$.<span class="tr">Mesin kebalikan tidak tahu apakah $3$ kembali ke $1$ atau ke $-1$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> two inputs give the same output ($f(1)=f(-1)=3$), so there is no inverse</p></details></article>
+
+ <article class="q"><header><b>36</b><span>Inverse or not? <span class="tr in">· Ada invers atau tidak?</span></span></header>
+ <p>Which of these functions have an inverse?<span class="tr">Fungsi mana yang memiliki invers?</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>$f(x)=2x+1$ for all $x$<span class="tr">$f(x)=2x+1$ untuk semua $x$</span></li><li><i class="pl">(b)</i>$f(x)=x^2$ for all $x$<span class="tr">$f(x)=x^2$ untuk semua $x$</span></li><li><i class="pl">(c)</i>$f(x)=x^3$ for all $x$<span class="tr">$f(x)=x^3$ untuk semua $x$</span></li><li><i class="pl">(d)</i>$f(x)=x^2$ for $x\ge0$<span class="tr">$f(x)=x^2$ untuk $x\ge0$</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) A straight line: every horizontal line cuts it once. Has an inverse.<span class="tr">(a) Garis lurus: setiap garis mendatar memotongnya sekali. Ada invers.</span></li>
+ <li>(b) $f(2)=f(-2)=4$. No inverse.<span class="tr">(b) $f(2)=f(-2)=4$. Tidak ada invers.</span></li>
+ <li>(c) $x^3$ always increases, so every output comes from one input. Has an inverse.<span class="tr">(c) $x^3$ selalu naik, jadi setiap output berasal dari satu input. Ada invers.</span></li>
+ <li>(d) Only the right half of the parabola is kept. Has an inverse.<span class="tr">(d) Hanya setengah kanan parabola yang diambil. Ada invers.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a), (c) and (d)</p></details></article>
+
+ <article class="q"><header><b>37</b><span>Keep one side <span class="tr in">· Ambil satu sisi</span></span></header>
+ <p>$f(x)=(x+1)^2-5$ for $x\ge a$. Find the smallest value of $a$ so that $f$ has an inverse.<span class="tr">$f(x)=(x+1)^2-5$ untuk $x\ge a$. Tentukan nilai $a$ terkecil agar $f$ memiliki invers.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>The lowest point (vertex) is where $x+1=0$, so $x=-1$.<span class="tr">Titik terendah (puncak) ada saat $x+1=0$, jadi $x=-1$.</span></li>
+ <li>To keep only the right side of the curve, start at the vertex: $x\ge-1$.<span class="tr">Untuk mengambil sisi kanan kurva saja, mulai dari titik puncak: $x\ge-1$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $a=-1$</p></details></article>
+
+ <article class="q"><header><b>38</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>$f(x)=(x-1)^2+3$ for $x\ge1$. Find $f^{-1}(x)$.<span class="tr">$f(x)=(x-1)^2+3$ untuk $x\ge1$. Tentukan $f^{-1}(x)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Use the 3 steps.<span class="tr">Gunakan 3 langkah.</span>$$\begin{aligned}y&=(x-1)^2+3\\x&=(y-1)^2+3\\(y-1)^2&=x-3\\y-1&=\sqrt{x-3}\\y&=1+\sqrt{x-3}\end{aligned}$$</li>
+ <li>We use $+\sqrt{\ }$ because the right side was kept ($y\ge1$).<span class="tr">Kita pakai $+\sqrt{\ }$ karena sisi kanan yang diambil ($y\ge1$).</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=1+\sqrt{x-3},\ x\ge3$</p></details></article>
+
+ <article class="q"><header><b>39</b><span>Find and draw <span class="tr in">· Cari dan gambar</span></span></header>
+ <p>The diagram shows $y=(x-2)^2$. Only the solid part, $x\ge2$, is used.<span class="tr">Diagram menunjukkan $y=(x-2)^2$. Hanya bagian tebal, $x\ge2$, yang dipakai.</span></p>
+ <div class="fig" data-fig="q33"></div>
+ <ol class="parts"><li><i class="pl">(a)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(b)</i>Sketch $y=f^{-1}(x)$.<span class="tr">Buat sketsa $y=f^{-1}(x)$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Use the 3 steps.<span class="tr">(a) Gunakan 3 langkah.</span>$$\begin{aligned}y&=(x-2)^2\\x&=(y-2)^2\\y-2&=\sqrt{x}\\y&=2+\sqrt{x}\end{aligned}$$</li>
+ <li>(b) The corner $(2,0)$ swaps to $(0,2)$. Fold along $y=x$.<span class="tr">(b) Titik sudut $(2,0)$ ditukar menjadi $(0,2)$. Lipat di $y=x$.</span></li>
+ </ol><div class="fig" data-fig="q33s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f^{-1}(x)=2+\sqrt x,\ x\ge0$</p></details></article>
+
+ <article class="q"><header><b>40</b><span>Find the inverse <span class="tr in">· Cari invers</span></span></header>
+ <p>$f(x)=5-x^2$ for $x\ge0$. Find $f^{-1}(x)$.<span class="tr">$f(x)=5-x^2$ untuk $x\ge0$. Tentukan $f^{-1}(x)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Use the 3 steps.<span class="tr">Gunakan 3 langkah.</span>$$\begin{aligned}y&=5-x^2\\x&=5-y^2\\y^2&=5-x\\y&=\sqrt{5-x}\end{aligned}$$</li>
+ <li>We use $+\sqrt{\ }$ because $y\ge0$.<span class="tr">Kita pakai $+\sqrt{\ }$ karena $y\ge0$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $f^{-1}(x)=\sqrt{5-x},\ x\le5$</p></details></article>
+
+ <article class="q"><header><b>41</b><span>Complete the square <span class="tr in">· Melengkapkan kuadrat</span></span></header>
+ <p>$f(x)=x^2-6x+10$ for $x\ge3$.<span class="tr">$f(x)=x^2-6x+10$ untuk $x\ge3$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Write $f(x)$ in the form $(x-a)^2+b$.<span class="tr">Tuliskan $f(x)$ dalam bentuk $(x-a)^2+b$.</span></li><li><i class="pl">(b)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Half of $-6$ is $-3$.<span class="tr">(a) Setengah dari $-6$ adalah $-3$.</span>$$\begin{aligned}x^2-6x+10&=(x-3)^2-9+10\\&=(x-3)^2+1\end{aligned}$$</li>
+ <li>(b) Use the 3 steps.<span class="tr">(b) Gunakan 3 langkah.</span>$$\begin{aligned}y&=(x-3)^2+1\\x&=(y-3)^2+1\\(y-3)^2&=x-1\\y-3&=\sqrt{x-1}\\y&=3+\sqrt{x-1}\end{aligned}$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $(x-3)^2+1$<br>(b) $f^{-1}(x)=3+\sqrt{x-1},\ x\ge1$</p></details></article>
+
+ <article class="q"><header><b>42</b><span>Is Ali correct? <span class="tr in">· Apakah Ali benar?</span></span></header>
+ <p>Ali says: "Both diagrams show a function $f$ (red) and its inverse $f^{-1}$ (blue)."<span class="tr">Ali berkata: "Kedua diagram menunjukkan fungsi $f$ (merah) dan inversnya $f^{-1}$ (biru)."</span></p>
+ <p>Diagram 1: $f(x)=4x-x^2$ for $0\le x\le4$. Diagram 2: $f(x)=x^2+1$ for $x\ge0$. Is Ali correct?<span class="tr">Diagram 1: $f(x)=4x-x^2$ untuk $0\le x\le4$. Diagram 2: $f(x)=x^2+1$ untuk $x\ge0$. Apakah Ali benar?</span></p>
+ <div class="figs"><div><div class="lb">Diagram 1</div><div class="fig" data-fig="q36a"></div></div><div><div class="lb">Diagram 2</div><div class="fig" data-fig="q36b"></div></div></div>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Diagram 1: two inputs give the same output.<span class="tr">Diagram 1: dua input menghasilkan output yang sama.</span>$$\begin{aligned}f(1)&=3\\f(3)&=3\end{aligned}$$ So $f$ has no inverse. The blue curve is not a function.<span class="tr">Jadi $f$ tidak memiliki invers. Kurva biru bukan fungsi.</span></li>
+ <li>Diagram 2: $f$ always increases, so it has an inverse. The blue curve is correct.<span class="tr">Diagram 2: $f$ selalu naik, jadi memiliki invers. Kurva biru benar.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> Ali is not correct. Only Diagram 2 shows a function and its inverse.</p></details></article>
+
+ </div><div class="qfoot"><button type="button" class="prev">← Previous <span class="tr in">· Sebelumnya</span></button><span class="cnt"></span><button type="button" class="next">Next <span class="tr in">· Berikutnya</span> →</button></div></div>
+</section>
+
+<!-- ================= SECTION 6 ================= -->
+<section class="sec" id="s6">
+ <h2><span class="num">6</span>Everything else is just "swap $x$ and $y$"<span class="tr">Semua yang lain hanyalah "tukar $x$ dan $y$"</span></h2>
+ <p>Each fact below comes from the same idea.<span class="tr">Setiap fakta di bawah ini berasal dari ide yang sama.</span></p>
+ <div class="cards">
+  <div class="card"><h3>Intercepts swap<span class="tr">Titik potong bertukar</span></h3>
+   <p>$f$ cuts the $y$-axis at $(0,4)$ → $f^{-1}$ cuts the $x$-axis at $(4,0)$.<span class="tr">$f$ memotong sumbu-$y$ di $(0,4)$ → $f^{-1}$ memotong sumbu-$x$ di $(4,0)$.</span></p></div>
+  <div class="card"><h3>Asymptotes swap<span class="tr">Asimtot bertukar</span></h3>
+   <p>Asymptote $y=3$ on $f$ → asymptote $x=3$ on $f^{-1}$.<span class="tr">Asimtot $y=3$ pada $f$ → asimtot $x=3$ pada $f^{-1}$.</span></p></div>
+  <div class="card"><h3>Where $f$ and $f^{-1}$ meet<span class="tr">Titik potong $f$ dan $f^{-1}$</span></h3>
+   <p>If $f$ is increasing, they meet on the fold line $y=x$, so just solve $f(x)=x$.<span class="tr">Jika $f$ naik, keduanya bertemu di garis lipat $y=x$, jadi cukup selesaikan $f(x)=x$.</span></p></div>
+  <div class="card"><h3>Self-inverse<span class="tr">Self-inverse</span></h3>
+   <p>Some functions are their own reverse machine, like $f(x)=\dfrac1x$: $2\to\frac12\to2$. Their graph does not change when folded along $y=x$.<span class="tr">Beberapa fungsi adalah mesin kebalikannya sendiri, seperti $f(x)=\dfrac1x$: $2\to\frac12\to2$. Grafiknya tidak berubah saat dilipat di $y=x$.</span></p></div>
+ </div>
+ <div class="two" style="margin-top:14px">
+  <div class="fig" data-fig="L2"></div>
+  <div class="fig" data-fig="LS"></div>
+ </div>
+ <p class="cap">Left: asymptotes swap. Right: a self-inverse graph is symmetrical about $y=x$.<span class="tr">Kiri: asimtot bertukar. Kanan: grafik self-inverse simetris terhadap $y=x$.</span></p>
+
+ <div class="qset"><div class="qhead"><h3>Practice 6<span class="tr in"> · Latihan 6</span></h3><div class="qnav"></div></div><div class="qbody">
+
+ <article class="q"><header><b>43</b><span>Asymptotes <span class="tr in">· Asimtot</span></span></header>
+ <p>The graph of $y=f(x)$ has asymptotes $x=-1$ and $y=3$. What are the asymptotes of $y=f^{-1}(x)$?<span class="tr">Grafik $y=f(x)$ memiliki asimtot $x=-1$ dan $y=3$. Apa asimtot dari $y=f^{-1}(x)$?</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>Swap $x$ and $y$ in each equation.<span class="tr">Tukar $x$ dan $y$ di setiap persamaan.</span>$$\begin{aligned}x=-1&\ \to\ y=-1\\y=3&\ \to\ x=3\end{aligned}$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $x=3$ and $y=-1$</p></details></article>
+
+ <article class="q"><header><b>44</b><span>Intercepts and asymptote <span class="tr in">· Titik potong dan asimtot</span></span></header>
+ <p>The diagram shows $y=f(x)$. It crosses the axes at $(-4,0)$ and $(0,2)$, and has asymptote $y=5$.<span class="tr">Diagram menunjukkan $y=f(x)$. Grafik memotong sumbu di $(-4,0)$ dan $(0,2)$, dan memiliki asimtot $y=5$.</span></p>
+ <div class="fig" data-fig="q30"></div>
+ <ol class="parts"><li><i class="pl">(a)</i>Where does $y=f^{-1}(x)$ cross the axes?<span class="tr">Di mana $y=f^{-1}(x)$ memotong sumbu?</span></li><li><i class="pl">(b)</i>What is the asymptote of $y=f^{-1}(x)$?<span class="tr">Apa asimtot dari $y=f^{-1}(x)$?</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Swap the points.<span class="tr">(a) Tukar titik-titiknya.</span>$$\begin{aligned}(-4,0)&\to(0,-4)\\(0,2)&\to(2,0)\end{aligned}$$</li>
+ <li>(b) Swap the asymptote.<span class="tr">(b) Tukar asimtotnya.</span>$$y=5\ \to\ x=5$$</li>
+ </ol><div class="fig" data-fig="q30s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $(0,-4)$ and $(2,0)$<br>(b) $x=5$</p></details></article>
+
+ <article class="q"><header><b>45</b><span>Where they meet <span class="tr in">· Titik potong</span></span></header>
+ <p>$f(x)=3x-6$. Find where $y=f(x)$ and $y=f^{-1}(x)$ meet.<span class="tr">$f(x)=3x-6$. Tentukan titik potong $y=f(x)$ dan $y=f^{-1}(x)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>$f$ is increasing, so they meet on $y=x$. Solve $f(x)=x$.<span class="tr">$f$ naik, jadi keduanya bertemu di $y=x$. Selesaikan $f(x)=x$.</span>$$\begin{aligned}3x-6&=x\\2x&=6\\x&=3\end{aligned}$$</li>
+ <li>On $y=x$, so $y=3$ too.<span class="tr">Pada $y=x$, jadi $y=3$ juga.</span></li>
+ </ol><div class="fig" data-fig="n45"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $(3,3)$</p></details></article>
+
+ <article class="q"><header><b>46</b><span>Where they meet <span class="tr in">· Titik potong</span></span></header>
+ <p>$f(x)=x^2-2$ for $x\ge0$. Find where $y=f(x)$ and $y=f^{-1}(x)$ meet.<span class="tr">$f(x)=x^2-2$ untuk $x\ge0$. Tentukan titik potong $y=f(x)$ dan $y=f^{-1}(x)$.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>$f$ is increasing for $x\ge0$, so solve $f(x)=x$.<span class="tr">$f$ naik untuk $x\ge0$, jadi selesaikan $f(x)=x$.</span>$$\begin{aligned}x^2-2&=x\\x^2-x-2&=0\\(x-2)(x+1)&=0\end{aligned}$$</li>
+ <li>$x=2$ or $x=-1$. But $x\ge0$, so $x=2$.<span class="tr">$x=2$ atau $x=-1$. Tetapi $x\ge0$, jadi $x=2$.</span></li>
+ </ol><div class="fig" data-fig="q37s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $(2,2)$</p></details></article>
+
+ <article class="q"><header><b>47</b><span>Where they meet <span class="tr in">· Titik potong</span></span></header>
+ <p>$f(x)=x^3$ and $f^{-1}(x)=\sqrt[3]{x}$. Find all the points where their graphs meet.<span class="tr">$f(x)=x^3$ dan $f^{-1}(x)=\sqrt[3]{x}$. Tentukan semua titik potong grafiknya.</span></p>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>$x^3$ is increasing, so solve $f(x)=x$.<span class="tr">$x^3$ naik, jadi selesaikan $f(x)=x$.</span>$$\begin{aligned}x^3&=x\\x^3-x&=0\\x(x-1)(x+1)&=0\end{aligned}$$</li>
+ <li>$x=0,\ 1,\ -1$.<span class="tr">$x=0,\ 1,\ -1$.</span></li>
+ </ol><div class="fig" data-fig="q34s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> $(-1,-1)$, $(0,0)$, $(1,1)$</p></details></article>
+
+ <article class="q"><header><b>48</b><span>Self-inverse <span class="tr in">· Self-inverse</span></span></header>
+ <p>$f(x)=\dfrac1x$ for $x\ne0$.<span class="tr">$f(x)=\dfrac1x$ untuk $x\ne0$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(b)</i>What do you notice?<span class="tr">Apa yang kamu perhatikan?</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Use the 3 steps.<span class="tr">(a) Gunakan 3 langkah.</span>$$\begin{aligned}y&=\dfrac1x\\x&=\dfrac1y\\y&=\dfrac1x\end{aligned}$$</li>
+ <li>(b) $f^{-1}(x)=f(x)$: the function is its own reverse machine (self-inverse). For example $f(2)=\tfrac12$ and $f(\tfrac12)=2$.<span class="tr">(b) $f^{-1}(x)=f(x)$: fungsi ini adalah mesin kebalikannya sendiri (self-inverse). Contoh: $f(2)=\tfrac12$ dan $f(\tfrac12)=2$.</span></li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f^{-1}(x)=\dfrac1x$<br>(b) $f$ is self-inverse</p></details></article>
+
+ <article class="q"><header><b>49</b><span>Self-inverse <span class="tr in">· Self-inverse</span></span></header>
+ <p>$f(x)=6-x$.<span class="tr">$f(x)=6-x$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Show that $f^{-1}(x)=f(x)$.<span class="tr">Tunjukkan bahwa $f^{-1}(x)=f(x)$.</span></li><li><i class="pl">(b)</i>Find $f\big(f(2)\big)$.<span class="tr">Tentukan $f\big(f(2)\big)$.</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Use the 3 steps.<span class="tr">(a) Gunakan 3 langkah.</span>$$\begin{aligned}y&=6-x\\x&=6-y\\y&=6-x\end{aligned}$$ This is the same as $f(x)$.<span class="tr">Ini sama dengan $f(x)$.</span></li>
+ <li>(b) Work from the inside.<span class="tr">(b) Kerjakan dari dalam.</span>$$\begin{aligned}f(2)&=6-2=4\\f(4)&=6-4=2\end{aligned}$$</li>
+ </ol><p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b> (b) $f\big(f(2)\big)=2$</p></details></article>
+
+ <article class="q"><header><b>50</b><span>Self-inverse <span class="tr in">· Self-inverse</span></span></header>
+ <p>$f(x)=\dfrac{3x+1}{x-3}$ for $x\ne3$.<span class="tr">$f(x)=\dfrac{3x+1}{x-3}$ untuk $x\ne3$.</span></p>
+ <ol class="parts"><li><i class="pl">(a)</i>Find $f^{-1}(x)$.<span class="tr">Tentukan $f^{-1}(x)$.</span></li><li><i class="pl">(b)</i>What does your answer tell you about the graph of $y=f(x)$?<span class="tr">Apa arti jawabanmu terhadap grafik $y=f(x)$?</span></li></ol>
+ <details><summary>Show solution <span class="tr in">· Lihat pembahasan</span></summary><ol class="sol">
+ <li>(a) Steps 1 and 2.<span class="tr">(a) Langkah 1 dan 2.</span>$$\begin{aligned}y&=\dfrac{3x+1}{x-3}\\x&=\dfrac{3y+1}{y-3}\end{aligned}$$</li>
+ <li>Step 3: multiply by $(y-3)$, collect $y$ terms, factorise.<span class="tr">Langkah 3: kalikan dengan $(y-3)$, kumpulkan suku $y$, faktorkan.</span>$$\begin{aligned}xy-3x&=3y+1\\xy-3y&=3x+1\\y(x-3)&=3x+1\\y&=\dfrac{3x+1}{x-3}\end{aligned}$$</li>
+ <li>(b) $f^{-1}(x)=f(x)$, so $f$ is self-inverse. Its graph is symmetrical about $y=x$: for example $(5,8)$ and $(8,5)$ are both on it.<span class="tr">(b) $f^{-1}(x)=f(x)$, jadi $f$ self-inverse. Grafiknya simetris terhadap $y=x$: contohnya $(5,8)$ dan $(8,5)$ keduanya ada pada grafik.</span></li>
+ </ol><div class="fig" data-fig="q43s"></div>
+ <p class="ans"><b>Answer <span class="tr in">(Jawaban)</span>:</b><br>(a) $f^{-1}(x)=\dfrac{3x+1}{x-3}$<br>(b) symmetrical about $y=x$</p></details></article>
+
+ </div><div class="qfoot"><button type="button" class="prev">← Previous <span class="tr in">· Sebelumnya</span></button><span class="cnt"></span><button type="button" class="next">Next <span class="tr in">· Berikutnya</span> →</button></div></div>
+</section>
+
+</div></main>
+
+<!-- Summary -->
+<style>
+.sum{background:var(--deep);color:#fff;padding:40px 0 50px}
+.sum .wrap{max-width:900px}
+.sum .tr{color:#bcd3ea}
+.sum ul{padding-left:20px}.sum li{margin:.6em 0}
+</style>
+<section class="sum" id="summary"><div class="wrap">
+ <h2>Summary<span class="tr">Ringkasan</span></h2>
+ <ul>
+  <li>$y=f^{-1}(x)$ is the reflection of $y=f(x)$ in $y=x$: $(a,b)\to(b,a)$.<span class="tr">$y=f^{-1}(x)$ adalah pencerminan $y=f(x)$ terhadap $y=x$: $(a,b)\to(b,a)$.</span></li>
+  <li>Domain of $f^{-1}$ = range of $f$; range of $f^{-1}$ = domain of $f$.<span class="tr">Domain $f^{-1}$ = range $f$; range $f^{-1}$ = domain $f$.</span></li>
+  <li>Only one-one functions have inverses; restrict the domain if needed.<span class="tr">Hanya fungsi satu-satu yang memiliki invers; batasi domain jika perlu.</span></li>
+  <li>To find $f^{-1}$: write $y=f(x)$, make $x$ the subject, swap $x$ and $y$, state the domain.<span class="tr">Untuk mencari $f^{-1}$: tulis $y=f(x)$, jadikan $x$ subjek, tukar $x$ dan $y$, tuliskan domainnya.</span></li>
+  <li>Intercepts and asymptotes swap; a gradient $m$ becomes $\frac1m$.<span class="tr">Titik potong dan asimtot bertukar; gradien $m$ menjadi $\frac1m$.</span></li>
+  <li>For increasing $f$, solve $f(x)=x$ to find where $f$ and $f^{-1}$ meet.<span class="tr">Untuk $f$ yang naik, selesaikan $f(x)=x$ untuk mencari titik potong $f$ dan $f^{-1}$.</span></li>
+ </ul>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const C={f:'var(--f)',g:'var(--g)',m:'var(--mut)'};
+let uid=0;
+const fmt=n=>{const s=(Math.round(n*100)/100).toFixed(2);return s==='-0.00'?'0.00':s};
+function plot(s){
+ const [a,b]=s.r, c=s.r[2]??a, d=s.r[3]??b, W=400,H=400;
+ const X=x=>(x-a)/(b-a)*W, Y=y=>H-(y-c)/(d-c)*H, id='cp'+(uid++);
+ const st=(b-a)>12?2:1;
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.al||'Graph'}"><defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs>`;
+ o+=`<rect width="${W}" height="${H}" fill="var(--card)" />`;
+ for(let x=Math.ceil(a/st)*st;x<=b;x+=st)o+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--line)" stroke-width="1"/>`;
+ for(let y=Math.ceil(c/st)*st;y<=d;y+=st)o+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/>`;
+ o+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" style="stroke:var(--ink)" stroke-width="1.4"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" style="stroke:var(--ink)" stroke-width="1.4"/>`;
+ const lab=st;
+ for(let x=Math.ceil(a/lab)*lab;x<b;x+=lab){if(Math.abs(x)<1e-9||x===Math.ceil(a/lab)*lab&&X(x)<8)continue;o+=`<text x="${X(x)}" y="${Y(0)+15}" font-size="11" text-anchor="middle" style="fill:var(--mut)">${x}</text>`}
+ for(let y=Math.ceil(c/lab)*lab;y<d;y+=lab){if(Math.abs(y)<1e-9||Y(y)>H-6)continue;o+=`<text x="${X(0)-6}" y="${Y(y)+4}" font-size="11" text-anchor="end" style="fill:var(--mut)">${y}</text>`}
+ o+=`<text x="${W-8}" y="${Y(0)-7}" font-size="14" font-style="italic" text-anchor="end" style="fill:var(--ink)">x</text><text x="${X(0)+8}" y="15" font-size="14" font-style="italic" style="fill:var(--ink)">y</text>`;
+ o+=`<g clip-path="url(#${id})">`;
+ if(s.yx){const m=Math.min(a,c)-5,M=Math.max(b,d)+5;o+=`<line x1="${X(m)}" y1="${Y(m)}" x2="${X(M)}" y2="${Y(M)}" style="stroke:var(--mut)" stroke-width="1.6" stroke-dasharray="6 5"/>`}
+ (s.va||[]).forEach(v=>{const k=v.k||'m';o+=`<line x1="${X(v.v)}" y1="0" x2="${X(v.v)}" y2="${H}" style="stroke:${C[k]}" stroke-width="1.4" stroke-dasharray="3 4"/>`});
+ (s.ha||[]).forEach(v=>{const k=v.k||'m';o+=`<line x1="0" y1="${Y(v.v)}" x2="${W}" y2="${Y(v.v)}" style="stroke:${C[k]}" stroke-width="1.4" stroke-dasharray="3 4"/>`});
+ (s.ln||[]).forEach(l=>{o+=`<line x1="${X(l[0])}" y1="${Y(l[1])}" x2="${X(l[2])}" y2="${Y(l[3])}" style="stroke:${C[l[4]||'m']}" stroke-width="1.8" ${l[5]?'stroke-dasharray="4 4"':''}/>`});
+ (s.cv||[]).forEach(cv=>{
+  let p='',pen=false,lx=0,ly=0;const n=500;
+  for(let i=0;i<=n;i++){
+   const t=cv.a+(cv.b-cv.a)*i/n, v=cv.f(t), px=cv.inv?v:t, py=cv.inv?t:v;
+   if(!isFinite(px)||!isFinite(py)||Math.abs(px)>1e4||Math.abs(py)>1e4){pen=false;continue}
+   const sx=X(px),sy=Y(py);
+   if(pen&&Math.hypot(sx-lx,sy-ly)>H*.7)pen=false;
+   p+=(pen?'L':'M')+sx.toFixed(1)+' '+sy.toFixed(1);pen=true;lx=sx;ly=sy;
+  }
+  o+=`<path d="${p}" fill="none" style="stroke:${C[cv.k||'f']}" stroke-width="${cv.w||2.8}" stroke-linecap="round" stroke-linejoin="round" ${cv.d?'stroke-dasharray="7 5"':''}/>`;
+ });
+ o+='</g>';
+ (s.seg||[]).forEach(l=>{o+=`<line x1="${X(l[0])}" y1="${Y(l[1])}" x2="${X(l[2])}" y2="${Y(l[3])}" style="stroke:var(--ink)" stroke-width="1.4" stroke-dasharray="2 4"/>`});
+ (s.cv||[]).forEach(cv=>{if(cv.l)o+=`<text x="${X(cv.lx)}" y="${Y(cv.ly)}" font-size="14" font-weight="700" text-anchor="${cv.an||'start'}" style="fill:${C[cv.k||'f']};paint-order:stroke;stroke:var(--card);stroke-width:4px">${cv.l}</text>`});
+ if(s.yx&&s.yxl!==false){const q=s.yxl||[b-1.2*(b-a)/10,b-1.2*(b-a)/10];o+=`<text x="${X(q[0])+6}" y="${Y(q[1])+16}" font-size="13" style="fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:4px">y = x</text>`}
+ (s.p||[]).forEach(q=>{const k=q[2]||'f';o+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5" style="fill:${C[k]};stroke:var(--card)" stroke-width="2"/>`;if(q[3]!==undefined)o+=`<text x="${X(q[0])+(q[4]??8)}" y="${Y(q[1])+(q[5]??-9)}" font-size="13" font-weight="600" text-anchor="${q[6]||'start'}" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px">${q[3]}</text>`});
+ return o+'</svg>';
+}
+
+const pw=x=>x<0?2*x+1:x+1;
+const kk=Math.log(5/3)/4, g32=x=>5-3*Math.exp(-kk*x);
+const r13=(5+Math.sqrt(13))/2;
+const FIG={
+ n45:{r:[-7,7],yx:true,yxl:[5,4.6],cv:[{f:x=>3*x-6,a:-1,b:5,l:'f',lx:4.4,ly:5.6},{f:x=>3*x-6,a:-1,b:5,inv:true,k:'g',l:'f⁻¹',lx:-5,ly:1.4}],p:[[3,3,'f','(3, 3)',-8,-8,'end']]},
+ M1:{r:[-1,6],yx:true,yxl:[4.4,4],cv:[{f:x=>2*x+1,a:-1,b:2.5,l:'f',lx:1.8,ly:5.4,an:'end'},{f:x=>2*x+1,a:-1,b:2.5,inv:true,k:'g',l:'f⁻¹',lx:5.7,ly:3.1,an:'end'}],p:[[0,1,'f','(0, 1)',-8,-6,'end'],[1,3,'f','(1, 3)',-8,-6,'end'],[2,5,'f','(2, 5)',-8,-6,'end'],[1,0,'g','(1, 0)',6,16],[3,1,'g','(3, 1)',6,16],[5,2,'g','(5, 2)',6,16]]},
+ M2:{r:[-1,8],yx:true,yxl:[5.8,5.4],cv:[{f:x=>2*x+1,a:0,b:3,l:'f',lx:2.2,ly:6.8,an:'end'},{f:x=>2*x+1,a:0,b:3,inv:true,k:'g',l:'f⁻¹',lx:4.6,ly:0.7}],p:[[0,1,'f','(0, 1)',-8,-4,'end'],[3,7,'f','(3, 7)',8,4],[1,0,'g','(1, 0)',4,16],[7,3,'g','(7, 3)',-8,-10,'end']]},
+ L0:{r:[-6,6],yx:true,yxl:[4.2,3.8],cv:[{f:x=>2*x+3,a:-4,b:1,l:'f',lx:0.4,ly:4.4,an:'end'},{f:x=>2*x+3,a:-4,b:1,inv:true,k:'g',l:'f⁻¹',lx:3.2,ly:-0.6}],p:[[-4,-5,'f','(−4, −5)',8,4],[1,5,'f','(1, 5)',8,4],[-5,-4,'g','(−5, −4)',-4,-10],[5,1,'g','(5, 1)',-4,16,'end']]},
+ L1:{r:[-3,5],al:'y = x squared cut twice by y = 2',cv:[{f:x=>x*x,a:-2.4,b:2.4,l:'y = x²',lx:1.7,ly:4.3}],ln:[[-3,2,5,2,'g',1]],p:[[-Math.SQRT2,2,'g','(−√2, 2)',-8,-10,'end'],[Math.SQRT2,2,'g','(√2, 2)',8,-10]]},
+ LWa:{r:[-1,6],cv:[{f:x=>(x-1)**2+1,a:1,b:3,l:'f',lx:3.2,ly:4.6}],p:[[1,1,'f','(1, 1)',8,14],[3,5,'f','(3, 5)',-8,-6,'end']]},
+ LWb:{r:[-1,6],yx:true,yxl:[4.6,4.2],cv:[{f:x=>(x-1)**2+1,a:1,b:3,l:'f',lx:3.2,ly:4.6},{f:x=>(x-1)**2+1,a:1,b:3,inv:true,k:'g',l:'f⁻¹',lx:5,ly:2.3}],p:[[1,1,'f','(1, 1)',8,14],[3,5,'f'],[5,3,'g','(5, 3)',-6,16,'end']]},
+ L2:{r:[-3,8],al:'f and its inverse with asymptotes',yx:true,yxl:[6,6.2],va:[{v:1,k:'f'},{v:3,k:'g'}],ha:[{v:3,k:'f'},{v:1,k:'g'}],cv:[{f:x=>1/(x-1)+3,a:-3,b:8,l:'f',lx:4.3,ly:3.6},{f:x=>1/(x-1)+3,a:-3,b:8,inv:true,k:'g',l:'f⁻¹',lx:3.7,ly:5.8}]},
+ LS:{r:[-6,12],yx:true,yxl:[9.4,9.8],va:[{v:3}],ha:[{v:3}],cv:[{f:x=>(3*x+5)/(x-3),a:-6,b:2.97},{f:x=>(3*x+5)/(x-3),a:3.03,b:12,l:'y = f(x)',lx:11.6,ly:11,an:'end'}],p:[[5,10,'f','(5, 10)',8,0],[10,5,'f','(10, 5)',0,-10,'middle']]},
+ q8s:{r:[-6,8],yx:true,yxl:[5.6,5.2],cv:[{f:x=>3*x-2,a:-1,b:3,l:'f',lx:1.6,ly:5,an:'end'},{f:x=>3*x-2,a:-1,b:3,inv:true,k:'g',l:'f⁻¹',lx:4.2,ly:1.2}],p:[[-1,-5,'f','(−1, −5)',8,4],[3,7,'f','(3, 7)',8,4],[-5,-1,'g','(−5, −1)',4,18],[7,3,'g','(7, 3)',-8,-10,'end']]},
+ q23:{r:[-1,5],cv:[{f:x=>6/(x+3),a:0,b:5,l:'y = f(x)',lx:3.6,ly:1.6}],p:[[0,2,'f','(0, 2)',8,-8]]},
+ q23s:{r:[-1,5],yx:true,yxl:[3.9,3.5],cv:[{f:x=>6/(x+3),a:0,b:5,l:'f',lx:4.2,ly:1.25},{f:x=>6/(x+3),a:0,b:8,inv:true,k:'g',l:'f⁻¹',lx:0.75,ly:4.2}],p:[[0,2,'f','(0, 2)',8,-8],[2,0,'g','(2, 0)',6,16]]},
+ q27:{r:[-5,5],cv:[{f:pw,a:-2,b:3,l:'y = f(x)',lx:0.6,ly:3.4,an:'end'}],p:[[-2,-3,'f','(−2, −3)',10,4],[0,1,'f','(0, 1)',-8,-8,'end'],[3,4,'f','(3, 4)',-6,-10,'end']]},
+ q27s:{r:[-5,5],yx:true,yxl:[3.6,3.2],cv:[{f:pw,a:-2,b:3,l:'f',lx:2,ly:3.8,an:'end'},{f:pw,a:-2,b:3,inv:true,k:'g',l:'f⁻¹',lx:2.4,ly:0.8}],p:[[-2,-3,'f'],[0,1,'f'],[3,4,'f'],[-3,-2,'g','(−3, −2)',-8,-10,'end'],[1,0,'g','(1, 0)',8,16],[4,3,'g','(4, 3)',8,14],[0,-0.5,'g','(0, −½)',8,8]]},
+ q28:{r:[-4,5],cv:[{f:Math.exp,a:-5,b:1.7,l:'y = eˣ',lx:1.7,ly:4.4,an:'end'}],p:[[0,1,'f','(0, 1)',-8,-8,'end']]},
+ q28s:{r:[-4,5],yx:true,yxl:[3.4,3.1],cv:[{f:Math.exp,a:-5,b:1.7,l:'y = eˣ',lx:1.6,ly:4.4,an:'end'},{f:Math.exp,a:-5,b:1.7,inv:true,k:'g',l:'y = ln x',lx:4.2,ly:1.9,an:'middle'}],p:[[0,1,'f','(0, 1)',-8,-8,'end'],[1,0,'g','(1, 0)',6,16]]},
+ q29s:{r:[-2,9],yx:true,yxl:[7,6.5],cv:[{f:x=>(x-2)**2-1,a:2,b:5,l:'f',lx:5.2,ly:8.2},{f:x=>(x-2)**2-1,a:2,b:5,inv:true,k:'g',l:'f⁻¹',lx:7.6,ly:4.3,an:'middle'}],p:[[2,-1,'f','(2, −1)',8,4],[5,8,'f','(5, 8)',-8,-4,'end'],[-1,2,'g','(−1, 2)',-2,-10],[8,5,'g','(8, 5)',-4,-10,'end'],[r13,r13,'m','(4.30, 4.30)',-10,0,'end']]},
+ q30:{r:[-7,8],ha:[{v:5,k:'f'}],cv:[{f:g32,a:-7,b:8,l:'y = f(x)',lx:1,ly:6.1}],p:[[-4,0,'f','(−4, 0)',-8,16,'end'],[0,2,'f','(0, 2)',8,16]]},
+ q30s:{r:[-7,8],yx:true,yxl:[6.4,6.8],ha:[{v:5,k:'f'}],va:[{v:5,k:'g'}],cv:[{f:g32,a:-7,b:8,l:'f',lx:-3,ly:4.1},{f:g32,a:-7,b:8,inv:true,k:'g',l:'f⁻¹',lx:3.6,ly:-4.5}],p:[[0,-4,'g','(0, −4)',8,4],[2,0,'g','(2, 0)',8,16],[-4,0,'f'],[0,2,'f']]},
+ q31a:{r:[-6,6],cv:[{f:x=>x/2+1,a:-4,b:4,l:'f',lx:4.2,ly:3.4}],p:[[-4,-1,'f'],[4,3,'f']]},
+ q31as:{r:[-6,6],yx:true,yxl:[4.6,4.2],cv:[{f:x=>x/2+1,a:-4,b:4,l:'f',lx:4.2,ly:2.4},{f:x=>x/2+1,a:-4,b:4,inv:true,k:'g',l:'f⁻¹',lx:2.2,ly:4.6,an:'end'}],p:[[-4,-1,'f'],[4,3,'f'],[-1,-4,'g','(−1, −4)',8,4],[3,4,'g','(3, 4)',8,4]]},
+ q31b:{r:[-6,6],cv:[{f:x=>Math.sqrt(x+3)+1,a:-3,b:6,l:'f',lx:1.5,ly:4.1}],p:[[-3,1,'f']]},
+ q31bs:{r:[-6,6],yx:true,yxl:[-4.6,-4.6],cv:[{f:x=>Math.sqrt(x+3)+1,a:-3,b:6,l:'f',lx:-1.6,ly:3.2},{f:x=>Math.sqrt(x+3)+1,a:-3,b:6,inv:true,k:'g',l:'f⁻¹',lx:2.2,ly:-1.6}],p:[[-3,1,'f'],[1,-3,'g','(1, −3)',8,4],[3,1,'g','(3, 1)',8,14]]},
+ q32c:{r:[-1,6],cv:[{f:x=>3/(x+1),a:0,b:6,l:'f',lx:1.4,ly:1.8}],p:[[0,3,'f']]},
+ q32cs:{r:[-1,6],yx:true,yxl:[4.8,4.4],cv:[{f:x=>3/(x+1),a:0,b:6,l:'f',lx:4.6,ly:1},{f:x=>3/(x+1),a:0,b:30,inv:true,k:'g',l:'f⁻¹',lx:0.55,ly:5.4}],p:[[0,3,'f'],[3,0,'g','(3, 0)',6,16],[1,2,'g','(1, 2)',8,0]]},
+ q32d:{r:[-1,6],cv:[{f:x=>x+1/x,a:0.17,b:6,l:'f',lx:4.4,ly:5.6,an:'end'}]},
+ q32ds:{r:[-1,6],ln:[[-1,2.5,6,2.5,'g',1]],cv:[{f:x=>x+1/x,a:0.17,b:6,l:'f',lx:4.4,ly:5.6,an:'end'}],p:[[0.5,2.5,'g','(½, 2.5)',-4,-10,'end'],[2,2.5,'g','(2, 2.5)',6,-10]]},
+ q33:{r:[-1,7],cv:[{f:x=>(x-2)**2,a:-1,b:2,k:'m',d:1,w:2},{f:x=>(x-2)**2,a:2,b:4.7,l:'y = f(x)',lx:4.6,ly:5.6,an:'end'}],p:[[2,0,'f','(2, 0)',8,16]]},
+ q33s:{r:[-1,7],yx:true,yxl:[5.7,5.4],cv:[{f:x=>(x-2)**2,a:2,b:4.7,l:'f',lx:4.2,ly:6.2,an:'end'},{f:x=>(x-2)**2,a:2,b:4.7,inv:true,k:'g',l:'f⁻¹',lx:5.6,ly:3.8}],p:[[2,0,'f','(2, 0)',8,16],[0,2,'g','(0, 2)',8,-8]]},
+ q34s:{r:[-2.5,2.5],yx:true,yxl:[1.7,1.45],cv:[{f:x=>x**3,a:-1.5,b:1.5,l:'y = x³',lx:1.25,ly:2.2,an:'end'},{f:x=>x**3,a:-1.5,b:1.5,inv:true,k:'g',l:'y = ∛x',lx:2.4,ly:1.5,an:'end'}],p:[[-1,-1,'f','(−1, −1)',-8,-8,'end'],[0,0,'f','(0, 0)',8,16],[1,1,'f','(1, 1)',-8,-8,'end']]},
+ q36a:{r:[-1,5],yx:true,yxl:[4,3.6],cv:[{f:x=>4*x-x*x,a:0,b:4,l:'f',lx:2,ly:4.3,an:'middle'},{f:x=>4*x-x*x,a:0,b:4,inv:true,k:'g',l:'?',lx:4.3,ly:2.2}]},
+ q36b:{r:[-1,5],yx:true,yxl:[4,3.6],cv:[{f:x=>x*x+1,a:0,b:2,l:'f',lx:1.5,ly:4.3,an:'end'},{f:x=>x*x+1,a:0,b:2,inv:true,k:'g',l:'f⁻¹',lx:4.2,ly:1.5}],p:[[0,1,'f'],[1,0,'g']]},
+ q37s:{r:[-3,5],yx:true,yxl:[3.8,3.5],cv:[{f:x=>x*x-2,a:0,b:2.7,l:'f',lx:2.6,ly:4.5,an:'end'},{f:x=>x*x-2,a:0,b:2.7,inv:true,k:'g',l:'f⁻¹',lx:4.4,ly:2.8}],p:[[2,2,'f','(2, 2)',-8,-8,'end'],[0,-2,'f','(0, −2)',8,4],[-2,0,'g','(−2, 0)',-4,-10,'end']]},
+ q43s:{r:[-6,12],yx:true,yxl:[9.4,9.8],va:[{v:3}],ha:[{v:3}],cv:[{f:x=>(3*x+1)/(x-3),a:-6,b:2.97},{f:x=>(3*x+1)/(x-3),a:3.03,b:12,l:'y = f(x)',lx:11.6,ly:11,an:'end'}],p:[[5,8,'f','(5, 8)',8,0],[8,5,'f','(8, 5)',0,-10,'middle']]},
+ q48s:{r:[-5,8],yx:true,yxl:[6.6,6.3],cv:[{f:x=>x*x-4*x,a:2,b:6.2,l:'f',lx:5.2,ly:7.4,an:'end'},{f:x=>x*x-4*x,a:2,b:6.2,inv:true,k:'g',l:'f⁻¹',lx:6.4,ly:4}],p:[[5,5,'f','(5, 5)',-8,-8,'end'],[2,-4,'f','(2, −4)',8,4],[-4,2,'g','(−4, 2)',4,-10]]},
+ q50s:{r:[-2,2],yx:true,yxl:[1.3,1.12],cv:[{f:x=>-(x**3),a:-1.4,b:1.4,l:'y = −x³',lx:-1.05,ly:1.75,an:'end'},{f:x=>-(x**3),a:-1.4,b:1.4,inv:true,k:'g',l:'y = −∛x',lx:1.95,ly:-1.55,an:'end'}],p:[[1,-1,'f','(1, −1)',8,-8],[-1,1,'f','(−1, 1)',-8,18,'end'],[0,0,'f','(0, 0)',8,16]]}
+};
+document.querySelectorAll('[data-fig]').forEach(el=>{const s=FIG[el.dataset.fig];if(s)el.innerHTML=plot(s)});
+
+// Explorer
+const EX=[
+ {n:String.raw`f(x)=2x+1`,i:String.raw`f^{-1}(x)=\dfrac{x-1}{2}`,f:x=>2*x+1,pc:[[-4,3]],s:[-2.5,1.5],v:1,r:[-5,5]},
+ {n:String.raw`f(x)=x^2,\ x\ge0`,i:String.raw`f^{-1}(x)=\sqrt{x}`,f:x=>x*x,pc:[[0,2.4]],s:[0,2.2],v:1.6,r:[-1,5]},
+ {n:String.raw`f(x)=x^3`,i:String.raw`f^{-1}(x)=\sqrt[3]{x}`,f:x=>x**3,pc:[[-1.8,1.8]],s:[-1.55,1.55],v:1.3,r:[-4,4]},
+ {n:String.raw`f(x)=e^x`,i:String.raw`f^{-1}(x)=\ln x`,f:Math.exp,pc:[[-6,1.7]],s:[-2,1.5],v:1,r:[-4,5]},
+ {n:String.raw`f(x)=\dfrac1x`,i:String.raw`f^{-1}(x)=\dfrac1x\ \text{(self-inverse)}`,f:x=>1/x,pc:[[-5,-0.2],[0.2,5]],s:[0.3,3.5],v:2,r:[-4,4]}
+];
+let cur=0;
+const $=id=>document.getElementById(id), sl=$('aS');
+function tex(el,t){try{katex.render(t,el,{throwOnError:false})}catch(e){el.textContent=t}}
+function draw(){
+ const e=EX[cur], a=+sl.value, b=e.f(a), inv=$('cInv').checked;
+ const cv=[];
+ e.pc.forEach(p=>cv.push({f:e.f,a:p[0],b:p[1]}));
+ if(inv)e.pc.forEach(p=>cv.push({f:e.f,a:p[0],b:p[1],inv:true,k:'g',d:cur===4}));
+ const s={r:e.r,yx:$('cYx').checked,yxl:false,cv,p:[[a,b,'f','P'],[b,a,'g',"P′"]],seg:$('cSeg').checked?[[a,b,b,a]]:[]};
+ if($('cSeg').checked)s.p.push([(a+b)/2,(a+b)/2,'m']);
+ $('exSvg').innerHTML=plot(s);
+ $('rP').textContent=`P(${fmt(a)}, ${fmt(b)})`;
+ $('rQ').textContent=`P′(${fmt(b)}, ${fmt(a)})`;
+ $('rM').textContent=`(${fmt((a+b)/2)}, ${fmt((a+b)/2)})`;
+}
+function pick(i){
+ cur=i;const e=EX[i];
+ sl.min=e.s[0];sl.max=e.s[1];sl.step=0.01;sl.value=e.v;
+ tex($('exF'),e.n);tex($('exG'),e.i);
+ document.querySelectorAll('#fns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ draw();
+}
+$('fns').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)pick(+b.dataset.i)});
+sl.addEventListener('input',draw);
+['cInv','cYx','cSeg'].forEach(id=>$(id).addEventListener('change',draw));
+
+// Machine demo
+const mx=$('mx');
+function mach(){const v=parseFloat(mx.value);if(!isFinite(v)){$('mf').textContent='–';$('mb').textContent='–';return}const y=2*v+1;$('mf').textContent=+y.toFixed(4);$('mb').textContent=+((y-1)/2).toFixed(4)}
+mx.addEventListener('input',mach);mach();
+
+// Translation toggle
+const tb=$('trBtn');
+function setTr(on){document.body.classList.toggle('notr',!on);tb.setAttribute('aria-pressed',on);try{localStorage.setItem('inv-tr',on?'1':'0')}catch(e){}}
+let saved=null;try{saved=localStorage.getItem('inv-tr')}catch(e){}
+setTr(saved!=='0');
+tb.addEventListener('click',()=>setTr(tb.getAttribute('aria-pressed')!=='true'));
+
+// Modal
+const md=$('rules');
+$('agree').addEventListener('click',()=>md.classList.add('off'));
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')md.classList.add('off')});
+$('agree').focus();
+
+// Practice sets: one question at a time
+document.querySelectorAll('.qset').forEach(set=>{
+ const qs=[...set.querySelectorAll('.q')],nav=set.querySelector('.qnav'),pv=set.querySelector('.prev'),nx=set.querySelector('.next'),ct=set.querySelector('.cnt');
+ let i=0;
+ nav.innerHTML=qs.map((q,k)=>`<button type="button" aria-label="Question ${q.querySelector('header b').textContent}">${q.querySelector('header b').textContent}</button>`).join('');
+ const bs=[...nav.children];
+ function show(k){i=k;qs.forEach((q,j)=>q.hidden=j!==k);bs.forEach((b,j)=>b.setAttribute('aria-current',j===k));pv.disabled=k===0;nx.disabled=k===qs.length-1;ct.textContent=(k+1)+' / '+qs.length}
+ bs.forEach((b,k)=>b.addEventListener('click',()=>show(k)));
+ pv.addEventListener('click',()=>{if(i>0)show(i-1)});
+ nx.addEventListener('click',()=>{if(i<qs.length-1)show(i+1)});
+ show(0);
+});
+
+// KaTeX
+renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','svg']});
+pick(0);
+}
+</script>
+</body>
+</html>
