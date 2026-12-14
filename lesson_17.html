@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions unit test review</title>
+<meta name="claude:search" content="An interactive bilingual (English with small Indonesian translations) math review page on functions: definition of a function, composite functions, inverse functions, and the graph of a function and its inverse. Each topic has a short theory refresher and Cambridge-style practice questions with collapsible step-by-step solutions and graphs. It opens with a class rules dialog and has a switch to show or hide the translations. Like a worksheet or revision booklet.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1330);--ink:light-dark(#141a3c,#e9ecff);--mut:light-dark(#5b6290,#a7aed8);--pri:light-dark(#2340c9,#8fa3ff);--acc:#ff5a4e;--sun:light-dark(#fff2c4,#3a3214);--card:light-dark(#f3f5ff,#161e44);--line:light-dark(#dce1f6,#2a3466);--fc:light-dark(#2340c9,#8fa3ff);--ic:light-dark(#e2442f,#ff8a7a);--grid:light-dark(#e6e9f7,#222b57);--ax:light-dark(#3c4366,#b9c0e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+.tr{display:block;font-size:.84em;font-style:italic;font-weight:400;color:var(--mut);margin-top:1px;line-height:1.45}
+body.notr .tr{display:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.brand{font-family:Lexend;font-weight:700;color:var(--pri);font-size:15px;margin-right:auto}
+.tg{border:2px solid var(--pri);background:transparent;color:var(--pri);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700;font-size:14px}
+.tg[aria-pressed=true]{background:var(--pri);color:var(--bg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}
+.tabs button{flex:none;border:0;border-radius:12px;padding:8px 14px;min-height:44px;background:var(--card);color:var(--ink);text-align:left;font-weight:700;font-size:15px;max-width:240px}
+.tabs button .tr{font-size:12px}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff}
+.tabs button[aria-selected=true] .tr{color:#e3e8ff}
+</style>
+<div class="bar"><div class="wrap">
+  <span class="brand">Math Tutoring by Deni</span>
+  <button class="tg" id="trBtn" aria-pressed="true">Translation: ON<span class="sr"></span></button>
+  <button class="tg" id="rulesBtn">Class rules / Aturan kelas</button>
+</div>
+<div class="wrap"><nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-t="t1" aria-selected="true">1 · Definition of a function<i class="tr">Definisi fungsi</i></button>
+  <button role="tab" data-t="t2">2 · Composite functions<i class="tr">Fungsi komposisi</i></button>
+  <button role="tab" data-t="t3">3 · Inverse functions<i class="tr">Fungsi invers</i></button>
+  <button role="tab" data-t="t4">4 · Graph of f and f⁻¹<i class="tr">Grafik fungsi dan inversnya</i></button>
+</nav></div></div>
+
+<style>
+.hero{background:#1b2f9e;color:#fff;--fc:#fff;--ic:#ffcf4a;--grid:rgba(255,255,255,.12);--ax:rgba(255,255,255,.8);--mut:#c9d2ff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{max-width:60ch;margin:.5em 0}
+.hero .fig svg{max-width:330px;margin-inline:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:14px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .fig svg{max-width:260px}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Functions: unit test review<i class="tr">Fungsi: persiapan ulangan bab</i></h1>
+    <p>Refresh the key ideas, then practise 50 exam-style questions, one topic at a time.<i class="tr">Segarkan kembali konsep utama, lalu latih 50 soal bergaya ujian, satu topik demi satu topik.</i></p>
+    <p>Try each question first, then open the solution to check every step.<i class="tr">Kerjakan setiap soal terlebih dahulu, lalu buka pembahasan untuk memeriksa setiap langkah.</i></p>
+    <div class="chips"><span>12 + 13 + 13 + 12 = 50 questions</span><span>Step-by-step solutions</span></div>
+  </div>
+  <div class="fig" data-f="hero"></div>
+</div></header>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,12,40,.62);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;max-width:520px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:90vh;overflow:auto}
+.box h2{font-size:28px;color:var(--pri)}
+.box ol{padding-left:0;list-style:none;counter-reset:r;margin:16px 0}
+.box li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.box li::before{content:counter(r);width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:700 17px Lexend}
+.ok{width:100%;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;padding:12px;min-height:48px;font-size:17px}
+</style>
+<div class="modal" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+  <div class="box">
+    <h2 id="rt">Class rules<i class="tr">Aturan kelas</i></h2>
+    <p>Before we start, please agree to these rules.<i class="tr">Sebelum mulai, mohon sepakati aturan berikut.</i></p>
+    <ol>
+      <li><div>Speak in turns.<i class="tr">Berbicara secara bergantian.</i></div></li>
+      <li><div>Ask for permission if you want to leave the class.<i class="tr">Meminta izin jika ingin meninggalkan kelas.</i></div></li>
+      <li><div>Turn on your camera and microphone when needed.<i class="tr">Menyalakan kamera dan mikrofon jika diperlukan.</i></div></li>
+    </ol>
+    <button class="ok" id="okBtn">I understand, let's start<i class="tr" style="color:#ffe3df">Saya mengerti, ayo mulai</i></button>
+  </div>
+</div>
+
+<style>
+main{padding:26px 0 60px}
+.panel[hidden]{display:none}
+.ph{font-size:clamp(28px,4vw,40px);color:var(--pri)}
+.theory{background:var(--sun);border-radius:20px;padding:22px;margin:16px 0 28px}
+.theory h3{font-size:22px}
+.theory ul{margin:.3em 0;padding-left:1.2em}
+.theory li{margin:.45em 0}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.kg .fig{background:var(--bg);border-radius:14px;padding:6px;text-align:center;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-weight:700}
+.flow span{background:var(--bg);border-radius:10px;padding:6px 12px}
+.flow b{color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.tools h3{margin:0 auto 0 0;font-size:22px}
+.sm{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:44px;font-size:14px;font-weight:700}
+.q{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;background:var(--bg)}
+.q>header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.n{width:38px;height:38px;flex:none;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 17px Lexend}
+.mk{margin-left:auto;font-size:13px;color:var(--mut);text-align:right}
+.q p{margin:.4em 0}
+.q ol.parts{margin:.3em 0;padding-left:1.6em}
+.q ol.parts>li{margin:.35em 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.fig{text-align:center;font-size:14px;font-weight:700}
+.fig svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+details{margin-top:12px;border-radius:14px;background:var(--card)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--pri);min-height:44px;list-style-position:inside}
+summary .tr{display:inline;margin-left:6px}
+.sol{padding:0 16px 16px}
+ol.st{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.st>li{counter-increment:s;position:relative;padding:10px 0 10px 40px;border-top:1px dashed var(--line)}
+ol.st>li::before{content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:700 14px Lexend}
+.ans{margin-top:10px;border-left:5px solid var(--acc);background:var(--bg);border-radius:10px;padding:10px 14px}
+.ans b{color:var(--acc)}
+table.t{border-collapse:collapse;margin:8px 0}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 14px;text-align:center}
+table.t th{background:var(--card)}
+.given{background:var(--card);border-radius:12px;padding:10px 14px;margin:6px 0}
+</style>
+<main><div class="wrap">
+
+<!-- ================= TOPIC 1 ================= -->
+<section class="panel" id="t1" role="tabpanel">
+<h2 class="ph">Definition of a function<i class="tr">Definisi fungsi</i></h2>
+<div class="theory">
+<h3>Quick refresh<i class="tr">Penyegaran singkat</i></h3>
+<ul>
+<li>A <b>function</b> is a rule that maps every input in the domain to <b>exactly one</b> output.<i class="tr">Fungsi adalah aturan yang memetakan setiap input di domain ke tepat satu output.</i></li>
+<li>The <b>domain</b> is the set of input values \(x\); the <b>range</b> is the set of output values \(f(x)\).<i class="tr">Domain adalah himpunan nilai input \(x\); range (daerah hasil) adalah himpunan nilai output \(f(x)\).</i></li>
+<li>We write \(f(x)=2x+1\) or \(f: x \mapsto 2x+1\).<i class="tr">Kita menulis \(f(x)=2x+1\) atau \(f: x \mapsto 2x+1\).</i></li>
+<li><b>One-one</b>: different inputs always give different outputs. <b>Many-one</b>: two or more inputs can give the same output. <b>One-many</b> is <b>not</b> a function.<i class="tr">Satu-satu: input berbeda selalu menghasilkan output berbeda. Banyak-satu: dua input atau lebih dapat menghasilkan output yang sama. Satu-banyak bukan fungsi.</i></li>
+<li><b>Vertical line test</b>: a graph is a function if every vertical line meets it at most once. <b>Horizontal line test</b>: a function is one-one if every horizontal line meets it at most once.<i class="tr">Uji garis vertikal: grafik adalah fungsi jika setiap garis vertikal memotongnya paling banyak sekali. Uji garis horizontal: fungsi bersifat satu-satu jika setiap garis horizontal memotongnya paling banyak sekali.</i></li>
+<li>To find a range: sketch the graph, check the end points, and complete the square for quadratics.<i class="tr">Untuk mencari range: sketsa grafiknya, periksa titik ujungnya, dan lengkapkan kuadrat untuk fungsi kuadrat.</i></li>
+<li>Exclude values that make a denominator zero or make an expression under a square root negative.<i class="tr">Keluarkan nilai yang membuat penyebut nol atau membuat bentuk di dalam akar kuadrat bernilai negatif.</i></li>
+</ul>
+<div class="kg">
+<div class="fig" data-f="m1">One-one<i class="tr">Satu-satu</i></div>
+<div class="fig" data-f="m2">Many-one<i class="tr">Banyak-satu</i></div>
+<div class="fig" data-f="m3">One-many: not a function<i class="tr">Satu-banyak: bukan fungsi</i></div>
+</div>
+</div>
+
+<div class="tools"><h3>Practice: 12 questions<i class="tr">Latihan: 12 soal</i></h3><button class="sm" data-open>Open all solutions</button><button class="sm" data-close>Close all</button></div>
+
+<article class="q"><header><span class="n">1</span><span class="mk">[4]</span></header>
+<p>The mappings A, B, C and D are shown below. For each mapping, state whether it is a function. If it is a function, state whether it is one-one or many-one.<i class="tr">Pemetaan A, B, C, dan D ditunjukkan di bawah. Untuk setiap pemetaan, nyatakan apakah merupakan fungsi. Jika fungsi, nyatakan apakah satu-satu atau banyak-satu.</i></p>
+<div class="figs"><div class="fig" data-f="q11a">A</div><div class="fig" data-f="q11b">B</div><div class="fig" data-f="q11c">C</div><div class="fig" data-f="q11d">D</div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Rule: a mapping is a function only if every element on the left (domain) has <b>exactly one</b> arrow leaving it.<i class="tr">Aturan: pemetaan adalah fungsi hanya jika setiap elemen di kiri (domain) memiliki tepat satu panah yang keluar.</i></li>
+<li>A: 1, 2 and 3 each have one arrow, and they go to different outputs 4, 5, 6. So A is a function and it is one-one.<i class="tr">A: 1, 2, dan 3 masing-masing punya satu panah, dan menuju output yang berbeda 4, 5, 6. Jadi A adalah fungsi satu-satu.</i></li>
+<li>B: each of −1, 1, 2 has one arrow, but −1 and 1 both go to 1. So B is a function and it is many-one.<i class="tr">B: −1, 1, 2 masing-masing punya satu panah, tetapi −1 dan 1 sama-sama menuju 1. Jadi B adalah fungsi banyak-satu.</i></li>
+<li>C: the input 4 has two arrows (to 2 and to −2). One input has two outputs, so C is <b>not</b> a function (it is one-many).<i class="tr">C: input 4 punya dua panah (ke 2 dan ke −2). Satu input punya dua output, jadi C bukan fungsi (satu-banyak).</i></li>
+<li>D: the input 3 has no arrow, so 3 has no output. D is <b>not</b> a function.<i class="tr">D: input 3 tidak punya panah, jadi 3 tidak punya output. D bukan fungsi.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> A function, one-one; B function, many-one; C not a function; D not a function.<i class="tr">Jawaban: A fungsi satu-satu; B fungsi banyak-satu; C bukan fungsi; D bukan fungsi.</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">2</span><span class="mk">[4]</span></header>
+<p>The function \(f\) is defined by \(f(x)=3x-5\) for \(x\in\mathbb{R}\).<i class="tr">Fungsi \(f\) didefinisikan oleh \(f(x)=3x-5\) untuk \(x\in\mathbb{R}\).</i></p>
+<ol class="parts" type="a"><li>Find \(f(4)\) and \(f(-2)\).<i class="tr">Tentukan \(f(4)\) dan \(f(-2)\).</i></li><li>Find the value of \(x\) for which \(f(x)=10\).<i class="tr">Tentukan nilai \(x\) yang memenuhi \(f(x)=10\).</i></li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Replace \(x\) by 4.<i class="tr">Ganti \(x\) dengan 4.</i>\[f(4)=3(4)-5=12-5=7\]</li>
+<li>Replace \(x\) by \(-2\). Use brackets to keep the sign correct.<i class="tr">Ganti \(x\) dengan \(-2\). Gunakan kurung agar tanda tetap benar.</i>\[f(-2)=3(-2)-5=-6-5=-11\]</li>
+<li>For part (b), set the expression equal to 10 and solve.<i class="tr">Untuk bagian (b), samakan bentuknya dengan 10 lalu selesaikan.</i>\[3x-5=10\;\Rightarrow\;3x=15\;\Rightarrow\;x=5\]</li>
+<li>Check: \(f(5)=15-5=10\). Correct.<i class="tr">Cek: \(f(5)=15-5=10\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f(4)=7,\ f(-2)=-11,\ x=5\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">3</span><span class="mk">[4]</span></header>
+<p>For each relation, state whether it is a one-one function, a many-one function, or not a function. Give a reason.<i class="tr">Untuk setiap relasi, nyatakan apakah fungsi satu-satu, fungsi banyak-satu, atau bukan fungsi. Berikan alasan.</i></p>
+<ol class="parts" type="a"><li>\(y=x^2,\ x\in\mathbb{R}\)</li><li>\(y=2x+1,\ x\in\mathbb{R}\)</li><li>\(y^2=x,\ x\ge 0\)</li><li>\(y=x^3,\ x\in\mathbb{R}\)</li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>(a) Each \(x\) gives one value of \(y\), so it is a function. But \(x=2\) and \(x=-2\) both give \(y=4\), so it is many-one.<i class="tr">(a) Setiap \(x\) menghasilkan satu nilai \(y\), jadi ini fungsi. Tetapi \(x=2\) dan \(x=-2\) sama-sama menghasilkan \(y=4\), jadi banyak-satu.</i></li>
+<li>(b) It is a straight line with positive gradient, always increasing. Different \(x\) values always give different \(y\) values, so it is one-one.<i class="tr">(b) Ini garis lurus dengan gradien positif yang selalu naik. Nilai \(x\) berbeda selalu menghasilkan nilai \(y\) berbeda, jadi satu-satu.</i></li>
+<li>(c) Take \(x=4\): then \(y^2=4\), so \(y=2\) or \(y=-2\). One input gives two outputs, so it is not a function.<i class="tr">(c) Ambil \(x=4\): maka \(y^2=4\), sehingga \(y=2\) atau \(y=-2\). Satu input menghasilkan dua output, jadi bukan fungsi.</i></li>
+<li>(d) The cube of a number is unique and different numbers have different cubes (for example \(2^3=8\) but \((-2)^3=-8\)). The graph passes the horizontal line test, so it is one-one.<i class="tr">(d) Pangkat tiga suatu bilangan tunggal dan bilangan berbeda punya pangkat tiga berbeda (misalnya \(2^3=8\) tetapi \((-2)^3=-8\)). Grafiknya lolos uji garis horizontal, jadi satu-satu.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> (a) many-one (b) one-one (c) not a function (d) one-one<i class="tr">Jawaban: (a) banyak-satu (b) satu-satu (c) bukan fungsi (d) satu-satu</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">4</span><span class="mk">[2]</span></header>
+<p>Graph A shows \(x^2+y^2=9\). Graph B shows \(y=x^2-2\). Use the vertical line test to decide which graph represents a function.<i class="tr">Grafik A menunjukkan \(x^2+y^2=9\). Grafik B menunjukkan \(y=x^2-2\). Gunakan uji garis vertikal untuk menentukan grafik mana yang merupakan fungsi.</i></p>
+<div class="figs"><div class="fig" data-f="q14a">A</div><div class="fig" data-f="q14b">B</div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Draw a vertical line, for example \(x=1\) (the dashed line).<i class="tr">Gambar garis vertikal, misalnya \(x=1\) (garis putus-putus).</i></li>
+<li>Graph A: the line meets the circle twice, at \(y=\sqrt8\) and \(y=-\sqrt8\). One input has two outputs, so A is not a function.<i class="tr">Grafik A: garis memotong lingkaran dua kali, di \(y=\sqrt8\) dan \(y=-\sqrt8\). Satu input punya dua output, jadi A bukan fungsi.</i>\[1^2+y^2=9\Rightarrow y^2=8\Rightarrow y=\pm\sqrt8\]</li>
+<li>Graph B: every vertical line meets the parabola exactly once, so B is a function.<i class="tr">Grafik B: setiap garis vertikal memotong parabola tepat sekali, jadi B adalah fungsi.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> Only B is a function.<i class="tr">Jawaban: Hanya B yang merupakan fungsi.</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">5</span><span class="mk">[2]</span></header>
+<p>Find the range of \(f(x)=x^2+2\) for \(x\in\mathbb{R}\).<i class="tr">Tentukan range dari \(f(x)=x^2+2\) untuk \(x\in\mathbb{R}\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>A square is never negative.<i class="tr">Bilangan kuadrat tidak pernah negatif.</i>\[x^2\ge 0\]</li>
+<li>Add 2 to both sides.<i class="tr">Tambahkan 2 ke kedua ruas.</i>\[x^2+2\ge 2\]</li>
+<li>The smallest value 2 happens at \(x=0\), and \(f(x)\) can be as large as we like.<i class="tr">Nilai terkecil 2 terjadi di \(x=0\), dan \(f(x)\) bisa sebesar apa pun.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f(x)\ge 2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">6</span><span class="mk">[2]</span></header>
+<p>The function \(f(x)=2x-3\) has domain \(-1\le x\le 4\). Find the range of \(f\).<i class="tr">Fungsi \(f(x)=2x-3\) memiliki domain \(-1\le x\le 4\). Tentukan range dari \(f\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f\) is a straight line with positive gradient 2, so it increases. The smallest output is at the left end and the largest at the right end.<i class="tr">\(f\) adalah garis lurus bergradien positif 2, jadi naik. Output terkecil ada di ujung kiri dan terbesar di ujung kanan.</i></li>
+<li>Left end:<i class="tr">Ujung kiri:</i>\[f(-1)=2(-1)-3=-5\]</li>
+<li>Right end:<i class="tr">Ujung kanan:</i>\[f(4)=2(4)-3=5\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> \(-5\le f(x)\le 5\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">7</span><span class="mk">[3]</span></header>
+<p>The function \(f(x)=(x-3)^2+1\) has domain \(0\le x\le 5\). Find the range of \(f\).<i class="tr">Fungsi \(f(x)=(x-3)^2+1\) memiliki domain \(0\le x\le 5\). Tentukan range dari \(f\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>The form \((x-3)^2+1\) tells us the vertex (minimum point) is \((3,1)\). Since \(x=3\) is inside the domain, the minimum value is 1.<i class="tr">Bentuk \((x-3)^2+1\) menunjukkan titik puncak (titik minimum) adalah \((3,1)\). Karena \(x=3\) ada di dalam domain, nilai minimumnya 1.</i></li>
+<li>Check both end points to find the maximum.<i class="tr">Periksa kedua titik ujung untuk mencari maksimum.</i>\[f(0)=(0-3)^2+1=10,\qquad f(5)=(5-3)^2+1=5\]</li>
+<li>The larger end value is 10. Do <b>not</b> just use \(f(0)\) and \(f(5)\) as the range ends, because the minimum is in the middle.<i class="tr">Nilai ujung yang lebih besar adalah 10. Jangan hanya memakai \(f(0)\) dan \(f(5)\) sebagai batas range, karena minimumnya ada di tengah.</i></li>
+<li>See the graph below.<i class="tr">Lihat grafik di bawah.</i><div class="fig" data-f="q17"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(1\le f(x)\le 10\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">8</span><span class="mk">[3]</span></header>
+<p>Express \(5-2x-x^2\) in the form \(a-(x+b)^2\). Hence state the range of \(f(x)=5-2x-x^2\) for \(x\in\mathbb{R}\).<i class="tr">Nyatakan \(5-2x-x^2\) dalam bentuk \(a-(x+b)^2\). Kemudian nyatakan range dari \(f(x)=5-2x-x^2\) untuk \(x\in\mathbb{R}\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Take out the minus sign from the \(x\) terms.<i class="tr">Keluarkan tanda minus dari suku-suku \(x\).</i>\[5-2x-x^2=5-(x^2+2x)\]</li>
+<li>Complete the square: \(x^2+2x=(x+1)^2-1\).<i class="tr">Lengkapkan kuadrat: \(x^2+2x=(x+1)^2-1\).</i>\[5-\big[(x+1)^2-1\big]=5-(x+1)^2+1=6-(x+1)^2\]</li>
+<li>Since \((x+1)^2\ge 0\), we subtract something that is never negative from 6. So the largest value is 6 (when \(x=-1\)).<i class="tr">Karena \((x+1)^2\ge 0\), kita mengurangi 6 dengan sesuatu yang tidak pernah negatif. Jadi nilai terbesarnya 6 (saat \(x=-1\)).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(6-(x+1)^2\) with \(a=6,\ b=1\); range \(f(x)\le 6\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">9</span><span class="mk">[2]</span></header>
+<p>The function \(f(x)=\dfrac{1}{x-2}\) is defined for all real \(x\) except one value. State this value, and state the value that is not in the range of \(f\).<i class="tr">Fungsi \(f(x)=\dfrac{1}{x-2}\) terdefinisi untuk semua \(x\) real kecuali satu nilai. Nyatakan nilai tersebut, dan nyatakan nilai yang tidak termasuk range \(f\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>The denominator cannot be zero: \(x-2\ne 0\), so \(x\ne 2\).<i class="tr">Penyebut tidak boleh nol: \(x-2\ne 0\), jadi \(x\ne 2\).</i></li>
+<li>A fraction with numerator 1 can never equal 0, because \(\dfrac{1}{x-2}=0\) would need \(1=0\).<i class="tr">Pecahan dengan pembilang 1 tidak pernah bernilai 0, karena \(\dfrac{1}{x-2}=0\) berarti \(1=0\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> domain \(x\ne 2\); range \(f(x)\ne 0\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">10</span><span class="mk">[3]</span></header>
+<p>Find the largest possible domain and the corresponding range of \(f(x)=\sqrt{2x-6}\).<i class="tr">Tentukan domain terbesar yang mungkin dan range yang sesuai dari \(f(x)=\sqrt{2x-6}\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>The expression under a square root must not be negative.<i class="tr">Bentuk di dalam akar kuadrat tidak boleh negatif.</i>\[2x-6\ge 0\;\Rightarrow\;2x\ge 6\;\Rightarrow\;x\ge 3\]</li>
+<li>A square root (the positive root) is never negative. At \(x=3\), \(f(3)=\sqrt0=0\), and \(f\) increases after that.<i class="tr">Akar kuadrat (akar positif) tidak pernah negatif. Pada \(x=3\), \(f(3)=\sqrt0=0\), dan \(f\) naik setelahnya.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> domain \(x\ge 3\); range \(f(x)\ge 0\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">11</span><span class="mk">[4]</span></header>
+<p>The function \(f(x)=x^2-4x+7\) is defined for \(x\ge k\). Find the least value of \(k\) for which \(f\) is one-one, and state the range of \(f\) for this value of \(k\).<i class="tr">Fungsi \(f(x)=x^2-4x+7\) didefinisikan untuk \(x\ge k\). Tentukan nilai \(k\) terkecil agar \(f\) satu-satu, dan nyatakan range \(f\) untuk nilai \(k\) tersebut.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Complete the square: half of \(-4\) is \(-2\).<i class="tr">Lengkapkan kuadrat: setengah dari \(-4\) adalah \(-2\).</i>\[x^2-4x+7=(x-2)^2-4+7=(x-2)^2+3\]</li>
+<li>The vertex is \((2,3)\). A parabola is one-one only on one side of its vertex.<i class="tr">Titik puncaknya \((2,3)\). Parabola hanya satu-satu di salah satu sisi titik puncaknya.</i></li>
+<li>For \(x\ge k\) to stay on the right side of the vertex, we need \(k\ge 2\). The least value is \(k=2\).<i class="tr">Agar \(x\ge k\) tetap di sisi kanan titik puncak, perlu \(k\ge 2\). Nilai terkecilnya \(k=2\).</i></li>
+<li>For \(x\ge 2\), the smallest output is at the vertex, \(f(2)=3\).<i class="tr">Untuk \(x\ge 2\), output terkecil ada di titik puncak, \(f(2)=3\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(k=2\); range \(f(x)\ge 3\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">12</span><span class="mk">[3]</span></header>
+<p>The function \(f: x\mapsto 2x^2-3\) has domain \(\{-2,-1,0,1,2\}\). Find the range of \(f\) and state, with a reason, whether \(f\) is one-one.<i class="tr">Fungsi \(f: x\mapsto 2x^2-3\) memiliki domain \(\{-2,-1,0,1,2\}\). Tentukan range \(f\) dan nyatakan, dengan alasan, apakah \(f\) satu-satu.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Substitute each element of the domain.<i class="tr">Substitusikan setiap elemen domain.</i>\[f(-2)=2(4)-3=5,\quad f(-1)=2(1)-3=-1,\quad f(0)=-3\]\[f(1)=-1,\quad f(2)=5\]</li>
+<li>List each output only once in the range.<i class="tr">Tuliskan setiap output hanya sekali di range.</i></li>
+<li>\(f(-2)=f(2)=5\): two inputs give the same output, so \(f\) is many-one, not one-one.<i class="tr">\(f(-2)=f(2)=5\): dua input menghasilkan output yang sama, jadi \(f\) banyak-satu, bukan satu-satu.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> range \(\{-3,-1,5\}\); not one-one (many-one)<i class="tr">Jawaban: range \(\{-3,-1,5\}\); bukan satu-satu (banyak-satu)</i></div></div></details>
+</article>
+</section>
+
+<!-- ================= TOPIC 2 ================= -->
+<section class="panel" id="t2" role="tabpanel" hidden>
+<h2 class="ph">Composite functions<i class="tr">Fungsi komposisi</i></h2>
+<div class="theory">
+<h3>Quick refresh<i class="tr">Penyegaran singkat</i></h3>
+<ul>
+<li>\(fg(x)\) means \(f(g(x))\): apply \(g\) <b>first</b>, then apply \(f\) to the result.<i class="tr">\(fg(x)\) berarti \(f(g(x))\): kerjakan \(g\) terlebih dahulu, lalu kerjakan \(f\) pada hasilnya.</i></li>
+<li>Read it from the inside out, starting with the function closest to \(x\).<i class="tr">Baca dari dalam ke luar, dimulai dari fungsi yang paling dekat dengan \(x\).</i></li>
+<li>In general \(fg(x)\ne gf(x)\), so the order matters.<i class="tr">Secara umum \(fg(x)\ne gf(x)\), jadi urutan itu penting.</i></li>
+<li>\(f^2(x)\) means \(ff(x)=f(f(x))\), not \([f(x)]^2\).<i class="tr">\(f^2(x)\) berarti \(ff(x)=f(f(x))\), bukan \([f(x)]^2\).</i></li>
+<li>\(fg\) exists only when the range of \(g\) lies inside the domain of \(f\).<i class="tr">\(fg\) hanya ada jika range \(g\) berada di dalam domain \(f\).</i></li>
+<li>To find an unknown function, substitute and compare, or let \(u\) equal the inner function.<i class="tr">Untuk mencari fungsi yang belum diketahui, substitusikan lalu bandingkan, atau misalkan \(u\) sama dengan fungsi bagian dalam.</i></li>
+</ul>
+<div class="flow"><span>\(x\)</span><b>→ g →</b><span>\(g(x)\)</span><b>→ f →</b><span>\(f(g(x))=fg(x)\)</span></div>
+<p style="margin:0">Example: \(f(x)=x+1,\ g(x)=x^2\). Then \(fg(3)=f(9)=10\) but \(gf(3)=g(4)=16\).<i class="tr">Contoh: \(f(x)=x+1,\ g(x)=x^2\). Maka \(fg(3)=f(9)=10\) tetapi \(gf(3)=g(4)=16\).</i></p>
+</div>
+
+<div class="tools"><h3>Practice: 13 questions<i class="tr">Latihan: 13 soal</i></h3><button class="sm" data-open>Open all solutions</button><button class="sm" data-close>Close all</button></div>
+
+<div class="given">Questions 1 to 3 use \(f(x)=2x+3\) and \(g(x)=x^2-1\) for \(x\in\mathbb{R}\).<i class="tr">Soal 1 sampai 3 menggunakan \(f(x)=2x+3\) dan \(g(x)=x^2-1\) untuk \(x\in\mathbb{R}\).</i></div>
+
+<article class="q"><header><span class="n">1</span><span class="mk">[2]</span></header>
+<p>Find \(fg(2)\) and \(gf(2)\).<i class="tr">Tentukan \(fg(2)\) dan \(gf(2)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>For \(fg(2)\), work out \(g(2)\) first.<i class="tr">Untuk \(fg(2)\), hitung \(g(2)\) dahulu.</i>\[g(2)=2^2-1=3\]</li>
+<li>Now put the result into \(f\).<i class="tr">Sekarang masukkan hasilnya ke \(f\).</i>\[fg(2)=f(3)=2(3)+3=9\]</li>
+<li>For \(gf(2)\), work out \(f(2)\) first, then put it into \(g\).<i class="tr">Untuk \(gf(2)\), hitung \(f(2)\) dahulu, lalu masukkan ke \(g\).</i>\[f(2)=7,\qquad gf(2)=g(7)=49-1=48\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> \(fg(2)=9,\ gf(2)=48\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">2</span><span class="mk">[4]</span></header>
+<p>Find expressions for \(fg(x)\) and \(gf(x)\), simplifying your answers.<i class="tr">Tentukan rumus \(fg(x)\) dan \(gf(x)\), lalu sederhanakan.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(fg(x)=f(g(x))\): replace every \(x\) in \(f\) by \(g(x)=x^2-1\).<i class="tr">\(fg(x)=f(g(x))\): ganti setiap \(x\) pada \(f\) dengan \(g(x)=x^2-1\).</i>\[fg(x)=2(x^2-1)+3=2x^2-2+3=2x^2+1\]</li>
+<li>\(gf(x)=g(f(x))\): replace every \(x\) in \(g\) by \(f(x)=2x+3\).<i class="tr">\(gf(x)=g(f(x))\): ganti setiap \(x\) pada \(g\) dengan \(f(x)=2x+3\).</i>\[gf(x)=(2x+3)^2-1\]</li>
+<li>Expand the bracket: \((2x+3)^2=4x^2+12x+9\).<i class="tr">Jabarkan kurung: \((2x+3)^2=4x^2+12x+9\).</i>\[gf(x)=4x^2+12x+9-1=4x^2+12x+8\]</li>
+<li>Check with Question 1: \(fg(2)=2(4)+1=9\) and \(gf(2)=16+24+8=48\). Both match.<i class="tr">Cek dengan Soal 1: \(fg(2)=2(4)+1=9\) dan \(gf(2)=16+24+8=48\). Keduanya cocok.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(fg(x)=2x^2+1,\ gf(x)=4x^2+12x+8\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">3</span><span class="mk">[3]</span></header>
+<p>Solve the equation \(fg(x)=19\).<i class="tr">Selesaikan persamaan \(fg(x)=19\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Use \(fg(x)=2x^2+1\) from Question 2.<i class="tr">Gunakan \(fg(x)=2x^2+1\) dari Soal 2.</i>\[2x^2+1=19\]</li>
+<li>Rearrange.<i class="tr">Susun ulang.</i>\[2x^2=18\;\Rightarrow\;x^2=9\]</li>
+<li>Take the square root and remember both signs.<i class="tr">Ambil akar kuadrat dan ingat kedua tanda.</i>\[x=3\ \text{or}\ x=-3\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> \(x=\pm 3\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">4</span><span class="mk">[3]</span></header>
+<p>The function \(f\) is defined by \(f(x)=3x-1\). Find \(f^2(x)\) and solve \(f^2(x)=23\).<i class="tr">Fungsi \(f\) didefinisikan oleh \(f(x)=3x-1\). Tentukan \(f^2(x)\) dan selesaikan \(f^2(x)=23\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f^2(x)=ff(x)=f(f(x))\). Replace \(x\) in \(f\) by \(3x-1\).<i class="tr">\(f^2(x)=ff(x)=f(f(x))\). Ganti \(x\) pada \(f\) dengan \(3x-1\).</i>\[f^2(x)=3(3x-1)-1=9x-3-1=9x-4\]</li>
+<li>Solve the equation.<i class="tr">Selesaikan persamaannya.</i>\[9x-4=23\;\Rightarrow\;9x=27\;\Rightarrow\;x=3\]</li>
+<li>Check: \(f(3)=8\), then \(f(8)=23\). Correct.<i class="tr">Cek: \(f(3)=8\), lalu \(f(8)=23\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^2(x)=9x-4,\ x=3\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">5</span><span class="mk">[4]</span></header>
+<p>Functions are defined by \(f(x)=\dfrac{1}{x+1},\ x\ne -1\) and \(g(x)=2x-1,\ x\in\mathbb{R}\). Find \(fg(x)\) and \(gf(x)\) as single fractions, and state the value of \(x\) that must be excluded from the domain of \(fg\).<i class="tr">Fungsi-fungsi didefinisikan oleh \(f(x)=\dfrac{1}{x+1},\ x\ne -1\) dan \(g(x)=2x-1,\ x\in\mathbb{R}\). Tentukan \(fg(x)\) dan \(gf(x)\) sebagai pecahan tunggal, dan nyatakan nilai \(x\) yang harus dikeluarkan dari domain \(fg\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>For \(fg(x)\), put \(2x-1\) in place of \(x\) in \(f\).<i class="tr">Untuk \(fg(x)\), masukkan \(2x-1\) menggantikan \(x\) pada \(f\).</i>\[fg(x)=\frac{1}{(2x-1)+1}=\frac{1}{2x}\]</li>
+<li>The denominator \(2x\) cannot be zero, so \(x\ne 0\).<i class="tr">Penyebut \(2x\) tidak boleh nol, jadi \(x\ne 0\).</i></li>
+<li>For \(gf(x)\), put \(\dfrac{1}{x+1}\) in place of \(x\) in \(g\).<i class="tr">Untuk \(gf(x)\), masukkan \(\dfrac{1}{x+1}\) menggantikan \(x\) pada \(g\).</i>\[gf(x)=2\cdot\frac{1}{x+1}-1=\frac{2}{x+1}-\frac{x+1}{x+1}\]</li>
+<li>Combine over the common denominator \(x+1\). Be careful: subtract the whole of \(x+1\).<i class="tr">Gabungkan dengan penyebut sama \(x+1\). Hati-hati: kurangkan seluruh \(x+1\).</i>\[gf(x)=\frac{2-x-1}{x+1}=\frac{1-x}{x+1}\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> \(fg(x)=\dfrac{1}{2x},\ x\ne 0\); \(gf(x)=\dfrac{1-x}{x+1}\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">6</span><span class="mk">[3]</span></header>
+<p>Given \(f(x)=\sqrt{x+5}\) for \(x\ge -5\) and \(g(x)=x^2-1\) for \(x\in\mathbb{R}\), find \(fg(x)\) and solve \(fg(x)=3\).<i class="tr">Diketahui \(f(x)=\sqrt{x+5}\) untuk \(x\ge -5\) dan \(g(x)=x^2-1\) untuk \(x\in\mathbb{R}\), tentukan \(fg(x)\) dan selesaikan \(fg(x)=3\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Replace \(x\) in \(f\) by \(x^2-1\).<i class="tr">Ganti \(x\) pada \(f\) dengan \(x^2-1\).</i>\[fg(x)=\sqrt{(x^2-1)+5}=\sqrt{x^2+4}\]</li>
+<li>Set equal to 3 and square both sides.<i class="tr">Samakan dengan 3 lalu kuadratkan kedua ruas.</i>\[\sqrt{x^2+4}=3\;\Rightarrow\;x^2+4=9\;\Rightarrow\;x^2=5\]</li>
+<li>Take both square roots.<i class="tr">Ambil kedua akar kuadrat.</i>\[x=\pm\sqrt5\]</li>
+<li>Check: \(x^2+4=9\), and \(\sqrt9=3\). Both values work.<i class="tr">Cek: \(x^2+4=9\), dan \(\sqrt9=3\). Kedua nilai memenuhi.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(fg(x)=\sqrt{x^2+4}\); \(x=\pm\sqrt5\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">7</span><span class="mk">[2]</span></header>
+<p>Given \(f(x)=2x+k\) and \(g(x)=x-3\), and that \(fg(5)=9\), find the value of the constant \(k\).<i class="tr">Diketahui \(f(x)=2x+k\) dan \(g(x)=x-3\), serta \(fg(5)=9\), tentukan nilai konstanta \(k\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Work out the inner function first.<i class="tr">Hitung fungsi bagian dalam dahulu.</i>\[g(5)=5-3=2\]</li>
+<li>Then \(fg(5)=f(2)\).<i class="tr">Lalu \(fg(5)=f(2)\).</i>\[f(2)=2(2)+k=4+k\]</li>
+<li>Set equal to 9.<i class="tr">Samakan dengan 9.</i>\[4+k=9\;\Rightarrow\;k=5\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> \(k=5\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">8</span><span class="mk">[4]</span></header>
+<p>The function \(f(x)=ax+b\), where \(a\gt 0\), satisfies \(ff(x)=4x-9\). Find the values of \(a\) and \(b\).<i class="tr">Fungsi \(f(x)=ax+b\), dengan \(a\gt 0\), memenuhi \(ff(x)=4x-9\). Tentukan nilai \(a\) dan \(b\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Find \(ff(x)\) by replacing \(x\) in \(f\) by \(ax+b\).<i class="tr">Cari \(ff(x)\) dengan mengganti \(x\) pada \(f\) dengan \(ax+b\).</i>\[ff(x)=a(ax+b)+b=a^2x+ab+b\]</li>
+<li>Compare coefficients with \(4x-9\).<i class="tr">Bandingkan koefisien dengan \(4x-9\).</i>\[a^2=4\qquad\text{and}\qquad ab+b=-9\]</li>
+<li>Since \(a\gt 0\), \(a=2\).<i class="tr">Karena \(a\gt 0\), maka \(a=2\).</i></li>
+<li>Substitute \(a=2\).<i class="tr">Substitusikan \(a=2\).</i>\[2b+b=-9\;\Rightarrow\;3b=-9\;\Rightarrow\;b=-3\]</li>
+<li>Check: \(f(x)=2x-3\), so \(ff(x)=2(2x-3)-3=4x-9\). Correct.<i class="tr">Cek: \(f(x)=2x-3\), jadi \(ff(x)=2(2x-3)-3=4x-9\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(a=2,\ b=-3\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">9</span><span class="mk">[3]</span></header>
+<p>Given \(f(x)=x+2\) and \(gf(x)=x^2+4x+1\), find \(g(x)\).<i class="tr">Diketahui \(f(x)=x+2\) dan \(gf(x)=x^2+4x+1\), tentukan \(g(x)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(gf(x)=g(x+2)\). Let \(u=x+2\), so \(x=u-2\).<i class="tr">\(gf(x)=g(x+2)\). Misalkan \(u=x+2\), sehingga \(x=u-2\).</i></li>
+<li>Write the right-hand side in terms of \(u\).<i class="tr">Tulis ruas kanan dalam \(u\).</i>\[g(u)=(u-2)^2+4(u-2)+1\]</li>
+<li>Expand and simplify.<i class="tr">Jabarkan dan sederhanakan.</i>\[g(u)=u^2-4u+4+4u-8+1=u^2-3\]</li>
+<li>Rename \(u\) as \(x\). Check: \(g(f(x))=(x+2)^2-3=x^2+4x+1\). Correct.<i class="tr">Ganti nama \(u\) menjadi \(x\). Cek: \(g(f(x))=(x+2)^2-3=x^2+4x+1\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(g(x)=x^2-3\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">10</span><span class="mk">[3]</span></header>
+<p>Given \(g(x)=2x-1\) and \(fg(x)=4x^2-4x+3\), find \(f(x)\).<i class="tr">Diketahui \(g(x)=2x-1\) dan \(fg(x)=4x^2-4x+3\), tentukan \(f(x)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(fg(x)=f(2x-1)\). Let \(u=2x-1\), so \(2x=u+1\).<i class="tr">\(fg(x)=f(2x-1)\). Misalkan \(u=2x-1\), sehingga \(2x=u+1\).</i></li>
+<li>Write \(4x^2-4x+3\) using \(2x\): it equals \((2x)^2-2(2x)+3\).<i class="tr">Tulis \(4x^2-4x+3\) memakai \(2x\): sama dengan \((2x)^2-2(2x)+3\).</i>\[f(u)=(u+1)^2-2(u+1)+3\]</li>
+<li>Expand and simplify.<i class="tr">Jabarkan dan sederhanakan.</i>\[f(u)=u^2+2u+1-2u-2+3=u^2+2\]</li>
+<li>Check: \(f(2x-1)=(2x-1)^2+2=4x^2-4x+1+2=4x^2-4x+3\). Correct.<i class="tr">Cek: \(f(2x-1)=(2x-1)^2+2=4x^2-4x+1+2=4x^2-4x+3\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f(x)=x^2+2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">11</span><span class="mk">[4]</span></header>
+<p>The function \(f(x)=2x-1\) is defined for \(x\ge 1\) and \(g(x)=x^2+1\) for \(x\in\mathbb{R}\). Find \(gf(x)\) and the range of \(gf\).<i class="tr">Fungsi \(f(x)=2x-1\) didefinisikan untuk \(x\ge 1\) dan \(g(x)=x^2+1\) untuk \(x\in\mathbb{R}\). Tentukan \(gf(x)\) dan range dari \(gf\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Find the expression.<i class="tr">Cari rumusnya.</i>\[gf(x)=(2x-1)^2+1\]</li>
+<li>Find the range of the inner function \(f\) first. For \(x\ge 1\), \(f\) is increasing and \(f(1)=1\), so \(f(x)\ge 1\).<i class="tr">Cari range fungsi bagian dalam \(f\) dahulu. Untuk \(x\ge 1\), \(f\) naik dan \(f(1)=1\), jadi \(f(x)\ge 1\).</i></li>
+<li>Now \(g\) only receives inputs \(t\ge 1\). For \(t\ge 1\), \(t^2\ge 1\), so \(g(t)=t^2+1\ge 2\).<i class="tr">Sekarang \(g\) hanya menerima input \(t\ge 1\). Untuk \(t\ge 1\), \(t^2\ge 1\), jadi \(g(t)=t^2+1\ge 2\).</i></li>
+<li>Note: the range of \(gf\) is <b>not</b> the same as the range of \(g\) (\(g(x)\ge 1\)), because \(g\) does not receive every real number.<i class="tr">Catatan: range \(gf\) tidak sama dengan range \(g\) (\(g(x)\ge 1\)), karena \(g\) tidak menerima semua bilangan real.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(gf(x)=(2x-1)^2+1\); range \(gf(x)\ge 2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">12</span><span class="mk">[3]</span></header>
+<p>The functions \(f(x)=\sqrt{x}\) for \(x\ge 0\) and \(g(x)=x-5\) for \(x\in\mathbb{R}\) are given.<i class="tr">Diberikan fungsi \(f(x)=\sqrt{x}\) untuk \(x\ge 0\) dan \(g(x)=x-5\) untuk \(x\in\mathbb{R}\).</i></p>
+<ol class="parts" type="a"><li>Find \(gf(x)\).<i class="tr">Tentukan \(gf(x)\).</i></li><li>Explain why \(fg(x)\) is not defined for all \(x\in\mathbb{R}\).<i class="tr">Jelaskan mengapa \(fg(x)\) tidak terdefinisi untuk semua \(x\in\mathbb{R}\).</i></li><li>State the largest domain for which \(fg\) is defined.<i class="tr">Nyatakan domain terbesar agar \(fg\) terdefinisi.</i></li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>(a) Apply \(f\) first, then subtract 5.<i class="tr">(a) Kerjakan \(f\) dahulu, lalu kurangi 5.</i>\[gf(x)=\sqrt{x}-5,\quad x\ge 0\]</li>
+<li>(b) The range of \(g\) is all real numbers, which includes negative numbers. The domain of \(f\) is only \(x\ge 0\). For example \(g(1)=-4\), and \(f(-4)=\sqrt{-4}\) is not real.<i class="tr">(b) Range \(g\) adalah semua bilangan real, termasuk bilangan negatif. Domain \(f\) hanya \(x\ge 0\). Contohnya \(g(1)=-4\), dan \(f(-4)=\sqrt{-4}\) tidak real.</i></li>
+<li>(c) We need \(g(x)\ge 0\).<i class="tr">(c) Kita perlu \(g(x)\ge 0\).</i>\[x-5\ge 0\;\Rightarrow\;x\ge 5\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> (a) \(\sqrt x-5\) (b) range of \(g\) is not inside the domain of \(f\) (c) \(x\ge 5\)<i class="tr">Jawaban: (a) \(\sqrt x-5\) (b) range \(g\) tidak berada di dalam domain \(f\) (c) \(x\ge 5\)</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">13</span><span class="mk">[4]</span></header>
+<p>The functions \(f\) and \(g\) are defined on the set \(\{1,2,3,4\}\) by the table below.<i class="tr">Fungsi \(f\) dan \(g\) didefinisikan pada himpunan \(\{1,2,3,4\}\) oleh tabel di bawah.</i></p>
+<table class="t"><tr><th>\(x\)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>\(f(x)\)</th><td>3</td><td>4</td><td>1</td><td>2</td></tr><tr><th>\(g(x)\)</th><td>2</td><td>3</td><td>4</td><td>1</td></tr></table>
+<ol class="parts" type="a"><li>Find \(fg(1)\), \(gf(3)\) and \(ff(2)\).<i class="tr">Tentukan \(fg(1)\), \(gf(3)\), dan \(ff(2)\).</i></li><li>Solve \(gf(x)=4\).<i class="tr">Selesaikan \(gf(x)=4\).</i></li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(fg(1)\): read \(g(1)=2\) from the table, then \(f(2)=4\).<i class="tr">\(fg(1)\): baca \(g(1)=2\) dari tabel, lalu \(f(2)=4\).</i></li>
+<li>\(gf(3)\): read \(f(3)=1\), then \(g(1)=2\).<i class="tr">\(gf(3)\): baca \(f(3)=1\), lalu \(g(1)=2\).</i></li>
+<li>\(ff(2)\): read \(f(2)=4\), then \(f(4)=2\).<i class="tr">\(ff(2)\): baca \(f(2)=4\), lalu \(f(4)=2\).</i></li>
+<li>(b) Work backwards. \(g(t)=4\) only when \(t=3\). So we need \(f(x)=3\), which happens only when \(x=1\).<i class="tr">(b) Kerjakan mundur. \(g(t)=4\) hanya jika \(t=3\). Jadi perlu \(f(x)=3\), yang hanya terjadi saat \(x=1\).</i></li>
+<li>Check: \(gf(1)=g(3)=4\). Correct.<i class="tr">Cek: \(gf(1)=g(3)=4\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> (a) \(fg(1)=4,\ gf(3)=2,\ ff(2)=2\) (b) \(x=1\)</div></div></details>
+</article>
+</section>
+
+<!-- ================= TOPIC 3 ================= -->
+<section class="panel" id="t3" role="tabpanel" hidden>
+<h2 class="ph">Inverse functions<i class="tr">Fungsi invers</i></h2>
+<div class="theory">
+<h3>Quick refresh<i class="tr">Penyegaran singkat</i></h3>
+<ul>
+<li>The inverse \(f^{-1}\) undoes \(f\): if \(f(a)=b\) then \(f^{-1}(b)=a\).<i class="tr">Invers \(f^{-1}\) membatalkan kerja \(f\): jika \(f(a)=b\) maka \(f^{-1}(b)=a\).</i></li>
+<li>An inverse exists only if \(f\) is <b>one-one</b>. A many-one function needs its domain restricted first.<i class="tr">Invers hanya ada jika \(f\) satu-satu. Fungsi banyak-satu perlu dibatasi domainnya terlebih dahulu.</i></li>
+<li>Method: write \(y=f(x)\), make \(x\) the subject, then swap \(x\) and \(y\).<i class="tr">Cara: tulis \(y=f(x)\), jadikan \(x\) sebagai subjek, lalu tukar \(x\) dan \(y\).</i></li>
+<li>Domain of \(f^{-1}\) = range of \(f\), and range of \(f^{-1}\) = domain of \(f\).<i class="tr">Domain \(f^{-1}\) = range \(f\), dan range \(f^{-1}\) = domain \(f\).</i></li>
+<li>\(ff^{-1}(x)=f^{-1}f(x)=x\), and \((fg)^{-1}=g^{-1}f^{-1}\).<i class="tr">\(ff^{-1}(x)=f^{-1}f(x)=x\), dan \((fg)^{-1}=g^{-1}f^{-1}\).</i></li>
+<li>If \(f^{-1}=f\), the function is called <b>self-inverse</b>.<i class="tr">Jika \(f^{-1}=f\), fungsi itu disebut invers diri sendiri (self-inverse).</i></li>
+</ul>
+<div class="kg">
+<div class="fig" data-f="m4">\(f(x)=2x+3\)</div>
+<div class="fig" data-f="m5">\(f^{-1}(x)=\dfrac{x-3}{2}\)</div>
+</div>
+</div>
+
+<div class="tools"><h3>Practice: 13 questions<i class="tr">Latihan: 13 soal</i></h3><button class="sm" data-open>Open all solutions</button><button class="sm" data-close>Close all</button></div>
+
+<article class="q"><header><span class="n">1</span><span class="mk">[3]</span></header>
+<p>Given \(f(x)=3x+2\), find \(f^{-1}(x)\) and hence find \(f^{-1}(11)\).<i class="tr">Diketahui \(f(x)=3x+2\), tentukan \(f^{-1}(x)\) lalu tentukan \(f^{-1}(11)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=3x+2\).<i class="tr">Tulis \(y=3x+2\).</i></li>
+<li>Make \(x\) the subject.<i class="tr">Jadikan \(x\) sebagai subjek.</i>\[y-2=3x\;\Rightarrow\;x=\frac{y-2}{3}\]</li>
+<li>Swap \(x\) and \(y\).<i class="tr">Tukar \(x\) dan \(y\).</i>\[f^{-1}(x)=\frac{x-2}{3}\]</li>
+<li>Substitute 11.<i class="tr">Substitusikan 11.</i>\[f^{-1}(11)=\frac{11-2}{3}=3\]</li>
+<li>Check: \(f(3)=11\). Correct.<i class="tr">Cek: \(f(3)=11\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=\dfrac{x-2}{3}\); \(f^{-1}(11)=3\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">2</span><span class="mk">[2]</span></header>
+<p>Find the inverse of \(f(x)=\dfrac{2x-1}{5}\).<i class="tr">Tentukan invers dari \(f(x)=\dfrac{2x-1}{5}\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=\dfrac{2x-1}{5}\) and multiply both sides by 5.<i class="tr">Tulis \(y=\dfrac{2x-1}{5}\) dan kalikan kedua ruas dengan 5.</i>\[5y=2x-1\]</li>
+<li>Make \(x\) the subject.<i class="tr">Jadikan \(x\) sebagai subjek.</i>\[2x=5y+1\;\Rightarrow\;x=\frac{5y+1}{2}\]</li>
+<li>Swap \(x\) and \(y\).<i class="tr">Tukar \(x\) dan \(y\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=\dfrac{5x+1}{2}\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">3</span><span class="mk">[4]</span></header>
+<p>The function \(f\) is defined by \(f(x)=\dfrac{x+3}{x-2}\) for \(x\ne 2\). Find \(f^{-1}(x)\) and state the value of \(x\) for which \(f^{-1}\) is not defined.<i class="tr">Fungsi \(f\) didefinisikan oleh \(f(x)=\dfrac{x+3}{x-2}\) untuk \(x\ne 2\). Tentukan \(f^{-1}(x)\) dan nyatakan nilai \(x\) yang membuat \(f^{-1}\) tidak terdefinisi.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=\dfrac{x+3}{x-2}\) and multiply both sides by \(x-2\).<i class="tr">Tulis \(y=\dfrac{x+3}{x-2}\) lalu kalikan kedua ruas dengan \(x-2\).</i>\[y(x-2)=x+3\;\Rightarrow\;xy-2y=x+3\]</li>
+<li>Collect the \(x\) terms on one side.<i class="tr">Kumpulkan suku-suku \(x\) di satu ruas.</i>\[xy-x=2y+3\]</li>
+<li>Factorise \(x\) and divide.<i class="tr">Faktorkan \(x\) lalu bagi.</i>\[x(y-1)=2y+3\;\Rightarrow\;x=\frac{2y+3}{y-1}\]</li>
+<li>Swap \(x\) and \(y\). The denominator \(x-1\) cannot be zero.<i class="tr">Tukar \(x\) dan \(y\). Penyebut \(x-1\) tidak boleh nol.</i>\[f^{-1}(x)=\frac{2x+3}{x-1}\]</li>
+<li>Check with a number: \(f(3)=\dfrac{6}{1}=6\) and \(f^{-1}(6)=\dfrac{15}{5}=3\). Correct.<i class="tr">Cek dengan angka: \(f(3)=\dfrac{6}{1}=6\) dan \(f^{-1}(6)=\dfrac{15}{5}=3\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=\dfrac{2x+3}{x-1}\), not defined at \(x=1\)<i class="tr">Jawaban: \(f^{-1}(x)=\dfrac{2x+3}{x-1}\), tidak terdefinisi di \(x=1\)</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">4</span><span class="mk">[4]</span></header>
+<p>The function \(f(x)=(x-1)^2+3\) is defined for \(x\ge 1\). Find \(f^{-1}(x)\) and state its domain and range.<i class="tr">Fungsi \(f(x)=(x-1)^2+3\) didefinisikan untuk \(x\ge 1\). Tentukan \(f^{-1}(x)\) serta domain dan range-nya.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=(x-1)^2+3\) and isolate the square.<i class="tr">Tulis \(y=(x-1)^2+3\) dan pisahkan bentuk kuadratnya.</i>\[y-3=(x-1)^2\]</li>
+<li>Square root both sides. Because \(x\ge 1\), \(x-1\ge 0\), so we take the <b>positive</b> root only.<i class="tr">Akarkan kedua ruas. Karena \(x\ge 1\), \(x-1\ge 0\), jadi kita ambil akar positif saja.</i>\[x-1=\sqrt{y-3}\;\Rightarrow\;x=1+\sqrt{y-3}\]</li>
+<li>Swap \(x\) and \(y\).<i class="tr">Tukar \(x\) dan \(y\).</i>\[f^{-1}(x)=1+\sqrt{x-3}\]</li>
+<li>Range of \(f\): the vertex is \((1,3)\), so \(f(x)\ge 3\). This becomes the domain of \(f^{-1}\). The domain of \(f\), \(x\ge 1\), becomes the range of \(f^{-1}\).<i class="tr">Range \(f\): titik puncak \((1,3)\), jadi \(f(x)\ge 3\). Ini menjadi domain \(f^{-1}\). Domain \(f\), \(x\ge 1\), menjadi range \(f^{-1}\).</i><div class="fig" data-f="q34"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=1+\sqrt{x-3}\); domain \(x\ge 3\); range \(f^{-1}(x)\ge 1\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">5</span><span class="mk">[2]</span></header>
+<p>Explain why \(f(x)=x^2\) for \(x\in\mathbb{R}\) does not have an inverse. Suggest a domain for which the inverse does exist.<i class="tr">Jelaskan mengapa \(f(x)=x^2\) untuk \(x\in\mathbb{R}\) tidak memiliki invers. Sarankan domain agar inversnya ada.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f(2)=4\) and \(f(-2)=4\). So \(f\) is many-one.<i class="tr">\(f(2)=4\) dan \(f(-2)=4\). Jadi \(f\) banyak-satu.</i></li>
+<li>An inverse would have to send 4 back to both 2 and −2, which is one-many, so it would not be a function.<i class="tr">Invers harus mengirim 4 kembali ke 2 dan −2 sekaligus, yang berarti satu-banyak, jadi bukan fungsi.</i></li>
+<li>Restrict the domain to one side of the vertex, for example \(x\ge 0\). Then \(f^{-1}(x)=\sqrt x\).<i class="tr">Batasi domain ke satu sisi titik puncak, misalnya \(x\ge 0\). Maka \(f^{-1}(x)=\sqrt x\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f\) is not one-one; use \(x\ge 0\) (or \(x\le 0\)).<i class="tr">Jawaban: \(f\) tidak satu-satu; gunakan \(x\ge 0\) (atau \(x\le 0\)).</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">6</span><span class="mk">[3]</span></header>
+<p>Given \(f(x)=x^3-2\) for \(x\in\mathbb{R}\), find \(f^{-1}(x)\) and evaluate \(f^{-1}(6)\).<i class="tr">Diketahui \(f(x)=x^3-2\) untuk \(x\in\mathbb{R}\), tentukan \(f^{-1}(x)\) dan hitung \(f^{-1}(6)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=x^3-2\), so \(x^3=y+2\).<i class="tr">Tulis \(y=x^3-2\), jadi \(x^3=y+2\).</i></li>
+<li>Take the cube root (a cube root has only one real value, so no ± is needed).<i class="tr">Ambil akar pangkat tiga (akar pangkat tiga hanya punya satu nilai real, jadi tidak perlu ±).</i>\[x=\sqrt[3]{y+2}\]</li>
+<li>Swap \(x\) and \(y\), then substitute 6.<i class="tr">Tukar \(x\) dan \(y\), lalu substitusikan 6.</i>\[f^{-1}(x)=\sqrt[3]{x+2},\qquad f^{-1}(6)=\sqrt[3]{8}=2\]</li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=\sqrt[3]{x+2}\); \(f^{-1}(6)=2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">7</span><span class="mk">[3]</span></header>
+<p>The function \(f(x)=\sqrt{x+4}\) is defined for \(x\ge -4\). Find \(f^{-1}(x)\), stating its domain.<i class="tr">Fungsi \(f(x)=\sqrt{x+4}\) didefinisikan untuk \(x\ge -4\). Tentukan \(f^{-1}(x)\) beserta domainnya.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=\sqrt{x+4}\) and square both sides.<i class="tr">Tulis \(y=\sqrt{x+4}\) lalu kuadratkan kedua ruas.</i>\[y^2=x+4\;\Rightarrow\;x=y^2-4\]</li>
+<li>Swap \(x\) and \(y\): \(f^{-1}(x)=x^2-4\).<i class="tr">Tukar \(x\) dan \(y\): \(f^{-1}(x)=x^2-4\).</i></li>
+<li>The range of \(f\) is \(f(x)\ge 0\) (a square root is never negative). So the domain of \(f^{-1}\) is \(x\ge 0\). Without this, \(x^2-4\) would be many-one.<i class="tr">Range \(f\) adalah \(f(x)\ge 0\) (akar kuadrat tidak pernah negatif). Jadi domain \(f^{-1}\) adalah \(x\ge 0\). Tanpa batas ini, \(x^2-4\) akan menjadi banyak-satu.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=x^2-4,\ x\ge 0\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">8</span><span class="mk">[3]</span></header>
+<p>Show that \(f(x)=\dfrac{2x+1}{x-2}\), \(x\ne 2\), is self-inverse.<i class="tr">Tunjukkan bahwa \(f(x)=\dfrac{2x+1}{x-2}\), \(x\ne 2\), adalah invers diri sendiri.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=\dfrac{2x+1}{x-2}\) and multiply by \(x-2\).<i class="tr">Tulis \(y=\dfrac{2x+1}{x-2}\) lalu kalikan dengan \(x-2\).</i>\[xy-2y=2x+1\]</li>
+<li>Collect \(x\) terms and factorise.<i class="tr">Kumpulkan suku \(x\) dan faktorkan.</i>\[xy-2x=2y+1\;\Rightarrow\;x(y-2)=2y+1\;\Rightarrow\;x=\frac{2y+1}{y-2}\]</li>
+<li>Swap \(x\) and \(y\).<i class="tr">Tukar \(x\) dan \(y\).</i>\[f^{-1}(x)=\frac{2x+1}{x-2}=f(x)\]</li>
+<li>Since \(f^{-1}=f\), the function is self-inverse. Number check: \(f(3)=7\) and \(f(7)=\dfrac{15}{5}=3\).<i class="tr">Karena \(f^{-1}=f\), fungsi ini invers diri sendiri. Cek angka: \(f(3)=7\) dan \(f(7)=\dfrac{15}{5}=3\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=f(x)\), so \(f\) is self-inverse.<i class="tr">Jawaban: \(f^{-1}(x)=f(x)\), jadi \(f\) invers diri sendiri.</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">9</span><span class="mk">[5]</span></header>
+<p>Given \(f(x)=2x+5\) and \(g(x)=\dfrac{x-1}{3}\), find \((fg)^{-1}(x)\). Verify that it equals \(g^{-1}f^{-1}(x)\).<i class="tr">Diketahui \(f(x)=2x+5\) dan \(g(x)=\dfrac{x-1}{3}\), tentukan \((fg)^{-1}(x)\). Buktikan bahwa hasilnya sama dengan \(g^{-1}f^{-1}(x)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Find \(fg(x)\) first.<i class="tr">Cari \(fg(x)\) dahulu.</i>\[fg(x)=2\cdot\frac{x-1}{3}+5=\frac{2x-2+15}{3}=\frac{2x+13}{3}\]</li>
+<li>Invert: \(y=\dfrac{2x+13}{3}\Rightarrow 3y=2x+13\Rightarrow x=\dfrac{3y-13}{2}\).<i class="tr">Balik: \(y=\dfrac{2x+13}{3}\Rightarrow 3y=2x+13\Rightarrow x=\dfrac{3y-13}{2}\).</i>\[(fg)^{-1}(x)=\frac{3x-13}{2}\]</li>
+<li>Find each inverse separately.<i class="tr">Cari masing-masing invers.</i>\[f^{-1}(x)=\frac{x-5}{2},\qquad g^{-1}(x)=3x+1\]</li>
+<li>\(g^{-1}f^{-1}(x)\) means apply \(f^{-1}\) first, then \(g^{-1}\).<i class="tr">\(g^{-1}f^{-1}(x)\) berarti kerjakan \(f^{-1}\) dahulu, lalu \(g^{-1}\).</i>\[g^{-1}f^{-1}(x)=3\cdot\frac{x-5}{2}+1=\frac{3x-15+2}{2}=\frac{3x-13}{2}\]</li>
+<li>Both results are the same, as expected.<i class="tr">Kedua hasil sama, sesuai harapan.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \((fg)^{-1}(x)=g^{-1}f^{-1}(x)=\dfrac{3x-13}{2}\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">10</span><span class="mk">[3]</span></header>
+<p>Given \(f(x)=3x-4\), solve the equation \(f(x)=f^{-1}(x)\).<i class="tr">Diketahui \(f(x)=3x-4\), selesaikan persamaan \(f(x)=f^{-1}(x)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Find the inverse: \(y=3x-4\Rightarrow x=\dfrac{y+4}{3}\).<i class="tr">Cari inversnya: \(y=3x-4\Rightarrow x=\dfrac{y+4}{3}\).</i>\[f^{-1}(x)=\frac{x+4}{3}\]</li>
+<li>Set them equal and multiply by 3.<i class="tr">Samakan keduanya lalu kalikan 3.</i>\[3x-4=\frac{x+4}{3}\;\Rightarrow\;9x-12=x+4\]</li>
+<li>Solve.<i class="tr">Selesaikan.</i>\[8x=16\;\Rightarrow\;x=2\]</li>
+<li>Shortcut: for an increasing function, \(f(x)=f^{-1}(x)\) gives the same answer as \(f(x)=x\): \(3x-4=x\Rightarrow x=2\).<i class="tr">Cara cepat: untuk fungsi naik, \(f(x)=f^{-1}(x)\) memberi jawaban sama dengan \(f(x)=x\): \(3x-4=x\Rightarrow x=2\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(x=2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">11</span><span class="mk">[5]</span></header>
+<p>The function \(f(x)=x^2-6x+11\) is defined for \(x\ge 3\).<i class="tr">Fungsi \(f(x)=x^2-6x+11\) didefinisikan untuk \(x\ge 3\).</i></p>
+<ol class="parts" type="a"><li>Express \(f(x)\) in the form \((x-a)^2+b\).<i class="tr">Nyatakan \(f(x)\) dalam bentuk \((x-a)^2+b\).</i></li><li>Find \(f^{-1}(x)\) and state its domain.<i class="tr">Tentukan \(f^{-1}(x)\) dan domainnya.</i></li><li>Find \(f^{-1}(11)\).<i class="tr">Tentukan \(f^{-1}(11)\).</i></li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>(a) Half of \(-6\) is \(-3\).<i class="tr">(a) Setengah dari \(-6\) adalah \(-3\).</i>\[x^2-6x+11=(x-3)^2-9+11=(x-3)^2+2\]</li>
+<li>(b) Write \(y=(x-3)^2+2\), so \(y-2=(x-3)^2\). Since \(x\ge 3\), take the positive root.<i class="tr">(b) Tulis \(y=(x-3)^2+2\), jadi \(y-2=(x-3)^2\). Karena \(x\ge 3\), ambil akar positif.</i>\[x=3+\sqrt{y-2}\;\Rightarrow\;f^{-1}(x)=3+\sqrt{x-2}\]</li>
+<li>The range of \(f\) is \(f(x)\ge 2\), so the domain of \(f^{-1}\) is \(x\ge 2\).<i class="tr">Range \(f\) adalah \(f(x)\ge 2\), jadi domain \(f^{-1}\) adalah \(x\ge 2\).</i></li>
+<li>(c) Substitute 11.<i class="tr">(c) Substitusikan 11.</i>\[f^{-1}(11)=3+\sqrt{9}=6\]</li>
+<li>Check: \(f(6)=36-36+11=11\). Correct.<i class="tr">Cek: \(f(6)=36-36+11=11\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> (a) \((x-3)^2+2\) (b) \(f^{-1}(x)=3+\sqrt{x-2},\ x\ge 2\) (c) 6</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">12</span><span class="mk">[2]</span></header>
+<p>The inverse of a function is \(f^{-1}(x)=\dfrac{x+7}{2}\). Find \(f(x)\) and \(f(3)\).<i class="tr">Invers suatu fungsi adalah \(f^{-1}(x)=\dfrac{x+7}{2}\). Tentukan \(f(x)\) dan \(f(3)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>The inverse of \(f^{-1}\) is \(f\). So invert \(\dfrac{x+7}{2}\).<i class="tr">Invers dari \(f^{-1}\) adalah \(f\). Jadi balik \(\dfrac{x+7}{2}\).</i>\[y=\frac{x+7}{2}\;\Rightarrow\;2y=x+7\;\Rightarrow\;x=2y-7\]</li>
+<li>Swap: \(f(x)=2x-7\), so \(f(3)=6-7=-1\).<i class="tr">Tukar: \(f(x)=2x-7\), jadi \(f(3)=6-7=-1\).</i></li>
+<li>Check: \(f^{-1}(-1)=\dfrac{-1+7}{2}=3\). Correct.<i class="tr">Cek: \(f^{-1}(-1)=\dfrac{-1+7}{2}=3\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f(x)=2x-7\); \(f(3)=-1\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">13</span><span class="mk">[3]</span></header>
+<p>Given \(f(x)=4x-3\) and \(g(x)=\dfrac{x}{2}+1\), solve \(f^{-1}(x)=g(x)\).<i class="tr">Diketahui \(f(x)=4x-3\) dan \(g(x)=\dfrac{x}{2}+1\), selesaikan \(f^{-1}(x)=g(x)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Find \(f^{-1}\): \(y=4x-3\Rightarrow x=\dfrac{y+3}{4}\).<i class="tr">Cari \(f^{-1}\): \(y=4x-3\Rightarrow x=\dfrac{y+3}{4}\).</i>\[f^{-1}(x)=\frac{x+3}{4}\]</li>
+<li>Set equal to \(g(x)\) and multiply every term by 4.<i class="tr">Samakan dengan \(g(x)\) lalu kalikan setiap suku dengan 4.</i>\[\frac{x+3}{4}=\frac{x}{2}+1\;\Rightarrow\;x+3=2x+4\]</li>
+<li>Solve.<i class="tr">Selesaikan.</i>\[x=-1\]</li>
+<li>Check: \(f^{-1}(-1)=\dfrac{2}{4}=\dfrac12\) and \(g(-1)=-\dfrac12+1=\dfrac12\). Correct.<i class="tr">Cek: \(f^{-1}(-1)=\dfrac{2}{4}=\dfrac12\) dan \(g(-1)=-\dfrac12+1=\dfrac12\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(x=-1\)</div></div></details>
+</article>
+</section>
+
+<!-- ================= TOPIC 4 ================= -->
+<section class="panel" id="t4" role="tabpanel" hidden>
+<h2 class="ph">The graph of a function and its inverse<i class="tr">Grafik fungsi dan inversnya</i></h2>
+<div class="theory">
+<h3>Quick refresh<i class="tr">Penyegaran singkat</i></h3>
+<ul>
+<li>The graph of \(y=f^{-1}(x)\) is the <b>reflection</b> of \(y=f(x)\) in the line \(y=x\).<i class="tr">Grafik \(y=f^{-1}(x)\) adalah pencerminan grafik \(y=f(x)\) terhadap garis \(y=x\).</i></li>
+<li>Every point \((a,b)\) on \(f\) becomes \((b,a)\) on \(f^{-1}\): the coordinates swap.<i class="tr">Setiap titik \((a,b)\) pada \(f\) menjadi \((b,a)\) pada \(f^{-1}\): koordinatnya bertukar.</i></li>
+<li>Intercepts swap: a \(y\)-intercept of \(f\) becomes an \(x\)-intercept of \(f^{-1}\). Asymptotes swap too: \(x=a\) becomes \(y=a\).<i class="tr">Titik potong bertukar: titik potong sumbu-\(y\) pada \(f\) menjadi titik potong sumbu-\(x\) pada \(f^{-1}\). Asimtot juga bertukar: \(x=a\) menjadi \(y=a\).</i></li>
+<li>For an increasing function, \(f\) and \(f^{-1}\) meet <b>on</b> the line \(y=x\), so solve \(f(x)=x\).<i class="tr">Untuk fungsi naik, \(f\) dan \(f^{-1}\) berpotongan pada garis \(y=x\), jadi selesaikan \(f(x)=x\).</i></li>
+<li>Use the same scale on both axes so the reflection looks correct.<i class="tr">Gunakan skala yang sama pada kedua sumbu agar pencerminannya tampak benar.</i></li>
+</ul>
+</div>
+
+<div class="tools"><h3>Practice: 12 questions<i class="tr">Latihan: 12 soal</i></h3><button class="sm" data-open>Open all solutions</button><button class="sm" data-close>Close all</button></div>
+
+<article class="q"><header><span class="n">1</span><span class="mk">[2]</span></header>
+<p>The points \((2,5)\) and \((-1,3)\) lie on the graph of \(y=f(x)\). Write down two points that lie on the graph of \(y=f^{-1}(x)\), and state the value of \(f^{-1}(5)\).<i class="tr">Titik \((2,5)\) dan \((-1,3)\) terletak pada grafik \(y=f(x)\). Tuliskan dua titik pada grafik \(y=f^{-1}(x)\), dan nyatakan nilai \(f^{-1}(5)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Reflecting in \(y=x\) swaps the coordinates.<i class="tr">Pencerminan terhadap \(y=x\) menukar koordinat.</i>\[(2,5)\to(5,2),\qquad(-1,3)\to(3,-1)\]</li>
+<li>\((2,5)\) on \(f\) means \(f(2)=5\), so \(f^{-1}(5)=2\).<i class="tr">\((2,5)\) pada \(f\) berarti \(f(2)=5\), jadi \(f^{-1}(5)=2\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \((5,2)\) and \((3,-1)\); \(f^{-1}(5)=2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">2</span><span class="mk">[4]</span></header>
+<p>The graph of \(y=f(x)\), where \(f(x)=2x+2\), is shown. Find \(f^{-1}(x)\), sketch \(y=f^{-1}(x)\) on the same axes, and state the coordinates where \(y=f^{-1}(x)\) meets the axes.<i class="tr">Grafik \(y=f(x)\), dengan \(f(x)=2x+2\), ditunjukkan. Tentukan \(f^{-1}(x)\), sketsa \(y=f^{-1}(x)\) pada sumbu yang sama, dan nyatakan koordinat titik potong \(y=f^{-1}(x)\) dengan sumbu.</i></p>
+<div class="figs"><div class="fig" data-f="q42"></div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Find the inverse: \(y=2x+2\Rightarrow x=\dfrac{y-2}{2}\).<i class="tr">Cari inversnya: \(y=2x+2\Rightarrow x=\dfrac{y-2}{2}\).</i>\[f^{-1}(x)=\frac{x-2}{2}\]</li>
+<li>\(f\) meets the axes at \((0,2)\) and \((-1,0)\). Swap the coordinates to get the intercepts of \(f^{-1}\).<i class="tr">\(f\) memotong sumbu di \((0,2)\) dan \((-1,0)\). Tukar koordinatnya untuk mendapatkan titik potong \(f^{-1}\).</i>\[(0,2)\to(2,0),\qquad(-1,0)\to(0,-1)\]</li>
+<li>Check with the formula: \(f^{-1}(2)=0\) and \(f^{-1}(0)=-1\). Correct.<i class="tr">Cek dengan rumus: \(f^{-1}(2)=0\) dan \(f^{-1}(0)=-1\). Benar.</i></li>
+<li>Draw the line through these two points. It is the mirror image of \(f\) in \(y=x\).<i class="tr">Gambar garis melalui dua titik ini. Garis itu bayangan cermin \(f\) terhadap \(y=x\).</i><div class="fig" data-f="q42s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=\dfrac{x-2}{2}\); meets the axes at \((2,0)\) and \((0,-1)\)<i class="tr">Jawaban: \(f^{-1}(x)=\dfrac{x-2}{2}\); memotong sumbu di \((2,0)\) dan \((0,-1)\)</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">3</span><span class="mk">[4]</span></header>
+<p>The function \(f(x)=x^2\) is defined for \(x\ge 0\). Find \(f^{-1}(x)\), sketch \(f\) and \(f^{-1}\) on the same axes, and find the points where the two graphs meet.<i class="tr">Fungsi \(f(x)=x^2\) didefinisikan untuk \(x\ge 0\). Tentukan \(f^{-1}(x)\), sketsa \(f\) dan \(f^{-1}\) pada sumbu yang sama, dan tentukan titik potong kedua grafik.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(y=x^2\) with \(x\ge 0\) gives \(x=\sqrt y\) (positive root). So \(f^{-1}(x)=\sqrt x\), \(x\ge 0\).<i class="tr">\(y=x^2\) dengan \(x\ge 0\) memberi \(x=\sqrt y\) (akar positif). Jadi \(f^{-1}(x)=\sqrt x\), \(x\ge 0\).</i></li>
+<li>\(f\) is increasing, so the graphs meet on \(y=x\). Solve \(f(x)=x\).<i class="tr">\(f\) naik, jadi kedua grafik berpotongan pada \(y=x\). Selesaikan \(f(x)=x\).</i>\[x^2=x\;\Rightarrow\;x^2-x=0\;\Rightarrow\;x(x-1)=0\]</li>
+<li>So \(x=0\) or \(x=1\). Both are in the domain \(x\ge 0\).<i class="tr">Jadi \(x=0\) atau \(x=1\). Keduanya ada di domain \(x\ge 0\).</i><div class="fig" data-f="q43s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=\sqrt x\); they meet at \((0,0)\) and \((1,1)\)<i class="tr">Jawaban: \(f^{-1}(x)=\sqrt x\); berpotongan di \((0,0)\) dan \((1,1)\)</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">4</span><span class="mk">[4]</span></header>
+<p>The graph shows \(y=f(x)\) where \(f(x)=(x-2)^2+1\) for \(x\ge 2\). State the domain and range of \(f^{-1}\), find \(f^{-1}(x)\), and sketch \(y=f^{-1}(x)\).<i class="tr">Grafik menunjukkan \(y=f(x)\) dengan \(f(x)=(x-2)^2+1\) untuk \(x\ge 2\). Nyatakan domain dan range \(f^{-1}\), tentukan \(f^{-1}(x)\), dan sketsa \(y=f^{-1}(x)\).</i></p>
+<div class="figs"><div class="fig" data-f="q44"></div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>From the graph, the end point is \((2,1)\), so \(f\) has domain \(x\ge 2\) and range \(f(x)\ge 1\).<i class="tr">Dari grafik, titik ujungnya \((2,1)\), jadi \(f\) memiliki domain \(x\ge 2\) dan range \(f(x)\ge 1\).</i></li>
+<li>Swap them for the inverse: domain of \(f^{-1}\) is \(x\ge 1\), range is \(f^{-1}(x)\ge 2\).<i class="tr">Tukar untuk inversnya: domain \(f^{-1}\) adalah \(x\ge 1\), range \(f^{-1}(x)\ge 2\).</i></li>
+<li>Find the formula: \(y-1=(x-2)^2\), and \(x-2\ge 0\), so \(x=2+\sqrt{y-1}\).<i class="tr">Cari rumusnya: \(y-1=(x-2)^2\), dan \(x-2\ge 0\), jadi \(x=2+\sqrt{y-1}\).</i>\[f^{-1}(x)=2+\sqrt{x-1}\]</li>
+<li>The end point \((2,1)\) reflects to \((1,2)\).<i class="tr">Titik ujung \((2,1)\) dicerminkan menjadi \((1,2)\).</i><div class="fig" data-f="q44s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> domain \(x\ge 1\), range \(f^{-1}(x)\ge 2\); \(f^{-1}(x)=2+\sqrt{x-1}\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">5</span><span class="mk">[2]</span></header>
+<p>Find the coordinates of the point where the graphs of \(y=f(x)\) and \(y=f^{-1}(x)\) intersect, given \(f(x)=2x-3\).<i class="tr">Tentukan koordinat titik potong grafik \(y=f(x)\) dan \(y=f^{-1}(x)\), jika \(f(x)=2x-3\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f\) is increasing (gradient 2), so the intersection is on \(y=x\).<i class="tr">\(f\) naik (gradien 2), jadi titik potongnya pada \(y=x\).</i>\[2x-3=x\;\Rightarrow\;x=3\]</li>
+<li>On \(y=x\), \(y=3\) too.<i class="tr">Pada \(y=x\), \(y=3\) juga.</i></li>
+<li>Check: \(f^{-1}(x)=\dfrac{x+3}{2}\), and \(f^{-1}(3)=3=f(3)\). Correct.<i class="tr">Cek: \(f^{-1}(x)=\dfrac{x+3}{2}\), dan \(f^{-1}(3)=3=f(3)\). Benar.</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \((3,3)\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">6</span><span class="mk">[3]</span></header>
+<p>The graph of \(y=2^x\) passes through \((0,1)\), \((1,2)\) and \((2,4)\), and has the asymptote \(y=0\). Write down three points on the graph of its inverse and state the equation of the asymptote of the inverse.<i class="tr">Grafik \(y=2^x\) melalui \((0,1)\), \((1,2)\), dan \((2,4)\), serta memiliki asimtot \(y=0\). Tuliskan tiga titik pada grafik inversnya dan nyatakan persamaan asimtot inversnya.</i></p>
+<div class="figs"><div class="fig" data-f="q46"></div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Swap the coordinates of each point.<i class="tr">Tukar koordinat setiap titik.</i>\[(0,1)\to(1,0),\quad(1,2)\to(2,1),\quad(2,4)\to(4,2)\]</li>
+<li>The horizontal asymptote \(y=0\) reflects in \(y=x\) to the vertical asymptote \(x=0\) (the \(y\)-axis).<i class="tr">Asimtot horizontal \(y=0\) dicerminkan terhadap \(y=x\) menjadi asimtot vertikal \(x=0\) (sumbu-\(y\)).</i><div class="fig" data-f="q46s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> \((1,0),(2,1),(4,2)\); asymptote \(x=0\)<i class="tr">Jawaban: \((1,0),(2,1),(4,2)\); asimtot \(x=0\)</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">7</span><span class="mk">[2]</span></header>
+<p>The first graph shows \(y=f(x)\) where \(f(x)=\sqrt x+1\), \(x\ge 0\). Which of graphs A, B or C shows \(y=f^{-1}(x)\)? Give a reason.<i class="tr">Grafik pertama menunjukkan \(y=f(x)\) dengan \(f(x)=\sqrt x+1\), \(x\ge 0\). Grafik A, B, atau C yang manakah yang menunjukkan \(y=f^{-1}(x)\)? Berikan alasan.</i></p>
+<div class="figs"><div class="fig" data-f="q47">\(y=f(x)\)</div><div class="fig" data-f="q47a">A</div><div class="fig" data-f="q47b">B</div><div class="fig" data-f="q47c">C</div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f\) starts at \((0,1)\). The inverse must start at the swapped point \((1,0)\).<i class="tr">\(f\) dimulai di \((0,1)\). Inversnya harus dimulai di titik yang ditukar \((1,0)\).</i></li>
+<li>A is a reflection in the \(x\)-axis (it starts at \((0,-1)\)). C is a reflection in the \(y\)-axis (it starts at \((0,1)\) and goes left). Neither is a reflection in \(y=x\).<i class="tr">A adalah pencerminan terhadap sumbu-\(x\) (dimulai di \((0,-1)\)). C adalah pencerminan terhadap sumbu-\(y\) (dimulai di \((0,1)\) dan bergerak ke kiri). Keduanya bukan pencerminan terhadap \(y=x\).</i></li>
+<li>B starts at \((1,0)\) and is the mirror image of \(f\) in \(y=x\). Its equation is \(f^{-1}(x)=(x-1)^2\), \(x\ge 1\).<i class="tr">B dimulai di \((1,0)\) dan merupakan bayangan cermin \(f\) terhadap \(y=x\). Persamaannya \(f^{-1}(x)=(x-1)^2\), \(x\ge 1\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> B<i class="tr">Jawaban: B</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">8</span><span class="mk">[5]</span></header>
+<p>The function \(f(x)=3+\dfrac{1}{x-2}\) is defined for \(x\ne 2\).<i class="tr">Fungsi \(f(x)=3+\dfrac{1}{x-2}\) didefinisikan untuk \(x\ne 2\).</i></p>
+<ol class="parts" type="a"><li>State the equations of the asymptotes of \(y=f(x)\).<i class="tr">Nyatakan persamaan asimtot \(y=f(x)\).</i></li><li>Find \(f^{-1}(x)\).<i class="tr">Tentukan \(f^{-1}(x)\).</i></li><li>State the equations of the asymptotes of \(y=f^{-1}(x)\).<i class="tr">Nyatakan persamaan asimtot \(y=f^{-1}(x)\).</i></li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>(a) \(x=2\) makes the denominator zero, so \(x=2\) is a vertical asymptote. The fraction \(\dfrac{1}{x-2}\) is never 0, so \(f(x)\) is never 3: \(y=3\) is a horizontal asymptote.<i class="tr">(a) \(x=2\) membuat penyebut nol, jadi \(x=2\) asimtot vertikal. Pecahan \(\dfrac{1}{x-2}\) tidak pernah 0, jadi \(f(x)\) tidak pernah 3: \(y=3\) asimtot horizontal.</i></li>
+<li>(b) Write \(y=3+\dfrac{1}{x-2}\) and subtract 3.<i class="tr">(b) Tulis \(y=3+\dfrac{1}{x-2}\) lalu kurangi 3.</i>\[y-3=\frac{1}{x-2}\]</li>
+<li>Take the reciprocal of both sides, then add 2.<i class="tr">Ambil kebalikan kedua ruas, lalu tambah 2.</i>\[x-2=\frac{1}{y-3}\;\Rightarrow\;x=2+\frac{1}{y-3}\]</li>
+<li>Swap \(x\) and \(y\).<i class="tr">Tukar \(x\) dan \(y\).</i>\[f^{-1}(x)=2+\frac{1}{x-3},\quad x\ne 3\]</li>
+<li>(c) The asymptotes swap: \(x=2\to y=2\) and \(y=3\to x=3\). This matches the formula in (b).<i class="tr">(c) Asimtot bertukar: \(x=2\to y=2\) dan \(y=3\to x=3\). Ini sesuai dengan rumus di (b).</i><div class="fig" data-f="q48s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> (a) \(x=2,\ y=3\) (b) \(f^{-1}(x)=2+\dfrac{1}{x-3}\) (c) \(x=3,\ y=2\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">9</span><span class="mk">[3]</span></header>
+<p>The graph of \(f(x)=6-x\) is shown with the line \(y=x\). Find \(f^{-1}(x)\) and explain, using the graph, why the answer makes sense.<i class="tr">Grafik \(f(x)=6-x\) ditunjukkan bersama garis \(y=x\). Tentukan \(f^{-1}(x)\) dan jelaskan, menggunakan grafik, mengapa jawabannya masuk akal.</i></p>
+<div class="figs"><div class="fig" data-f="q49"></div></div>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>Write \(y=6-x\), so \(x=6-y\). Swap: \(f^{-1}(x)=6-x\).<i class="tr">Tulis \(y=6-x\), jadi \(x=6-y\). Tukar: \(f^{-1}(x)=6-x\).</i></li>
+<li>So \(f^{-1}=f\): the function is self-inverse.<i class="tr">Jadi \(f^{-1}=f\): fungsi ini invers diri sendiri.</i></li>
+<li>On the graph, the line \(y=6-x\) is perpendicular to \(y=x\) and crosses it at \((3,3)\). Reflecting it in \(y=x\) gives the same line, for example \((0,6)\leftrightarrow(6,0)\).<i class="tr">Pada grafik, garis \(y=6-x\) tegak lurus \(y=x\) dan memotongnya di \((3,3)\). Mencerminkannya terhadap \(y=x\) menghasilkan garis yang sama, misalnya \((0,6)\leftrightarrow(6,0)\).</i></li>
+</ol>
+<div class="ans"><b>Answer:</b> \(f^{-1}(x)=6-x\); the graph is symmetric about \(y=x\).<i class="tr">Jawaban: \(f^{-1}(x)=6-x\); grafiknya simetris terhadap \(y=x\).</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">10</span><span class="mk">[3]</span></header>
+<p>The function \(f(x)=x^2+2\) is defined for \(x\ge 0\). Show that the graphs of \(y=f(x)\) and \(y=f^{-1}(x)\) do not intersect.<i class="tr">Fungsi \(f(x)=x^2+2\) didefinisikan untuk \(x\ge 0\). Tunjukkan bahwa grafik \(y=f(x)\) dan \(y=f^{-1}(x)\) tidak berpotongan.</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f\) is increasing for \(x\ge 0\), so any intersection must lie on \(y=x\). Solve \(f(x)=x\).<i class="tr">\(f\) naik untuk \(x\ge 0\), jadi titik potong mana pun harus pada \(y=x\). Selesaikan \(f(x)=x\).</i>\[x^2+2=x\;\Rightarrow\;x^2-x+2=0\]</li>
+<li>Find the discriminant with \(a=1,\ b=-1,\ c=2\).<i class="tr">Hitung diskriminan dengan \(a=1,\ b=-1,\ c=2\).</i>\[b^2-4ac=(-1)^2-4(1)(2)=1-8=-7\]</li>
+<li>Since \(-7\lt 0\), there are no real solutions, so the graphs do not meet. The curve \(y=f(x)\) stays above \(y=x\) and the inverse stays below.<i class="tr">Karena \(-7\lt 0\), tidak ada penyelesaian real, jadi grafik tidak berpotongan. Kurva \(y=f(x)\) selalu di atas \(y=x\) dan inversnya selalu di bawah.</i><div class="fig" data-f="q410"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> discriminant \(=-7\lt 0\), so no intersection.<i class="tr">Jawaban: diskriminan \(=-7\lt 0\), jadi tidak ada titik potong.</i></div></div></details>
+</article>
+
+<article class="q"><header><span class="n">11</span><span class="mk">[4]</span></header>
+<p>The function \(f(x)=2x+1\) has domain \(-2\le x\le 3\). State the range of \(f\), and the domain and range of \(f^{-1}\). Give the coordinates of the end points of the graph of \(y=f^{-1}(x)\).<i class="tr">Fungsi \(f(x)=2x+1\) memiliki domain \(-2\le x\le 3\). Nyatakan range \(f\), serta domain dan range \(f^{-1}\). Berikan koordinat titik-titik ujung grafik \(y=f^{-1}(x)\).</i></p>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>\(f\) is increasing. Find the end values.<i class="tr">\(f\) naik. Hitung nilai ujungnya.</i>\[f(-2)=-3,\qquad f(3)=7\;\Rightarrow\;-3\le f(x)\le 7\]</li>
+<li>Domain and range swap for \(f^{-1}\).<i class="tr">Domain dan range bertukar untuk \(f^{-1}\).</i>\[\text{domain } -3\le x\le 7,\qquad \text{range } -2\le f^{-1}(x)\le 3\]</li>
+<li>End points of \(f\) are \((-2,-3)\) and \((3,7)\). Swap them.<i class="tr">Titik ujung \(f\) adalah \((-2,-3)\) dan \((3,7)\). Tukar koordinatnya.</i><div class="fig" data-f="q411s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> range of \(f\): \(-3\le f(x)\le 7\); \(f^{-1}\): domain \(-3\le x\le 7\), range \(-2\le f^{-1}(x)\le 3\); end points \((-3,-2)\) and \((7,3)\)</div></div></details>
+</article>
+
+<article class="q"><header><span class="n">12</span><span class="mk">[5]</span></header>
+<p>The function \(f(x)=x^2-4x\) is defined for \(x\ge 2\).<i class="tr">Fungsi \(f(x)=x^2-4x\) didefinisikan untuk \(x\ge 2\).</i></p>
+<ol class="parts" type="a"><li>Find \(f^{-1}(x)\) and state its domain.<i class="tr">Tentukan \(f^{-1}(x)\) dan domainnya.</i></li><li>Find the coordinates of the point where \(y=f(x)\) and \(y=f^{-1}(x)\) meet.<i class="tr">Tentukan koordinat titik potong \(y=f(x)\) dan \(y=f^{-1}(x)\).</i></li></ol>
+<details><summary>Solution and step-by-step explanation<i class="tr">Pembahasan langkah demi langkah</i></summary><div class="sol"><ol class="st">
+<li>(a) Complete the square.<i class="tr">(a) Lengkapkan kuadrat.</i>\[x^2-4x=(x-2)^2-4\]</li>
+<li>Write \(y=(x-2)^2-4\), so \(y+4=(x-2)^2\). Since \(x\ge 2\), take the positive root.<i class="tr">Tulis \(y=(x-2)^2-4\), jadi \(y+4=(x-2)^2\). Karena \(x\ge 2\), ambil akar positif.</i>\[x=2+\sqrt{y+4}\;\Rightarrow\;f^{-1}(x)=2+\sqrt{x+4}\]</li>
+<li>The range of \(f\) is \(f(x)\ge -4\) (vertex \((2,-4)\)), so the domain of \(f^{-1}\) is \(x\ge -4\).<i class="tr">Range \(f\) adalah \(f(x)\ge -4\) (titik puncak \((2,-4)\)), jadi domain \(f^{-1}\) adalah \(x\ge -4\).</i></li>
+<li>(b) \(f\) is increasing for \(x\ge 2\), so solve \(f(x)=x\).<i class="tr">(b) \(f\) naik untuk \(x\ge 2\), jadi selesaikan \(f(x)=x\).</i>\[x^2-4x=x\;\Rightarrow\;x^2-5x=0\;\Rightarrow\;x(x-5)=0\]</li>
+<li>\(x=0\) is rejected because it is not in the domain \(x\ge 2\). So \(x=5\).<i class="tr">\(x=0\) ditolak karena tidak berada di domain \(x\ge 2\). Jadi \(x=5\).</i></li>
+<li>Check: \(f(5)=25-20=5\) and \(f^{-1}(5)=2+\sqrt9=5\). Correct.<i class="tr">Cek: \(f(5)=25-20=5\) dan \(f^{-1}(5)=2+\sqrt9=5\). Benar.</i><div class="fig" data-f="q412s"></div></li>
+</ol>
+<div class="ans"><b>Answer:</b> (a) \(f^{-1}(x)=2+\sqrt{x+4},\ x\ge -4\) (b) \((5,5)\)</div></div></details>
+</article>
+</section>
+
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mut);font-size:14px}
+.key{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+.key i{width:22px;height:4px;border-radius:2px;display:inline-block}
+</style>
+<footer><div class="wrap">
+<span class="key"><i style="background:var(--fc)"></i>\(y=f(x)\)</span><span class="key"><i style="background:var(--ic)"></i>\(y=f^{-1}(x)\)</span><span class="key"><i style="background:var(--ax);opacity:.6"></i>\(y=x\)</span>
+<p>Math Tutoring by Deni · Functions review<i class="tr">Math Tutoring by Deni · Ulasan fungsi</i></p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+let uid=0;
+const K={f:'var(--fc)',i:'var(--ic)',g:'var(--ax)'};
+const r=v=>Math.round(v*100)/100;
+const plot=o=>{
+  const W=300,H=300,p=22,[x0,x1]=o.x,[y0,y1]=o.y,st=o.st||1,lx=o.lx||st,ly=o.ly||lx;
+  const X=x=>p+(x-x0)/(x1-x0)*(W-2*p),Y=y=>H-p-(y-y0)/(y1-y0)*(H-2*p);
+  const id='c'+(++uid);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="graph"><defs><clipPath id="${id}"><rect x="${p}" y="${p}" width="${W-2*p}" height="${H-2*p}"/></clipPath></defs>`;
+  for(let x=Math.ceil(x0/st)*st;x<=x1+1e-9;x+=st)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${p}" y2="${H-p}" style="stroke:var(--grid)"/>`;
+  for(let y=Math.ceil(y0/st)*st;y<=y1+1e-9;y+=st)s+=`<line y1="${Y(y)}" y2="${Y(y)}" x1="${p}" x2="${W-p}" style="stroke:var(--grid)"/>`;
+  const ax=X(Math.min(Math.max(0,x0),x1)),ay=Y(Math.min(Math.max(0,y0),y1));
+  s+=`<g style="stroke:var(--ax)" stroke-width="1.4"><line x1="${p}" x2="${W-p}" y1="${ay}" y2="${ay}"/><line x1="${ax}" x2="${ax}" y1="${p}" y2="${H-p}"/></g>`;
+  s+=`<g style="fill:var(--ax)" font-size="10" font-family="Nunito Sans,sans-serif">`;
+  for(let x=Math.ceil(x0/lx)*lx;x<=x1+1e-9;x+=lx){const v=r(x);if(v&&X(x)>p+4&&X(x)<W-p-4)s+=`<text x="${X(x)}" y="${ay+12}" text-anchor="middle">${v}</text>`}
+  for(let y=Math.ceil(y0/ly)*ly;y<=y1+1e-9;y+=ly){const v=r(y);if(v&&Y(y)>p+4&&Y(y)<H-p-4)s+=`<text x="${ax-4}" y="${Y(y)+3.5}" text-anchor="end">${v}</text>`}
+  s+=`<text x="${ax-4}" y="${ay+12}" text-anchor="end">O</text><text x="${W-p+4}" y="${ay+4}" font-style="italic" font-size="13">x</text><text x="${ax}" y="${p-6}" text-anchor="middle" font-style="italic" font-size="13">y</text></g>`;
+  s+=`<g clip-path="url(#${id})" fill="none">`;
+  if(o.diag){const a=Math.max(x0,y0),b=Math.min(x1,y1);s+=`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" style="stroke:var(--ax)" stroke-dasharray="5 4" opacity=".7"/>`}
+  (o.as||[]).forEach(a=>{const c=K[a.k||'g'];s+='x' in a?`<line x1="${X(a.x)}" x2="${X(a.x)}" y1="${p}" y2="${H-p}" style="stroke:${c}" stroke-dasharray="3 4" opacity=".8"/>`:`<line y1="${Y(a.y)}" y2="${Y(a.y)}" x1="${p}" x2="${W-p}" style="stroke:${c}" stroke-dasharray="3 4" opacity=".8"/>`});
+  (o.vl||[]).forEach(v=>{s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${p}" y2="${H-p}" stroke="#ff5a4e" stroke-width="2" stroke-dasharray="6 4"/>`});
+  (o.c||[]).forEach(c=>{
+    const n=300;let d='',pen=false,pv=null;
+    for(let i=0;i<=n;i++){
+      const t=c.a+(c.b-c.a)*i/n;let x,y;
+      if(c.f){x=t;y=c.f(t)}else{x=c.px(t);y=c.py(t)}
+      if(!isFinite(x)||!isFinite(y)||Math.abs(x)>1e4||Math.abs(y)>1e4){pen=false;pv=null;continue}
+      if(pv&&(Math.abs(y-pv.y)>(y1-y0)*1.5||Math.abs(x-pv.x)>(x1-x0)*1.5))pen=false;
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;pv={x,y};
+    }
+    s+=`<path d="${d}" style="stroke:${K[c.k||'f']}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  s+='</g>';
+  (o.pt||[]).forEach(([x,y,k,l,dx,dy])=>{s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" style="fill:${K[k||'f']};stroke:var(--bg)" stroke-width="1.5"/>`;if(l)s+=`<text x="${X(x)+(dx??6)}" y="${Y(y)+(dy??-7)}" font-size="11" font-weight="700" style="fill:${K[k||'f']}" font-family="Nunito Sans,sans-serif">${l}</text>`});
+  (o.tx||[]).forEach(([x,y,t,k])=>{s+=`<text x="${X(x)}" y="${Y(y)}" font-size="13" font-style="italic" font-weight="700" style="fill:${K[k||'f']}" font-family="Nunito Sans,sans-serif">${t}</text>`});
+  return s+'</svg>';
+};
+const mapD=(L,R,A,k)=>{
+  const g=34,H=Math.max(L.length,R.length)*g+30,W=200,id='m'+(++uid),c=K[k||'f'];
+  const yl=i=>H/2+(i-(L.length-1)/2)*g,yr=j=>H/2+(j-(R.length-1)/2)*g;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="mapping diagram"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker></defs>`;
+  s+=`<ellipse cx="42" cy="${H/2}" rx="30" ry="${H/2-6}" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/><ellipse cx="158" cy="${H/2}" rx="30" ry="${H/2-6}" style="fill:var(--card);stroke:var(--line)" stroke-width="2"/>`;
+  A.forEach(([i,j])=>{s+=`<line x1="58" y1="${yl(i)}" x2="140" y2="${yr(j)}" style="stroke:${c}" stroke-width="2" marker-end="url(#${id})"/>`});
+  s+=`<g style="fill:var(--ink)" font-size="15" font-weight="700" text-anchor="middle" font-family="Nunito Sans,sans-serif">`;
+  L.forEach((v,i)=>s+=`<text x="42" y="${yl(i)+5}">${v}</text>`);R.forEach((v,j)=>s+=`<text x="158" y="${yr(j)+5}">${v}</text>`);
+  return s+'</g></svg>';
+};
+const sq=Math.sqrt;
+const inv=(f,a,b)=>({px:f,py:t=>t,a,b,k:'i'});
+const F={
+  hero:plot({x:[-1,6],y:[-1,6],diag:1,c:[{f:x=>x*x/4+1,a:0,b:6},inv(x=>x*x/4+1,0,6)],pt:[[3,3.25,'f','(3, 3.25)',-62,-6],[3.25,3,'i','(3.25, 3)',6,12]],tx:[[0.9,4.4,'y = f(x)','f'],[3.6,1.3,'y = f⁻¹(x)','i'],[4.7,5.3,'y = x','g']]}),
+  m1:mapD([1,2,3],[4,5,6],[[0,0],[1,1],[2,2]]),
+  m2:mapD([-1,1,2],[1,4],[[0,0],[1,0],[2,1]]),
+  m3:mapD([4,9],[-3,-2,2,3],[[0,1],[0,2],[1,0],[1,3]]),
+  q11a:mapD([1,2,3],[4,5,6],[[0,0],[1,1],[2,2]]),
+  q11b:mapD([-1,1,2],[1,4],[[0,0],[1,0],[2,1]]),
+  q11c:mapD([4,9],[-3,-2,2,3],[[0,1],[0,2],[1,0],[1,3]]),
+  q11d:mapD([1,2,3],[2,4,6],[[0,0],[1,1]]),
+  m4:mapD([1,2,3],[5,7,9],[[0,0],[1,1],[2,2]]),
+  m5:mapD([5,7,9],[1,2,3],[[0,0],[1,1],[2,2]],'i'),
+  q14a:plot({x:[-4,4],y:[-4,4],vl:[1],c:[{px:t=>3*Math.cos(t),py:t=>3*Math.sin(t),a:0,b:2*Math.PI}],pt:[[1,sq(8)],[1,-sq(8)]]}),
+  q14b:plot({x:[-4,4],y:[-4,4],vl:[1],c:[{f:x=>x*x-2,a:-4,b:4}],pt:[[1,-1]]}),
+  q17:plot({x:[-1,6],y:[-1,11],ly:2,c:[{f:x=>(x-3)**2+1,a:0,b:5}],pt:[[0,10,'f','(0, 10)',8,4],[3,1,'f','(3, 1)',-10,16],[5,5,'f','(5, 5)',-38,-6]]}),
+  q34:plot({x:[-1,9],y:[-1,9],lx:2,diag:1,c:[{f:x=>(x-1)**2+3,a:1,b:3.6},inv(x=>(x-1)**2+3,1,3.6)],pt:[[1,3,'f','(1, 3)',-36,-4],[3,1,'i','(3, 1)',4,16]],tx:[[3.3,8.3,'f','f'],[7,2.2,'f⁻¹','i']]}),
+  q42:plot({x:[-4,6],y:[-4,6],lx:2,c:[{f:x=>2*x+2,a:-4,b:6}],tx:[[1.6,5.3,'y = f(x)','f']]}),
+  q42s:plot({x:[-4,6],y:[-4,6],lx:2,diag:1,c:[{f:x=>2*x+2,a:-4,b:6},{f:x=>(x-2)/2,a:-4,b:6,k:'i'}],pt:[[0,2,'f','(0, 2)',-38,-4],[-1,0,'f','(−1, 0)',-44,-6],[2,0,'i','(2, 0)',4,14],[0,-1,'i','(0, −1)',6,14]],tx:[[3.2,2.4,'f⁻¹','i'],[1.7,5.4,'f','f']]}),
+  q43s:plot({x:[-0.5,3],y:[-0.5,3],st:0.5,lx:1,diag:1,c:[{f:x=>x*x,a:0,b:1.8},{f:x=>sq(x),a:0,b:3,k:'i'}],pt:[[0,0,'f','(0, 0)',4,14],[1,1,'f','(1, 1)',-36,-4]],tx:[[1.05,2.6,'y = x²','f'],[2.1,1.2,'y = √x','i']]}),
+  q44:plot({x:[-1,8],y:[-1,8],lx:2,c:[{f:x=>(x-2)**2+1,a:2,b:4.8}],pt:[[2,1,'f','(2, 1)',6,14]]}),
+  q44s:plot({x:[-1,8],y:[-1,8],lx:2,diag:1,c:[{f:x=>(x-2)**2+1,a:2,b:4.8},{f:x=>2+sq(x-1),a:1,b:8,k:'i'}],pt:[[2,1,'f','(2, 1)',6,14],[1,2,'i','(1, 2)',-36,-4]],tx:[[4.4,7.4,'f','f'],[6.6,3.8,'f⁻¹','i']]}),
+  q46:plot({x:[-3,5],y:[-3,5],c:[{f:x=>2**x,a:-3,b:2.4}],pt:[[0,1],[1,2],[2,4,'f','(2, 4)',-40,-2]],tx:[[-2.8,1.4,'y = 2ˣ','f']]}),
+  q46s:plot({x:[-3,5],y:[-3,5],diag:1,c:[{f:x=>2**x,a:-3,b:2.4},inv(x=>2**x,-3,2.4)],pt:[[0,1],[1,2],[2,4],[1,0,'i'],[2,1,'i'],[4,2,'i','(4, 2)',-10,16]],tx:[[-2.8,1.4,'f','f'],[2.6,-1.2,'f⁻¹','i']]}),
+  q47:plot({x:[-5,5],y:[-5,5],lx:2,diag:1,c:[{f:x=>sq(x)+1,a:0,b:5}],pt:[[0,1,'f','(0, 1)',-38,-4]]}),
+  q47a:plot({x:[-5,5],y:[-5,5],lx:2,diag:1,c:[{f:x=>-sq(x)-1,a:0,b:5,k:'g'}],pt:[[0,-1,'g','(0, −1)',-46,4]]}),
+  q47b:plot({x:[-5,5],y:[-5,5],lx:2,diag:1,c:[{px:t=>sq(t)+1,py:t=>t,a:0,b:5,k:'g'}],pt:[[1,0,'g','(1, 0)',4,16]]}),
+  q47c:plot({x:[-5,5],y:[-5,5],lx:2,diag:1,c:[{f:x=>sq(-x)+1,a:-5,b:0,k:'g'}],pt:[[0,1,'g','(0, 1)',6,14]]}),
+  q48s:plot({x:[-2,8],y:[-2,8],lx:2,diag:1,as:[{x:2},{y:3},{x:3,k:'i'},{y:2,k:'i'}],c:[{f:x=>3+1/(x-2),a:-2,b:8},{f:x=>2+1/(x-3),a:-2,b:8,k:'i'}],tx:[[5.6,3.5,'f','f'],[5.6,1.35,'f⁻¹','i']]}),
+  q49:plot({x:[-1,7],y:[-1,7],diag:1,c:[{f:x=>6-x,a:-1,b:7}],pt:[[3,3,'f','(3, 3)',6,-6],[0,6,'f','(0, 6)',6,-4],[6,0,'f','(6, 0)',-4,-8]]}),
+  q410:plot({x:[-1,8],y:[-1,8],lx:2,diag:1,c:[{f:x=>x*x+2,a:0,b:2.6},{f:x=>sq(x-2),a:2,b:8,k:'i'}],pt:[[0,2,'f','(0, 2)',6,4],[2,0,'i','(2, 0)',-4,16]],tx:[[2.6,7.4,'f','f'],[6.6,1.6,'f⁻¹','i']]}),
+  q411s:plot({x:[-4,8],y:[-4,8],lx:2,diag:1,c:[{f:x=>2*x+1,a:-2,b:3},{f:x=>(x-1)/2,a:-3,b:7,k:'i'}],pt:[[-2,-3,'f','(−2, −3)',6,4],[3,7,'f','(3, 7)',6,4],[-3,-2,'i','(−3, −2)',-20,-8],[7,3,'i','(7, 3)',-18,16]]}),
+  q412s:plot({x:[-5,8],y:[-5,8],lx:2,diag:1,c:[{f:x=>x*x-4*x,a:2,b:6.2},{f:x=>2+sq(x+4),a:-4,b:8,k:'i'}],pt:[[2,-4,'f','(2, −4)',6,4],[-4,2,'i','(−4, 2)',4,-8],[5,5,'g','(5, 5)',-40,-4]],tx:[[6.2,7.2,'f','f'],[-0.5,4.9,'f⁻¹','i']]})
+};
+document.querySelectorAll('[data-f]').forEach(el=>{const v=F[el.dataset.f];if(v)el.insertAdjacentHTML('afterbegin',v)});
+
+// translation toggle
+const tb=document.getElementById('trBtn');
+const setTr=on=>{document.body.classList.toggle('notr',!on);tb.setAttribute('aria-pressed',on);tb.textContent='Translation / Terjemahan: '+(on?'ON':'OFF');try{localStorage.setItem('fnTr',on?'1':'0')}catch(e){}};
+let on=true;try{on=localStorage.getItem('fnTr')!=='0'}catch(e){}
+setTr(on);tb.onclick=()=>setTr(document.body.classList.contains('notr'));
+
+// tabs
+const tabs=[...document.querySelectorAll('#tabs button')];
+const show=t=>{if(!document.getElementById(t))t='t1';tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t)};
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);if(location.hash!=='#'+b.dataset.t)location.hash=b.dataset.t;document.querySelector('main').scrollIntoView({block:'start'})});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'t1');
+
+// open / close all
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>b.closest('.panel').querySelectorAll('details').forEach(d=>d.open=true));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.panel').querySelectorAll('details').forEach(d=>d.open=false));
+
+// rules modal
+const m=document.getElementById('rules'),ok=document.getElementById('okBtn');
+const close=()=>{m.hidden=true;document.body.style.overflow=''};
+const open=()=>{m.hidden=false;document.body.style.overflow='hidden';ok.focus()};
+ok.onclick=close;document.getElementById('rulesBtn').onclick=open;
+m.addEventListener('click',e=>{if(e.target===m)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+open();
+
+// KaTeX
+const go=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});else setTimeout(go,100)};
+go();
+}
+</script>
+</body>
+</html>
