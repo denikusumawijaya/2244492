@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformations of Functions: Translations</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* Toggleable Indonesian translation line */
+    .id-text {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #64748b;
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 0.16rem;
+    }
+    body.hide-id .id-text {
+      display: none !important;
+    }
+
+    /* Clean scrollable KaTeX display math on narrow screens */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.35rem 0 !important;
+    }
+
+    /* Hide scrollbar on horizontal quick-nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth custom range slider styling */
+    input[type="range"].slider-a { accent-color: #2563eb; }
+    input[type="range"].slider-b { accent-color: #059669; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- =========================================================
+       1. OPENING CLASS RULES MODAL
+       ========================================================= -->
+  <div id="rules-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-slate-800 to-blue-800 px-6 py-5 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="rules-title" class="text-xl font-bold tracking-tight">Class Rules</h2>
+            <p class="id-text !text-blue-100 !mt-0">Aturan Kelas</p>
+          </div>
+        </div>
+        <button type="button" class="toggle-id-btn rounded-lg bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-bold text-white transition cursor-pointer">
+          <span class="toggle-id-label">ID: ON</span>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-600">
+          Please read our simple class agreements before we begin.
+          <span class="id-text">Silakan baca kesepakatan kelas kita sebelum mulai belajar.</span>
+        </p>
+
+        <div class="space-y-3">
+          <!-- Rule 1 -->
+          <div class="flex items-start gap-3.5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">1. Take turns speaking.</p>
+              <span class="id-text">Berbicara secara bergantian.</span>
+            </div>
+          </div>
+
+          <!-- Rule 2 -->
+          <div class="flex items-start gap-3.5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">2. Ask for permission before leaving the class.</p>
+              <span class="id-text">Meminta izin jika ingin meninggalkan kelas.</span>
+            </div>
+          </div>
+
+          <!-- Rule 3 -->
+          <div class="flex items-start gap-3.5 rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-800 text-sm">3. Turn on camera and microphone when needed.</p>
+              <span class="id-text">Menyalakan kamera dan mikrofon jika diperlukan.</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="close-rules-btn" type="button" class="mt-2 w-full rounded-xl bg-blue-600 px-5 py-3 text-white font-semibold shadow-sm hover:bg-blue-700 active:scale-[0.99] transition cursor-pointer">
+          Start Learning
+          <span class="id-text !text-blue-100 !mt-0.5">Mulai Belajar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY HEADER & PROGRESS BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-white font-bold text-sm shadow-sm">
+            f(x)
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+              Transformations of Functions: Translations
+            </h1>
+            <p class="id-text !text-[11px] !mt-0">Transformasi Fungsi: Translasi (Pergeseran)</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Desktop Progress -->
+          <div class="hidden md:flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 border border-slate-200">
+            <div class="h-2 w-24 rounded-full bg-slate-200 overflow-hidden">
+              <div id="header-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="header-progress-text" class="text-xs font-semibold text-slate-700">0 / 35</span>
+          </div>
+
+          <!-- Sticky ID Translation Toggle -->
+          <button id="header-toggle-id" type="button" class="toggle-id-btn inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 transition cursor-pointer" title="Toggle Indonesian translation">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+            <span class="toggle-id-label">ID: ON</span>
+          </button>
+
+          <!-- Re-open Class Rules -->
+          <button id="open-rules-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            <svg class="h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="hidden sm:inline">Rules</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Progress Bar -->
+      <div class="md:hidden pb-2">
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 mb-1">
+          <span>Progress <span class="id-text !inline !text-[10px]">(Progres)</span></span>
+          <span id="mobile-progress-text">0 / 35</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+          <div id="mobile-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Nav -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 text-xs font-medium no-scrollbar">
+        <a href="#sandbox" class="shrink-0 rounded-full bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1">Visualizer</a>
+        <a href="#core-rules" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">3 Core Rules</a>
+        <a href="#pattern-1" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P1: New Eq</a>
+        <a href="#pattern-2" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P2: Factored</a>
+        <a href="#pattern-3" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P3: Find Vector</a>
+        <a href="#pattern-4" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P4: Sketch</a>
+        <a href="#pattern-5" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P5: Two-Way Line</a>
+        <a href="#pattern-6" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P6: Expand</a>
+        <a href="#pattern-7" class="shrink-0 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 text-slate-700 transition">P7: Backwards</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. MAIN CONTENT
+       ========================================================= -->
+  <main class="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- Calm Intro Banner -->
+    <section class="rounded-2xl bg-gradient-to-br from-slate-800 via-slate-800 to-blue-900 p-6 sm:p-8 text-white shadow-md">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Translations Made Simple
+      </h2>
+      <p class="id-text !text-blue-100/90 !text-sm">Translasi Grafik Fungsi yang Mudah Dipahami</p>
+      <p class="mt-3 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+        A translation simply <strong>slides</strong> a graph left, right, up, or down without changing its shape or size. Use the interactive visualizer below, learn the <strong>3 Core Rules</strong>, and practice with <strong>7 bite-sized patterns</strong> (35 questions with full step-by-step solutions).
+        <span class="id-text !text-slate-300">
+          Translasi hanya <strong>menggeser</strong> grafik ke kiri, kanan, atas, atau bawah tanpa mengubah bentuk atau ukurannya. Coba visualisasi interaktif di bawah, pahami <strong>3 Aturan Utama</strong>, lalu latih <strong>7 pola soal</strong> (35 soal lengkap dengan pembahasan langkah demi langkah).
+        </span>
+      </p>
+    </section>
+
+    <!-- =========================================================
+         INTERACTIVE SANDBOX / VISUALIZER
+         ========================================================= -->
+    <section id="sandbox" class="scroll-mt-28 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Interactive Translation Visualizer</h3>
+          <span class="id-text">Visualisasi Translasi Interaktif</span>
+        </div>
+        <button id="reset-sandbox-btn" type="button" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          Reset (0, 0)
+        </button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- SVG Live Graph -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div class="w-full max-w-md rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+            <svg id="sandbox-svg" viewBox="0 0 380 300" class="w-full h-auto" role="img" aria-label="Interactive translation graph"></svg>
+          </div>
+        </div>
+
+        <!-- Sliders & Live Readout -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="text-sm text-slate-600">
+            Drag the sliders to move the <strong class="text-blue-600">blue parabola</strong> $y = x^2$ into the <strong class="text-rose-600">red parabola</strong>.
+            <span class="id-text">Geser slider untuk memindahkan <strong class="text-blue-600">parabola biru</strong> $y = x^2$ menjadi <strong class="text-rose-600">parabola merah</strong>.</span>
+          </div>
+
+          <!-- Slider a (Horizontal) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-a" class="font-semibold text-slate-800">
+                Horizontal shift $a$ (Left / Right)
+                <span class="id-text !text-[11px]">Geser horizontal $a$ (Kiri / Kanan)</span>
+              </label>
+              <span id="val-a" class="rounded-md bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">2</span>
+            </div>
+            <input id="slider-a" type="range" min="-4" max="4" step="1" value="2" class="slider-a w-full cursor-pointer" />
+          </div>
+
+          <!-- Slider b (Vertical) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <label for="slider-b" class="font-semibold text-slate-800">
+                Vertical shift $b$ (Up / Down)
+                <span class="id-text !text-[11px]">Geser vertikal $b$ (Atas / Bawah)</span>
+              </label>
+              <span id="val-b" class="rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">1</span>
+            </div>
+            <input id="slider-b" type="range" min="-4" max="4" step="1" value="1" class="slider-b w-full cursor-pointer" />
+          </div>
+
+          <!-- Live Equation & Vector Card -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5 text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Translation vector:</span>
+              <span id="sandbox-vector" class="font-bold text-slate-900"></span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-500 font-medium">Vertex moves:</span>
+              <span id="sandbox-vertex" class="font-bold text-rose-600">(0, 0) &rarr; (2, 1)</span>
+            </div>
+            <div class="border-t border-slate-200 pt-2.5">
+              <div class="text-[11px] uppercase tracking-wider font-bold text-slate-400">New Equation (Red Curve)</div>
+              <div id="sandbox-equation" class="text-base font-bold text-rose-600 mt-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3 CORE RULES CHEAT SHEET
+         ========================================================= -->
+    <section id="core-rules" class="scroll-mt-28 space-y-4">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900">The 3 Core Rules (Cheat Sheet)</h3>
+        <span class="id-text">3 Aturan Utama (Ringkasan Cepat)</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Rule 1: Vertical -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-2">
+          <span class="inline-block rounded-md bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">Rule 1 &bull; Vertical</span>
+          <div class="text-base font-bold text-slate-900 pt-1">$$y = f(x) + b$$</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Vector $\begin{pmatrix} 0 \\ b \end{pmatrix}$. Added <strong>outside</strong> the brackets. Follows intuition: <strong>$+$ goes UP</strong>, <strong>$-$ goes DOWN</strong>.
+            <span class="id-text">Vektor $\begin{pmatrix} 0 \\ b \end{pmatrix}$. Ditambah di <strong>luar</strong> kurung. Sesuai logika: <strong>$+$ NAIK</strong>, <strong>$-$ TURUN</strong>.</span>
+          </p>
+        </div>
+
+        <!-- Rule 2: Horizontal -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-2">
+          <span class="inline-block rounded-md bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-800">Rule 2 &bull; Horizontal</span>
+          <div class="text-base font-bold text-slate-900 pt-1">$$y = f(x - a)$$</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Vector $\begin{pmatrix} a \\ 0 \end{pmatrix}$. Replaced <strong>inside</strong> the brackets. <strong>Opposite sign</strong>: replace every $x$ with $(x - a)$.
+            <span class="id-text">Vektor $\begin{pmatrix} a \\ 0 \end{pmatrix}$. Diganti di <strong>dalam</strong> kurung. <strong>Tanda berlawanan</strong>: ganti setiap $x$ dengan $(x - a)$.</span>
+          </p>
+        </div>
+
+        <!-- Rule 3: Combined -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-2">
+          <span class="inline-block rounded-md bg-slate-800 px-2.5 py-0.5 text-xs font-bold text-white">Rule 3 &bull; Combined</span>
+          <div class="text-base font-bold text-slate-900 pt-1">$$y = f(x - a) + b$$</div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Vector $\begin{pmatrix} a \\ b \end{pmatrix}$. Replace every $x$ with $(x - a)$ <strong>AND</strong> add $b$ at the very end.
+            <span class="id-text">Vektor $\begin{pmatrix} a \\ b \end{pmatrix}$. Ganti setiap $x$ dengan $(x - a)$ <strong>DAN</strong> tambah $b$ di paling belakang.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Why is Horizontal Opposite? Intuition Box -->
+      <div class="rounded-2xl bg-amber-50/90 border border-amber-200 p-5 flex flex-col sm:flex-row gap-4 items-start">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-200/70 text-amber-900 font-extrabold text-lg">
+          ?
+        </div>
+        <div class="space-y-1.5 text-sm text-amber-950 leading-relaxed">
+          <h4 class="font-bold text-amber-900">
+            Why is the horizontal sign opposite? (The 1-Point Proof)
+            <span class="id-text !inline !text-amber-800/90">/ Kenapa tanda horizontal terbalik?</span>
+          </h4>
+          <p>
+            Suppose an original curve passes through $y = 0$ when $x = 5$ (for example, $(x - 5) = 0$). If we shift the graph <strong>2 units RIGHT</strong>, that point moves from $x = 5$ to <strong>$x = 7$</strong>.
+            <span class="id-text !text-amber-900/80">Misalkan grafik awal bernilai $y = 0$ saat $x = 5$ (contohnya $x - 5 = 0$). Jika grafik digeser <strong>2 satuan ke KANAN</strong>, titik itu pindah dari $x = 5$ ke <strong>$x = 7$</strong>.</span>
+          </p>
+          <p>
+            To feed the value $5$ back into the original rule using our new $x = 7$, we must <strong>subtract 2 first</strong>: $7 - 2 = 5$. That is why every $x$ is replaced by <strong>$(x - 2)$</strong>!
+            <span class="id-text !text-amber-900/80">Agar angka $5$ kembali masuk ke rumus awal dari titik baru $x = 7$, kita harus <strong>mengurangi 2 dulu</strong>: $7 - 2 = 5$. Itulah kenapa setiap $x$ diganti <strong>$(x - 2)$</strong>!</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7 BITE-SIZED PATTERNS (Injected by JS)
+         ========================================================= -->
+    <div id="patterns-root" class="space-y-12"></div>
+  </main>
+
+  <footer class="mt-16 border-t border-slate-200 bg-white py-8 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-700">Transformations of Functions: Translations</p>
+    <p class="id-text">Transformasi Fungsi: Translasi &bull; 7 Pola Latihan Interaktif</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: VISUALIZER, PATTERNS, SOLUTIONS, KATEX, PROGRESS
+       ========================================================= -->
+  <script>
+    // 1. KaTeX Render Helper
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) { console.error('KaTeX error:', e); }
+      }
+    }
+
+    // 2. Interactive Sandbox SVG Visualizer (y = x^2 -> y = (x - a)^2 + b)
+    function updateSandbox() {
+      const a = parseInt(document.getElementById('slider-a').value, 10);
+      const b = parseInt(document.getElementById('slider-b').value, 10);
+      document.getElementById('val-a').textContent = a;
+      document.getElementById('val-b').textContent = b;
+
+      const svg = document.getElementById('sandbox-svg');
+      const W = 380, H = 300, pad = 26;
+      const xMin = -6, xMax = 6, yMin = -5, yMax = 7;
+      const sx = x => pad + ((x - xMin) / (xMax - xMin)) * (W - pad * 2);
+      const sy = y => pad + ((yMax - y) / (yMax - yMin)) * (H - pad * 2);
+
+      let grid = '';
+      for (let x = xMin; x <= xMax; x++) {
+        const px = sx(x);
+        grid += `<line x1="${px}" y1="${pad}" x2="${px}" y2="${H - pad}" stroke="${x === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${x === 0 ? 1.5 : 1}" />`;
+        if (x !== 0 && x % 2 === 0) {
+          grid += `<text x="${px}" y="${sy(0) + 12}" font-size="9" fill="#64748b" text-anchor="middle">${x}</text>`;
+        }
+      }
+      for (let y = yMin; y <= yMax; y++) {
+        const py = sy(y);
+        grid += `<line x1="${pad}" y1="${py}" x2="${W - pad}" y2="${py}" stroke="${y === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${y === 0 ? 1.5 : 1}" />`;
+        if (y !== 0 && y % 2 === 0) {
+          grid += `<text x="${sx(0) - 6}" y="${py + 3}" font-size="9" fill="#64748b" text-anchor="end">${y}</text>`;
+        }
+      }
+
+      const pathFor = (fn) => {
+        let d = '', down = false;
+        for (let i = 0; i <= 180; i++) {
+          const x = xMin + (i / 180) * (xMax - xMin);
+          const y = fn(x);
+          if (y < yMin - 0.5 || y > yMax + 0.5) { down = false; continue; }
+          d += `${down ? ' L' : ' M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`;
+          down = true;
+        }
+        return d;
+      };
+
+      const arrow = (a !== 0 || b !== 0)
+        ? `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(a)}" y2="${sy(b)}" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#sb-arrow)" />`
+        : '';
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="sb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
+          </marker>
+        </defs>
+        <rect x="${pad}" y="${pad}" width="${W - pad * 2}" height="${H - pad * 2}" fill="#ffffff" rx="6" />
+        ${grid}
+        <text x="${W - pad + 8}" y="${sy(0) + 3}" font-size="10" font-weight="700" fill="#334155">x</text>
+        <text x="${sx(0)}" y="${pad - 8}" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">y</text>
+        <path d="${pathFor(x => x * x)}" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5,4" />
+        <path d="${pathFor(x => (x - a) * (x - a) + b)}" fill="none" stroke="#e11d48" stroke-width="2.8" />
+        ${arrow}
+        <circle cx="${sx(0)}" cy="${sy(0)}" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5" />
+        <circle cx="${sx(a)}" cy="${sy(b)}" r="5" fill="#e11d48" stroke="#fff" stroke-width="1.5" />
+        <text x="${sx(a) + 8}" y="${sy(b) + 12}" font-size="10" font-weight="700" fill="#e11d48">(${a}, ${b})</text>
+      `;
+
+      // Update LaTeX readouts
+      const vecEl = document.getElementById('sandbox-vector');
+      const eqEl = document.getElementById('sandbox-equation');
+      const vertEl = document.getElementById('sandbox-vertex');
+
+      vecEl.innerHTML = `$\\begin{pmatrix} ${a} \\\\ ${b} \\end{pmatrix}$`;
+      vertEl.textContent = `(0, 0) → (${a}, ${b})`;
+
+      const xPart = a === 0 ? 'x^2' : (a > 0 ? `(x - ${a})^2` : `(x + ${Math.abs(a)})^2`);
+      const yPart = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+      eqEl.innerHTML = `$y = ${xPart}${yPart}$`;
+
+      renderMath(vecEl);
+      renderMath(eqEl);
+    }
+
+    // 3. Static Inline SVG Generator for Pattern 4 (Piecewise Corner Points)
+    function makePiecewiseSVG() {
+      const W = 340, H = 250, pad = 28;
+      const xMin = -4, xMax = 4, yMin = -4, yMax = 4;
+      const sx = x => pad + ((x - xMin) / (xMax - xMin)) * (W - pad * 2);
+      const sy = y => pad + ((yMax - y) / (yMax - yMin)) * (H - pad * 2);
+
+      let grid = '';
+      for (let x = xMin; x <= xMax; x++) {
+        const px = sx(x);
+        grid += `<line x1="${px}" y1="${pad}" x2="${px}" y2="${H - pad}" stroke="${x === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${x === 0 ? 1.5 : 1}" />`;
+        if (x !== 0) grid += `<text x="${px}" y="${sy(0) + 12}" font-size="9" fill="#64748b" text-anchor="middle">${x}</text>`;
+      }
+      for (let y = yMin; y <= yMax; y++) {
+        const py = sy(y);
+        grid += `<line x1="${pad}" y1="${py}" x2="${W - pad}" y2="${py}" stroke="${y === 0 ? '#334155' : '#e2e8f0'}" stroke-width="${y === 0 ? 1.5 : 1}" />`;
+        if (y !== 0) grid += `<text x="${sx(0) - 6}" y="${py + 3}" font-size="9" fill="#64748b" text-anchor="end">${y}</text>`;
+      }
+
+      const pts = [[-3, 3], [-2, 3], [-1, 1], [0, 2], [2, 2]];
+      const poly = pts.map(p => `${sx(p[0])},${sy(p[1])}`).join(' ');
+
+      return `
+        <figure class="my-2 rounded-xl border border-slate-200 bg-white p-3 w-full max-w-sm shadow-xs">
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Piecewise graph y = f(x)">
+            <rect x="${pad}" y="${pad}" width="${W - pad * 2}" height="${H - pad * 2}" fill="#f8fafc" rx="4" />
+            ${grid}
+            <text x="${W - pad + 8}" y="${sy(0) + 3}" font-size="10" font-weight="700" fill="#334155">x</text>
+            <text x="${sx(0)}" y="${pad - 8}" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">y</text>
+            <polyline points="${poly}" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+            ${pts.map(p => `
+              <circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.5" />
+            `).join('')}
+            <text x="${sx(-3) - 2}" y="${sy(3) - 8}" font-size="8.5" font-weight="700" fill="#1e40af" text-anchor="middle">(-3,3)</text>
+            <text x="${sx(-2) + 2}" y="${sy(3) - 8}" font-size="8.5" font-weight="700" fill="#1e40af" text-anchor="middle">(-2,3)</text>
+            <text x="${sx(-1)}" y="${sy(1) + 14}" font-size="8.5" font-weight="700" fill="#1e40af" text-anchor="middle">(-1,1)</text>
+            <text x="${sx(0) + 14}" y="${sy(2) - 7}" font-size="8.5" font-weight="700" fill="#1e40af" text-anchor="middle">(0,2)</text>
+            <text x="${sx(2) + 6}" y="${sy(2) - 7}" font-size="8.5" font-weight="700" fill="#1e40af" text-anchor="middle">(2,2)</text>
+          </svg>
+          <figcaption class="mt-1.5 text-center text-xs text-slate-600">
+            Original graph $y = f(x)$ with 5 corner points.
+            <span class="id-text">Grafik awal $y = f(x)$ dengan 5 titik sudut.</span>
+          </figcaption>
+        </figure>
+      `;
+    }
+
+    // 4. All 7 Bite-Sized Patterns (7 Worked Examples + 35 Same-Pattern Questions)
+    let qCounter = 1;
+    function q(data) { return { id: qCounter++, ...data }; }
+
+    const PATTERNS = [
+      // ==================== PATTERN 1 ====================
+      {
+        id: 'pattern-1',
+        num: 1,
+        titleEn: 'Finding the New Equation (Vertical, Horizontal & Combined)',
+        titleId: 'Mencari Persamaan Baru (Vertikal, Horizontal & Gabungan)',
+        tipEn: 'Always wrap $(x - a)$ in brackets when replacing $x$, and add $b$ at the very end.',
+        tipId: 'Selalu pakai tanda kurung $(x - a)$ saat mengganti $x$, dan tambahkan $b$ di paling belakang.',
+        example: {
+          stemEn: 'Find the equation of $y = 3x^2 - 2$ after a translation by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$.',
+          stemId: 'Tentukan persamaan $y = 3x^2 - 2$ setelah translasi oleh $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$.',
+          ruleEn: 'Vector $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ means $a = 2, b = 3$. Use $y = f(x - 2) + 3$.',
+          ruleId: 'Vektor $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ berarti $a = 2, b = 3$. Gunakan $y = f(x - 2) + 3$.',
+          subEn: 'Replace $x$ with $(x - 2)$ and add $+3$ at the end: $y = 3(x - 2)^2 - 2 + 3$.',
+          subId: 'Ganti $x$ dengan $(x - 2)$ dan tambah $+3$ di akhir: $y = 3(x - 2)^2 - 2 + 3$.',
+          simpEn: '1. Expand: $3(x^2 - 4x + 4) + 1$<br>2. Multiply: $3x^2 - 12x + 12 + 1 = 3x^2 - 12x + 13$.',
+          simpId: '1. Jabarkan: $3(x^2 - 4x + 4) + 1$<br>2. Kalikan: $3x^2 - 12x + 12 + 1 = 3x^2 - 12x + 13$.',
+          checkEn: 'At $x = 0$, original $y = -2$. Shift $(0, -2)$ by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} \\to (2, 1)$. Check new eq at $x = 2$: $3(4) - 24 + 13 = 1$. Correct!',
+          checkId: 'Saat $x = 0$, awal $y = -2$. Geser $(0, -2)$ oleh $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} \\to (2, 1)$. Cek di $x = 2$: $3(4) - 24 + 13 = 1$. Cocok!',
+          answer: '$y = 3x^2 - 12x + 13$'
+        },
+        questions: [
+          q({
+            stemEn: 'Find the equation of $y = 2x^2$ after a translation by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$.',
+            stemId: 'Tentukan persamaan $y = 2x^2$ setelah translasi oleh $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$.',
+            ruleEn: 'Vertical shift: $a = 0, b = 4$. Use $y = f(x) + 4$.',
+            ruleId: 'Geser vertikal: $a = 0, b = 4$. Gunakan $y = f(x) + 4$.',
+            subEn: '$y = 2x^2 + 4$', subId: '$y = 2x^2 + 4$',
+            simpEn: 'Already fully simplified.', simpId: 'Sudah dalam bentuk paling sederhana.',
+            checkEn: 'Old point $(0, 0) \\to (0, 4)$. Plug $x=0$ into $2x^2+4$: $y=4$. Matches!',
+            checkId: 'Titik $(0, 0) \\to (0, 4)$. Masukkan $x=0$ ke $2x^2+4$: $y=4$. Cocok!',
+            answer: '$y = 2x^2 + 4$'
+          }),
+          q({
+            stemEn: 'Find the equation of $y = 5\\sqrt{x}$ after a translation by $\\begin{pmatrix} 0 \\\\ -2 \\end{pmatrix}$.',
+            stemId: 'Tentukan persamaan $y = 5\\sqrt{x}$ setelah translasi oleh $\\begin{pmatrix} 0 \\\\ -2 \\end{pmatrix}$.',
+            ruleEn: 'Vertical shift down 2: $a = 0, b = -2$. Use $y = f(x) - 2$.',
+            ruleId: 'Geser turun 2: $a = 0, b = -2$. Gunakan $y = f(x) - 2$.',
+            subEn: '$y = 5\\sqrt{x} - 2$', subId: '$y = 5\\sqrt{x} - 2$',
+            simpEn: 'Already simplified (the $-2$ stays outside the square root).', simpId: 'Sudah sederhana ($-2$ di luar akar).',
+            checkEn: 'Old point $(1, 5) \\to (1, 3)$. Check $x=1$: $5\\sqrt{1} - 2 = 3$. Matches!',
+            checkId: 'Titik $(1, 5) \\to (1, 3)$. Cek $x=1$: $5\\sqrt{1} - 2 = 3$. Cocok!',
+            answer: '$y = 5\\sqrt{x} - 2$'
+          }),
+          q({
+            stemEn: 'Find the equation of $y = \\sqrt{2x}$ after a translation by $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$.',
+            stemId: 'Tentukan persamaan $y = \\sqrt{2x}$ setelah translasi oleh $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$.',
+            ruleEn: '$a = -5, b = 3$. Replace $x$ with $(x - (-5)) = (x + 5)$ and add $3$ outside.',
+            ruleId: '$a = -5, b = 3$. Ganti $x$ dengan $(x + 5)$ dan tambah $3$ di luar akar.',
+            subEn: '$y = \\sqrt{2(x + 5)} + 3$', subId: '$y = \\sqrt{2(x + 5)} + 3$',
+            simpEn: 'Expand inside the square root: $2(x + 5) = 2x + 10$.', simpId: 'Kalikan dalam akar: $2(x + 5) = 2x + 10$.',
+            checkEn: 'Old point $(0, 0) \\to (-5, 3)$. Check $x=-5$: $\\sqrt{2(-5)+10} + 3 = 0 + 3 = 3$. Matches!',
+            checkId: 'Titik $(0, 0) \\to (-5, 3)$. Cek $x=-5$: $\\sqrt{0}+3 = 3$. Cocok!',
+            answer: '$y = \\sqrt{2x + 10} + 3$'
+          }),
+          q({
+            stemEn: 'Find the equation of $y = \\frac{2}{x}$ after a translation by $\\begin{pmatrix} -5 \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Tentukan persamaan $y = \\frac{2}{x}$ setelah translasi oleh $\\begin{pmatrix} -5 \\\\ 0 \\end{pmatrix}$.',
+            ruleEn: '$a = -5, b = 0$. Replace $x$ with $(x + 5)$.',
+            ruleId: '$a = -5, b = 0$. Ganti $x$ dengan $(x + 5)$.',
+            subEn: '$y = \\frac{2}{x + 5}$', subId: '$y = \\frac{2}{x + 5}$',
+            simpEn: 'Already simplified.', simpId: 'Sudah sederhana.',
+            checkEn: 'Old point $(1, 2) \\to (-4, 2)$. Check $x=-4$: $\\frac{2}{-4+5} = 2$. Matches!',
+            checkId: 'Titik $(1, 2) \\to (-4, 2)$. Cek $x=-4$: $\\frac{2}{1} = 2$. Cocok!',
+            answer: '$y = \\frac{2}{x + 5}$'
+          }),
+          q({
+            stemEn: 'Find the equation of $y = 4x - 1$ after a translation by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$.',
+            stemId: 'Tentukan persamaan $y = 4x - 1$ setelah translasi oleh $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$.',
+            ruleEn: '$a = 3, b = -2$. Use $y = f(x - 3) - 2$.',
+            ruleId: '$a = 3, b = -2$. Gunakan $y = f(x - 3) - 2$.',
+            subEn: '$y = 4(x - 3) - 1 - 2$', subId: '$y = 4(x - 3) - 1 - 2$',
+            simpEn: 'Expand: $4x - 12 - 3 = 4x - 15$.', simpId: 'Jabarkan: $4x - 12 - 3 = 4x - 15$.',
+            checkEn: 'Old point $(0, -1) \\to (3, -3)$. Check $x=3$: $4(3) - 15 = -3$. Matches!',
+            checkId: 'Titik $(0, -1) \\to (3, -3)$. Cek $x=3$: $12 - 15 = -3$. Cocok!',
+            answer: '$y = 4x - 15$'
+          })
+        ]
+      },
+
+      // ==================== PATTERN 2 ====================
+      {
+        id: 'pattern-2',
+        num: 2,
+        titleEn: 'Factored Form ("In a Similar Form" — No FOIL Needed!)',
+        titleId: 'Bentuk Faktor ("In a Similar Form" — Tidak Perlu FOIL!)',
+        tipEn: 'When asked for "a similar form", keep the brackets! Just replace every $x$ inside each bracket with $(x - a)$.',
+        tipId: 'Saat diminta "bentuk yang serupa", biarkan kurungnya! Cukup ganti setiap $x$ di tiap kurung dengan $(x - a)$.',
+        example: {
+          stemEn: 'Write, in a similar form, the equation of $y = (x + 3)(x - 2)(x - 5)$ after a translation by $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$.',
+          stemId: 'Tuliskan, dalam bentuk serupa, persamaan $y = (x + 3)(x - 2)(x - 5)$ setelah translasi oleh $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$.',
+          ruleEn: 'Vector $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$ means $a = 2$. Replace every $x$ with $(x - 2)$.',
+          ruleId: 'Vektor $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$ berarti $a = 2$. Ganti setiap $x$ dengan $(x - 2)$.',
+          subEn: '$y = ((x - 2) + 3)((x - 2) - 2)((x - 2) - 5)$',
+          subId: '$y = ((x - 2) + 3)((x - 2) - 2)((x - 2) - 5)$',
+          simpEn: 'Combine inside each bracket:<br>1. $x - 2 + 3 = x + 1$<br>2. $x - 2 - 2 = x - 4$<br>3. $x - 2 - 5 = x - 7$',
+          simpId: 'Sederhanakan tiap kurung:<br>1. $x - 2 + 3 = x + 1$<br>2. $x - 2 - 2 = x - 4$<br>3. $x - 2 - 5 = x - 7$',
+          checkEn: 'Old $x$-intercept $(5, 0)$ moves right 2 to $(7, 0)$. Check $x=7$ in $(x - 7)$: $7 - 7 = 0$. Matches!',
+          checkId: 'Titik potong $(5, 0)$ geser kanan 2 ke $(7, 0)$. Cek $x=7$ di $(x - 7)$: $0$. Cocok!',
+          answer: '$y = (x + 1)(x - 4)(x - 7)$'
+        },
+        questions: [
+          q({
+            stemEn: 'Write, in a similar form, $y = (x + 1)(x - 3)(x - 6)$ after $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Tulis dalam bentuk serupa: $y = (x + 1)(x - 3)(x - 6)$ setelah $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$.',
+            ruleEn: 'Replace every $x$ with $(x - 3)$.', ruleId: 'Ganti setiap $x$ dengan $(x - 3)$.',
+            subEn: '$y = (x - 3 + 1)(x - 3 - 3)(x - 3 - 6)$', subId: '$y = (x - 3 + 1)(x - 3 - 3)(x - 3 - 6)$',
+            simpEn: 'Simplify each bracket: $(x - 2)(x - 6)(x - 9)$.', simpId: 'Sederhanakan: $(x - 2)(x - 6)(x - 9)$.',
+            checkEn: 'Old root $x = -1 \\to x = 2$. Check $(2 - 2) = 0$. Matches!',
+            checkId: 'Akar lama $x = -1 \\to x = 2$. Cek $(2 - 2) = 0$. Cocok!',
+            answer: '$y = (x - 2)(x - 6)(x - 9)$'
+          }),
+          q({
+            stemEn: 'Write, in a similar form, $y = (x - 2)(x + 4)$ after $\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Tulis dalam bentuk serupa: $y = (x - 2)(x + 4)$ setelah $\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}$.',
+            ruleEn: 'Replace every $x$ with $(x + 2)$.', ruleId: 'Ganti setiap $x$ dengan $(x + 2)$.',
+            subEn: '$y = (x + 2 - 2)(x + 2 + 4)$', subId: '$y = (x + 2 - 2)(x + 2 + 4)$',
+            simpEn: 'Simplify: $x(x + 6)$.', simpId: 'Sederhanakan: $x(x + 6)$.',
+            checkEn: 'Old root $x = 2 \\to x = 0$. Check $0(6) = 0$. Matches!',
+            checkId: 'Akar lama $x = 2 \\to x = 0$. Cek $0(6) = 0$. Cocok!',
+            answer: '$y = x(x + 6)$'
+          }),
+          q({
+            stemEn: 'Write, in a similar form, $y = (x + 5)(x - 1)(x - 4)$ after $\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Tulis dalam bentuk serupa: $y = (x + 5)(x - 1)(x - 4)$ setelah $\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$.',
+            ruleEn: 'Replace every $x$ with $(x - 1)$.', ruleId: 'Ganti setiap $x$ dengan $(x - 1)$.',
+            subEn: '$y = (x - 1 + 5)(x - 1 - 1)(x - 1 - 4)$', subId: '$y = (x - 1 + 5)(x - 1 - 1)(x - 1 - 4)$',
+            simpEn: 'Simplify: $(x + 4)(x - 2)(x - 5)$.', simpId: 'Sederhanakan: $(x + 4)(x - 2)(x - 5)$.',
+            checkEn: 'Old root $x = 4 \\to x = 5$. Check $(5 - 5) = 0$. Matches!',
+            checkId: 'Akar lama $x = 4 \\to x = 5$. Cek $(5 - 5) = 0$. Cocok!',
+            answer: '$y = (x + 4)(x - 2)(x - 5)$'
+          }),
+          q({
+            stemEn: 'Write, in a similar form, $y = (x - 3)(x + 2)(x - 7)$ after $\\begin{pmatrix} -4 \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Tulis dalam bentuk serupa: $y = (x - 3)(x + 2)(x - 7)$ setelah $\\begin{pmatrix} -4 \\\\ 0 \\end{pmatrix}$.',
+            ruleEn: 'Replace every $x$ with $(x + 4)$.', ruleId: 'Ganti setiap $x$ dengan $(x + 4)$.',
+            subEn: '$y = (x + 4 - 3)(x + 4 + 2)(x + 4 - 7)$', subId: '$y = (x + 4 - 3)(x + 4 + 2)(x + 4 - 7)$',
+            simpEn: 'Simplify: $(x + 1)(x + 6)(x - 3)$.', simpId: 'Sederhanakan: $(x + 1)(x + 6)(x - 3)$.',
+            checkEn: 'Old root $x = 7 \\to x = 3$. Check $(3 - 3) = 0$. Matches!',
+            checkId: 'Akar lama $x = 7 \\to x = 3$. Cek $(3 - 3) = 0$. Cocok!',
+            answer: '$y = (x + 1)(x + 6)(x - 3)$'
+          }),
+          q({
+            stemEn: 'Write, in a similar form, $y = (x + 2)^2(x - 5)$ after $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Tulis dalam bentuk serupa: $y = (x + 2)^2(x - 5)$ setelah $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$.',
+            ruleEn: 'Replace every $x$ with $(x - 3)$.', ruleId: 'Ganti setiap $x$ dengan $(x - 3)$.',
+            subEn: '$y = (x - 3 + 2)^2(x - 3 - 5)$', subId: '$y = (x - 3 + 2)^2(x - 3 - 5)$',
+            simpEn: 'Simplify: $(x - 1)^2(x - 8)$.', simpId: 'Sederhanakan: $(x - 1)^2(x - 8)$.',
+            checkEn: 'Old root $x = 5 \\to x = 8$. Check $(8 - 8) = 0$. Matches!',
+            checkId: 'Akar lama $x = 5 \\to x = 8$. Cek $(8 - 8) = 0$. Cocok!',
+            answer: '$y = (x - 1)^2(x - 8)$'
+          })
+        ]
+      },
+
+      // ==================== PATTERN 3 ====================
+      {
+        id: 'pattern-3',
+        num: 3,
+        titleEn: 'Finding the Translation Vector (Anti-Guessing Method)',
+        titleId: 'Mencari Vektor Translasi (Metode Anti-Menebak)',
+        tipEn: 'Never guess! Write $f(x - a) + b$ for the first equation, then equate coefficients with the second equation to solve for $a$ and $b$.',
+        tipId: 'Jangan menebak! Tulis $f(x - a) + b$ dari persamaan pertama, lalu samakan koefisiennya dengan persamaan kedua untuk mencari $a$ dan $b$.',
+        example: {
+          stemEn: 'Find the translation vector mapping $y = \\sqrt{2x + 5}$ to $y = \\sqrt{2x + 3}$.',
+          stemId: 'Tentukan vektor translasi dari $y = \\sqrt{2x + 5}$ ke $y = \\sqrt{2x + 3}$.',
+          ruleEn: 'No extra number is added outside the root, so $b = 0$. Replace $x$ with $(x - a)$ inside.',
+          ruleId: 'Tidak ada angka di luar akar, jadi $b = 0$. Ganti $x$ dengan $(x - a)$ di dalam akar.',
+          subEn: '$\\sqrt{2(x - a) + 5} = \\sqrt{2x + 3}$',
+          subId: '$\\sqrt{2(x - a) + 5} = \\sqrt{2x + 3}$',
+          simpEn: 'Equate the inside: $2x - 2a + 5 = 2x + 3 \\implies -2a = -2 \\implies a = 1$.',
+          simpId: 'Samakan isi akar: $2x - 2a + 5 = 2x + 3 \\implies -2a = -2 \\implies a = 1$.',
+          checkEn: 'Old point $(0, \\sqrt{5}) \\to (1, \\sqrt{5})$. Check new eq at $x=1$: $\\sqrt{2(1)+3} = \\sqrt{5}$. Matches!',
+          checkId: 'Titik $(0, \\sqrt{5}) \\to (1, \\sqrt{5})$. Cek $x=1$: $\\sqrt{5}$. Cocok!',
+          answer: '$\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$'
+        },
+        questions: [
+          q({
+            stemEn: 'Find the vector mapping $y = x^2 + 5x - 2$ to $y = x^2 + 5x + 2$.',
+            stemId: 'Cari vektor dari $y = x^2 + 5x - 2$ ke $y = x^2 + 5x + 2$.',
+            ruleEn: 'Only the constant at the end changed ($a = 0$). Use $b = c_{\\text{new}} - c_{\\text{old}}$.',
+            ruleId: 'Hanya konstanta akhir yang berubah ($a = 0$). Gunakan $b = c_{\\text{baru}} - c_{\\text{lama}}$.',
+            subEn: '$b = 2 - (-2)$', subId: '$b = 2 - (-2)$',
+            simpEn: '$b = 4$.', simpId: '$b = 4$.',
+            checkEn: 'Old $(0, -2) \\to (0, 2)$. Matches!', checkId: 'Titik $(0, -2) \\to (0, 2)$. Cocok!',
+            answer: '$\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$'
+          }),
+          q({
+            stemEn: 'Find the vector mapping $y = x^3 + 2x^2 + 1$ to $y = x^3 + 2x^2 - 4$.',
+            stemId: 'Cari vektor dari $y = x^3 + 2x^2 + 1$ ke $y = x^3 + 2x^2 - 4$.',
+            ruleEn: 'Only the constant changed ($a = 0$).', ruleId: 'Hanya konstanta akhir yang berubah ($a = 0$).',
+            subEn: '$b = -4 - 1$', subId: '$b = -4 - 1$',
+            simpEn: '$b = -5$.', simpId: '$b = -5$.',
+            checkEn: 'Old $(0, 1) \\to (0, -4)$. Matches!', checkId: 'Titik $(0, 1) \\to (0, -4)$. Cocok!',
+            answer: '$\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$'
+          }),
+          q({
+            stemEn: 'Find the vector mapping $y = x^2 - 3x$ to $y = (x + 1)^2 - 3(x + 1)$.',
+            stemId: 'Cari vektor dari $y = x^2 - 3x$ ke $y = (x + 1)^2 - 3(x + 1)$.',
+            ruleEn: 'Every $x$ was replaced by $(x + 1)$, with $b = 0$.', ruleId: 'Setiap $x$ diganti $(x + 1)$, $b = 0$.',
+            subEn: '$x - a = x + 1$', subId: '$x - a = x + 1$',
+            simpEn: '$a = -1, b = 0$.', simpId: '$a = -1, b = 0$.',
+            checkEn: 'Old $(0, 0) \\to (-1, 0)$. Check $x=-1$: $0^2 - 3(0) = 0$. Matches!',
+            checkId: 'Titik $(0, 0) \\to (-1, 0)$. Cek $x=-1$: $0$. Cocok!',
+            answer: '$\\begin{pmatrix} -1 \\\\ 0 \\end{pmatrix}$'
+          }),
+          q({
+            stemEn: 'Find the vector mapping $y = x + \\frac{6}{x}$ to $y = x - 2 + \\frac{6}{x - 2}$.',
+            stemId: 'Cari vektor dari $y = x + \\frac{6}{x}$ ke $y = x - 2 + \\frac{6}{x - 2}$.',
+            ruleEn: 'Set $f(x - a) + b = (x - a) + \\frac{6}{x - a} + b$.', ruleId: 'Setarakan $(x - a) + \\frac{6}{x - a} + b$.',
+            subEn: 'Denominator: $x - a = x - 2 \\implies a = 2$.', subId: 'Penyebut: $x - a = x - 2 \\implies a = 2$.',
+            simpEn: 'Front part: $x - 2 + b = x - 2 \\implies b = 0$.', simpId: 'Bagian depan: $b = 0$.',
+            checkEn: 'Old $(2, 5) \\to (4, 5)$. Check $x=4$: $4 - 2 + \\frac{6}{2} = 5$. Matches!',
+            checkId: 'Titik $(2, 5) \\to (4, 5)$. Cek $x=4$: $5$. Cocok!',
+            answer: '$\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$'
+          }),
+          q({
+            stemEn: 'Find the vector mapping $y = \\frac{5}{x^2} - 3x$ to $y = \\frac{5}{(x - 2)^2} - 3x + 10$.',
+            stemId: 'Cari vektor dari $y = \\frac{5}{x^2} - 3x$ ke $y = \\frac{5}{(x - 2)^2} - 3x + 10$.',
+            ruleEn: 'Use $f(x - a) + b = \\frac{5}{(x - a)^2} - 3(x - a) + b$.', ruleId: 'Gunakan $f(x - a) + b$.',
+            subEn: 'Denominator gives $a = 2$. Substitute: $-3(x - 2) + b = -3x + 6 + b$.',
+            subId: 'Penyebut memberi $a = 2$. Substitusi: $-3x + 6 + b$.',
+            simpEn: 'Equate constants: $6 + b = 10 \\implies b = 4$.', simpId: 'Samakan konstanta: $6 + b = 10 \\implies b = 4$.',
+            checkEn: 'Old $(1, 2) \\to (3, 6)$. Check $x=3$: $\\frac{5}{1} - 9 + 10 = 6$. Matches!',
+            checkId: 'Titik $(1, 2) \\to (3, 6)$. Cek $x=3$: $5 - 9 + 10 = 6$. Cocok!',
+            answer: '$\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}$'
+          })
+        ]
+      },
+
+      // ==================== PATTERN 4 ====================
+      {
+        id: 'pattern-4',
+        num: 4,
+        titleEn: 'Sketching Graphs by Shifting Corner Points',
+        titleId: 'Sketsa Grafik dengan Menggeser Titik Sudut',
+        tipEn: 'Do not slide the whole shape in your head! List the 5 corner points, shift each $(x, y)$ by $(x + a, y + b)$, then connect them.',
+        tipId: 'Jangan geser gambar di kepala! Catat 5 titik sudutnya, geser tiap $(x, y)$ menjadi $(x + a, y + b)$, lalu hubungkan.',
+        extraHtml: `<div class="flex justify-center">${makePiecewiseSVG()}</div>`,
+        example: {
+          stemEn: 'Using the graph $y = f(x)$ above, find the 5 new corner points for $y = f(x + 1) - 5$.',
+          stemId: 'Dari grafik $y = f(x)$ di atas, tentukan 5 titik sudut baru untuk $y = f(x + 1) - 5$.',
+          ruleEn: 'Inside $+1$ means left $1$ ($a = -1$). Outside $-5$ means down $5$ ($b = -5$). Rule: $(x - 1, y - 5)$.',
+          ruleId: 'Dalam $+1$ = kiri $1$. Luar $-5$ = turun $5$. Aturan: $(x - 1, y - 5)$.',
+          subEn: 'Original points: $(-3,3), (-2,3), (-1,1), (0,2), (2,2)$.',
+          subId: 'Titik awal: $(-3,3), (-2,3), (-1,1), (0,2), (2,2)$.',
+          simpEn: '$(-3-1, 3-5) = (-4,-2)$ &bull; $(-2-1, 3-5) = (-3,-2)$ &bull; $(-1-1, 1-5) = (-2,-4)$ &bull; $(0-1, 2-5) = (-1,-3)$ &bull; $(2-1, 2-5) = (1,-3)$.',
+          simpId: '$(-4,-2), (-3,-2), (-2,-4), (-1,-3), (1,-3)$.',
+          checkEn: 'Horizontal segment length on the left: from $-4$ to $-3$ is still $1$ unit! Matches!',
+          checkId: 'Panjang garis datar kiri dari $-4$ ke $-3$ tetap $1$ satuan! Cocok!',
+          answer: '$(-4,-2), (-3,-2), (-2,-4), (-1,-3), (1,-3)$'
+        },
+        questions: [
+          q({
+            stemEn: 'Find the 5 new corner points for $y = f(x) - 4$.',
+            stemId: 'Tentukan 5 titik sudut baru untuk $y = f(x) - 4$.',
+            ruleEn: 'Rule: $(x, y - 4)$. Keep $x$, subtract $4$ from $y$.', ruleId: 'Aturan: $(x, y - 4)$.',
+            subEn: 'Subtract $4$ from every $y$-value.', subId: 'Kurangi $4$ dari setiap nilai $y$.',
+            simpEn: '$(-3,-1), (-2,-1), (-1,-3), (0,-2), (2,-2)$.', simpId: '$(-3,-1), (-2,-1), (-1,-3), (0,-2), (2,-2)$.',
+            checkEn: 'Point $(2, 2)$ moved down 4 to $(2, -2)$. Matches!', checkId: 'Titik $(2, 2) \\to (2, -2)$. Cocok!',
+            answer: '$(-3,-1), (-2,-1), (-1,-3), (0,-2), (2,-2)$'
+          }),
+          q({
+            stemEn: 'Find the 5 new corner points for $y = f(x - 2)$.',
+            stemId: 'Tentukan 5 titik sudut baru untuk $y = f(x - 2)$.',
+            ruleEn: 'Rule: $(x + 2, y)$. Add $2$ to $x$, keep $y$.', ruleId: 'Aturan: $(x + 2, y)$.',
+            subEn: 'Add $2$ to every $x$-value.', subId: 'Tambahkan $2$ pada setiap nilai $x$.',
+            simpEn: '$(-1,3), (0,3), (1,1), (2,2), (4,2)$.', simpId: '$(-1,3), (0,3), (1,1), (2,2), (4,2)$.',
+            checkEn: 'Point $(-1, 1)$ moved right 2 to $(1, 1)$. Matches!', checkId: 'Titik $(-1, 1) \\to (1, 1)$. Cocok!',
+            answer: '$(-1,3), (0,3), (1,1), (2,2), (4,2)$'
+          }),
+          q({
+            stemEn: 'Find the 5 new corner points for $y = f(x) + 3$.',
+            stemId: 'Tentukan 5 titik sudut baru untuk $y = f(x) + 3$.',
+            ruleEn: 'Rule: $(x, y + 3)$.', ruleId: 'Aturan: $(x, y + 3)$.',
+            subEn: 'Add $3$ to every $y$-value.', subId: 'Tambahkan $3$ pada setiap nilai $y$.',
+            simpEn: '$(-3,6), (-2,6), (-1,4), (0,5), (2,5)$.', simpId: '$(-3,6), (-2,6), (-1,4), (0,5), (2,5)$.',
+            checkEn: 'Lowest point $(-1, 1) \\to (-1, 4)$. Matches!', checkId: 'Titik terendah $(-1, 1) \\to (-1, 4)$. Cocok!',
+            answer: '$(-3,6), (-2,6), (-1,4), (0,5), (2,5)$'
+          }),
+          q({
+            stemEn: 'Find the 5 new corner points for $y = f(x + 2) + 1$.',
+            stemId: 'Tentukan 5 titik sudut baru untuk $y = f(x + 2) + 1$.',
+            ruleEn: 'Rule: $(x - 2, y + 1)$.', ruleId: 'Aturan: $(x - 2, y + 1)$.',
+            subEn: 'Subtract $2$ from $x$ and add $1$ to $y$.', subId: 'Kurangi $2$ dari $x$, tambah $1$ ke $y$.',
+            simpEn: '$(-5,4), (-4,4), (-3,2), (-2,3), (0,3)$.', simpId: '$(-5,4), (-4,4), (-3,2), (-2,3), (0,3)$.',
+            checkEn: 'End point $(2, 2) \\to (0, 3)$. Matches!', checkId: 'Titik ujung $(2, 2) \\to (0, 3)$. Cocok!',
+            answer: '$(-5,4), (-4,4), (-3,2), (-2,3), (0,3)$'
+          }),
+          q({
+            stemEn: 'Find the 5 new corner points for $y = f(x - 1) - 2$.',
+            stemId: 'Tentukan 5 titik sudut baru untuk $y = f(x - 1) - 2$.',
+            ruleEn: 'Rule: $(x + 1, y - 2)$.', ruleId: 'Aturan: $(x + 1, y - 2)$.',
+            subEn: 'Add $1$ to $x$ and subtract $2$ from $y$.', subId: 'Tambah $1$ ke $x$, kurangi $2$ dari $y$.',
+            simpEn: '$(-2,1), (-1,1), (0,-1), (1,0), (3,0)$.', simpId: '$(-2,1), (-1,1), (0,-1), (1,0), (3,0)$.',
+            checkEn: 'Corner $(-1, 1) \\to (0, -1)$. Matches!', checkId: 'Sudut $(-1, 1) \\to (0, -1)$. Cocok!',
+            answer: '$(-2,1), (-1,1), (0,-1), (1,0), (3,0)$'
+          })
+        ]
+      },
+
+      // ==================== PATTERN 5 ====================
+      {
+        id: 'pattern-5',
+        num: 5,
+        titleEn: 'Straight Line Two-Way Translations',
+        titleId: 'Translasi Dua Arah pada Garis Lurus',
+        tipEn: 'A straight line can be shifted vertically $\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}$ OR horizontally $\\begin{pmatrix} b \\\\ 0 \\end{pmatrix}$ to produce the exact same new line!',
+        tipId: 'Garis lurus bisa digeser vertikal $\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}$ ATAU horizontal $\\begin{pmatrix} b \\\\ 0 \\end{pmatrix}$ untuk menghasilkan garis baru yang persis sama!',
+        example: {
+          stemEn: 'Transform $y = 2x$ to $y = 2x + 2$ using (i) $\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}$ and (ii) $\\begin{pmatrix} b \\\\ 0 \\end{pmatrix}$. Find $a$ and $b$.',
+          stemId: 'Ubah $y = 2x$ ke $y = 2x + 2$ dengan (i) $\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}$ dan (ii) $\\begin{pmatrix} b \\\\ 0 \\end{pmatrix}$. Cari $a$ dan $b$.',
+          ruleEn: '(i) $y = 2x + a$. (ii) $y = 2(x - b) = 2x - 2b$.',
+          ruleId: '(i) $y = 2x + a$. (ii) $y = 2(x - b) = 2x - 2b$.',
+          subEn: '(i) $2x + a = 2x + 2$.<br>(ii) $2x - 2b = 2x + 2$.',
+          subId: '(i) $a = 2$. (ii) $-2b = 2$.',
+          simpEn: '(i) $a = 2$.<br>(ii) $b = \\frac{2}{-2} = -1$.',
+          simpId: '(i) $a = 2$. (ii) $b = -1$.',
+          checkEn: 'Point $(0, 0)$ goes to $(0, 2)$ vertically, or $(-1, 0)$ horizontally. Both lie on $y = 2x + 2$!',
+          checkId: 'Titik $(0, 0)$ ke $(0, 2)$ vertikal, atau $(-1, 0)$ horizontal. Keduanya ada di $y = 2x + 2$!',
+          answer: '$a = 2,\\; b = -1$'
+        },
+        questions: [
+          q({
+            stemEn: 'Transform $y = 3x$ to $y = 3x + 6$. Find $a$ for $\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}$ and $b$ for $\\begin{pmatrix} b \\\\ 0 \\end{pmatrix}$.',
+            stemId: 'Ubah $y = 3x$ ke $y = 3x + 6$. Cari $a$ dan $b$.',
+            ruleEn: '$3x + a = 3x + 6$ and $3(x - b) = 3x + 6$.', ruleId: 'Samakan kedua bentuk.',
+            subEn: '$a = 6$, $-3b = 6$.', subId: '$a = 6$, $-3b = 6$.',
+            simpEn: '$b = -2$.', simpId: '$b = -2$.',
+            checkEn: '$3(-2) + 6 = 0$. Matches!', checkId: '$3(-2) + 6 = 0$. Cocok!',
+            answer: '$a = 6,\\; b = -2$'
+          }),
+          q({
+            stemEn: 'Transform $y = 2x$ to $y = 2x - 8$. Find $a$ and $b$.',
+            stemId: 'Ubah $y = 2x$ ke $y = 2x - 8$. Cari $a$ dan $b$.',
+            ruleEn: '$2x + a = 2x - 8$ and $2(x - b) = 2x - 8$.', ruleId: 'Samakan kedua bentuk.',
+            subEn: '$a = -8$, $-2b = -8$.', subId: '$a = -8$, $-2b = -8$.',
+            simpEn: '$b = 4$.', simpId: '$b = 4$.',
+            checkEn: '$2(4) - 8 = 0$. Matches!', checkId: '$2(4) - 8 = 0$. Cocok!',
+            answer: '$a = -8,\\; b = 4$'
+          }),
+          q({
+            stemEn: 'Transform $y = 4x$ to $y = 4x + 12$. Find $a$ and $b$.',
+            stemId: 'Ubah $y = 4x$ ke $y = 4x + 12$. Cari $a$ dan $b$.',
+            ruleEn: '$4x + a = 4x + 12$ and $4(x - b) = 4x + 12$.', ruleId: 'Samakan kedua bentuk.',
+            subEn: '$a = 12$, $-4b = 12$.', subId: '$a = 12$, $-4b = 12$.',
+            simpEn: '$b = -3$.', simpId: '$b = -3$.',
+            checkEn: '$4(-3) + 12 = 0$. Matches!', checkId: '$4(-3) + 12 = 0$. Cocok!',
+            answer: '$a = 12,\\; b = -3$'
+          }),
+          q({
+            stemEn: 'Transform $y = -2x$ to $y = -2x + 6$. Find $a$ and $b$.',
+            stemId: 'Ubah $y = -2x$ ke $y = -2x + 6$. Cari $a$ dan $b$.',
+            ruleEn: '$-2x + a = -2x + 6$ and $-2(x - b) = -2x + 6$.', ruleId: 'Samakan kedua bentuk.',
+            subEn: '$a = 6$, $+2b = 6$.', subId: '$a = 6$, $+2b = 6$.',
+            simpEn: '$b = 3$.', simpId: '$b = 3$.',
+            checkEn: '$-2(3) + 6 = 0$. Matches!', checkId: '$-2(3) + 6 = 0$. Cocok!',
+            answer: '$a = 6,\\; b = 3$'
+          }),
+          q({
+            stemEn: 'Transform $y = 5x + 1$ to $y = 5x - 9$. Find $a$ and $b$.',
+            stemId: 'Ubah $y = 5x + 1$ ke $y = 5x - 9$. Cari $a$ dan $b$.',
+            ruleEn: 'Vertical: $a = -9 - 1$. Horizontal: $5(x - b) + 1 = 5x - 9$.', ruleId: 'Samakan kedua bentuk.',
+            subEn: '$a = -10$. $-5b + 1 = -9 \\implies -5b = -10$.', subId: '$a = -10$, $-5b = -10$.',
+            simpEn: '$b = 2$.', simpId: '$b = 2$.',
+            checkEn: 'Old $(0,1) \\to (2,1)$. Check $5(2)-9 = 1$. Matches!', checkId: 'Titik $(0,1) \\to (2,1)$. Cek: $1$. Cocok!',
+            answer: '$a = -10,\\; b = 2$'
+          })
+        ]
+      },
+
+      // ==================== PATTERN 6 ====================
+      {
+        id: 'pattern-6',
+        num: 6,
+        titleEn: 'Expanding to $y = ax^2 + bx + c$',
+        titleId: 'Menjabarkan ke Bentuk $y = ax^2 + bx + c$',
+        tipEn: 'Substitute $(x - a)$ carefully, expand the square $(x - a)^2$, distribute any negative sign, then combine like terms.',
+        tipId: 'Substitusi $(x - a)$ dengan teliti, jabarkan kuadratnya, perhatikan tanda minus, lalu gabungkan suku sejenis.',
+        example: {
+          stemEn: 'Translate $y = x^2 - 4x + 1$ by $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$. Give your answer as $y = ax^2 + bx + c$.',
+          stemId: 'Translasikan $y = x^2 - 4x + 1$ oleh $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$ dalam bentuk $y = ax^2 + bx + c$.',
+          ruleEn: '$a = 1, b = 2$. Use $y = f(x - 1) + 2$.', ruleId: 'Gunakan $y = f(x - 1) + 2$.',
+          subEn: '$y = (x - 1)^2 - 4(x - 1) + 1 + 2$', subId: '$y = (x - 1)^2 - 4(x - 1) + 1 + 2$',
+          simpEn: '$(x^2 - 2x + 1) + (-4x + 4) + 3 = x^2 - 6x + 8$.',
+          simpId: '$x^2 - 2x + 1 - 4x + 4 + 3 = x^2 - 6x + 8$.',
+          checkEn: 'Old $(0, 1) \\to (1, 3)$. Check $x=1$: $1 - 6 + 8 = 3$. Matches!',
+          checkId: 'Titik $(0, 1) \\to (1, 3)$. Cek $x=1$: $3$. Cocok!',
+          answer: '$y = x^2 - 6x + 8$'
+        },
+        questions: [
+          q({
+            stemEn: 'Translate $y = x^2 + 5x$ by $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$. Expand.',
+            stemId: 'Translasikan $y = x^2 + 5x$ oleh $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$. Jabarkan.',
+            ruleEn: 'Use $y = f(x - 2)$.', ruleId: 'Gunakan $y = f(x - 2)$.',
+            subEn: '$y = (x - 2)^2 + 5(x - 2)$', subId: '$y = (x - 2)^2 + 5(x - 2)$',
+            simpEn: '$(x^2 - 4x + 4) + (5x - 10) = x^2 + x - 6$.', simpId: '$x^2 - 4x + 4 + 5x - 10 = x^2 + x - 6$.',
+            checkEn: 'Old $(0,0) \\to (2,0)$. Check $x=2$: $4 + 2 - 6 = 0$. Matches!', checkId: 'Cek $x=2$: $0$. Cocok!',
+            answer: '$y = x^2 + x - 6$'
+          }),
+          q({
+            stemEn: 'Translate $y = x^2 + 2x - 3$ by $\\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix}$. Expand.',
+            stemId: 'Translasikan $y = x^2 + 2x - 3$ oleh $\\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix}$. Jabarkan.',
+            ruleEn: 'Use $y = f(x - 1) + 4$.', ruleId: 'Gunakan $y = f(x - 1) + 4$.',
+            subEn: '$y = (x - 1)^2 + 2(x - 1) - 3 + 4$', subId: '$y = (x - 1)^2 + 2(x - 1) - 3 + 4$',
+            simpEn: '$x^2 - 2x + 1 + 2x - 2 + 1 = x^2$.', simpId: '$x^2$.',
+            checkEn: 'Old $(0,-3) \\to (1,1)$. Check $x=1$: $1^2 = 1$. Matches!', checkId: 'Cek $x=1$: $1$. Cocok!',
+            answer: '$y = x^2$'
+          }),
+          q({
+            stemEn: 'Translate $y = x^2 - 2x$ by $\\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$. Expand.',
+            stemId: 'Translasikan $y = x^2 - 2x$ oleh $\\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$. Jabarkan.',
+            ruleEn: 'Use $y = f(x + 2) + 3$.', ruleId: 'Gunakan $y = f(x + 2) + 3$.',
+            subEn: '$y = (x + 2)^2 - 2(x + 2) + 3$', subId: '$y = (x + 2)^2 - 2(x + 2) + 3$',
+            simpEn: '$x^2 + 4x + 4 - 2x - 4 + 3 = x^2 + 2x + 3$.', simpId: '$x^2 + 2x + 3$.',
+            checkEn: 'Old $(0,0) \\to (-2,3)$. Check $x=-2$: $4 - 4 + 3 = 3$. Matches!', checkId: 'Cek $x=-2$: $3$. Cocok!',
+            answer: '$y = x^2 + 2x + 3$'
+          }),
+          q({
+            stemEn: 'Translate $y = 2x^2 - 3$ by $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$. Expand.',
+            stemId: 'Translasikan $y = 2x^2 - 3$ oleh $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$. Jabarkan.',
+            ruleEn: 'Use $y = 2(x - 3)^2 - 3 + 1$.', ruleId: 'Gunakan $y = 2(x - 3)^2 - 2$.',
+            subEn: '$y = 2(x^2 - 6x + 9) - 2$', subId: '$y = 2(x^2 - 6x + 9) - 2$',
+            simpEn: '$2x^2 - 12x + 18 - 2 = 2x^2 - 12x + 16$.', simpId: '$2x^2 - 12x + 16$.',
+            checkEn: 'Old $(0,-3) \\to (3,-2)$. Check $x=3$: $18 - 36 + 16 = -2$. Matches!', checkId: 'Cek $x=3$: $-2$. Cocok!',
+            answer: '$y = 2x^2 - 12x + 16$'
+          }),
+          q({
+            stemEn: 'Translate $y = x^2 + 4x + 5$ by $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$. Expand.',
+            stemId: 'Translasikan $y = x^2 + 4x + 5$ oleh $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$. Jabarkan.',
+            ruleEn: 'Use $y = f(x - 2) - 1$.', ruleId: 'Gunakan $y = f(x - 2) - 1$.',
+            subEn: '$y = (x - 2)^2 + 4(x - 2) + 5 - 1$', subId: '$y = (x - 2)^2 + 4(x - 2) + 4$',
+            simpEn: '$x^2 - 4x + 4 + 4x - 8 + 4 = x^2$.', simpId: '$x^2$.',
+            checkEn: 'Old $(0,5) \\to (2,4)$. Check $x=2$: $2^2 = 4$. Matches!', checkId: 'Cek $x=2$: $4$. Cocok!',
+            answer: '$y = x^2$'
+          })
+        ]
+      },
+
+      // ==================== PATTERN 7 ====================
+      {
+        id: 'pattern-7',
+        num: 7,
+        titleEn: 'Working Backwards (Reverse the Vector!)',
+        titleId: 'Jalan Mundur (Balikkan Vektornya!)',
+        tipEn: 'If the forward shift is $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$, go backwards from the result using $\\begin{pmatrix} -a \\\\ -b \\end{pmatrix}$.',
+        tipId: 'Jika geser majunya $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$, kembalikan dari hasil akhir menggunakan vektor $\\begin{pmatrix} -a \\\\ -b \\end{pmatrix}$.',
+        example: {
+          stemEn: '$y = ax^2 + bx + c$ is translated by $\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$ to give $y = 2x^2 - 11x + 10$. Find $a, b, c$.',
+          stemId: '$y = ax^2 + bx + c$ ditranslasi $\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$ menjadi $y = 2x^2 - 11x + 10$. Cari $a, b, c$.',
+          ruleEn: 'Reverse vector: $\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$. Replace $x$ with $(x + 2)$ and add $+5$.',
+          ruleId: 'Vektor balik: $\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$. Ganti $x$ dengan $(x + 2)$ dan tambah $+5$.',
+          subEn: '$y = 2(x + 2)^2 - 11(x + 2) + 10 + 5$', subId: '$y = 2(x + 2)^2 - 11(x + 2) + 15$',
+          simpEn: '$2(x^2 + 4x + 4) - 11x - 22 + 15 = 2x^2 - 3x + 1$.',
+          simpId: '$2x^2 + 8x + 8 - 11x - 22 + 15 = 2x^2 - 3x + 1$.',
+          checkEn: 'Original $(0, 1) + (2, -5) = (2, -4)$. Check final eq at $x=2$: $8 - 22 + 10 = -4$. Matches!',
+          checkId: 'Titik awal $(0,1) \\to (2,-4)$. Cek akhir di $x=2$: $-4$. Cocok!',
+          answer: '$a = 2,\\; b = -3,\\; c = 1$'
+        },
+        questions: [
+          q({
+            stemEn: '$y = ax^2 + bx + c$ shifted by $\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}$ gives $y = x^2 - 4x + 7$. Find $a, b, c$.',
+            stemId: '$y = ax^2 + bx + c$ digeser $\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}$ menjadi $y = x^2 - 4x + 7$. Cari $a, b, c$.',
+            ruleEn: 'Reverse vector $\\begin{pmatrix} -1 \\\\ -3 \\end{pmatrix}$. Use $f(x + 1) - 3$.', ruleId: 'Vektor balik $\\begin{pmatrix} -1 \\\\ -3 \\end{pmatrix}$.',
+            subEn: '$y = (x + 1)^2 - 4(x + 1) + 7 - 3$', subId: '$y = (x + 1)^2 - 4(x + 1) + 4$',
+            simpEn: '$x^2 + 2x + 1 - 4x - 4 + 4 = x^2 - 2x + 1$.', simpId: '$x^2 - 2x + 1$.',
+            checkEn: 'Check $(0,1) + (1,3) = (1,4)$. Final at $x=1$: $1-4+7=4$. Matches!', checkId: 'Cek: $4$. Cocok!',
+            answer: '$a = 1,\\; b = -2,\\; c = 1$'
+          }),
+          q({
+            stemEn: '$y = ax^2 + bx + c$ shifted by $\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$ gives $y = x^2 + 6x + 12$. Find $a, b, c$.',
+            stemId: '$y = ax^2 + bx + c$ digeser $\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$ menjadi $y = x^2 + 6x + 12$. Cari $a, b, c$.',
+            ruleEn: 'Reverse vector $\\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$. Use $f(x - 2) - 4$.', ruleId: 'Vektor balik $\\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$.',
+            subEn: '$y = (x - 2)^2 + 6(x - 2) + 12 - 4$', subId: '$y = (x - 2)^2 + 6(x - 2) + 8$',
+            simpEn: '$x^2 - 4x + 4 + 6x - 12 + 8 = x^2 + 2x$.', simpId: '$x^2 + 2x$.',
+            checkEn: 'Check $(0,0) + (-2,4) = (-2,4)$. Final at $x=-2$: $4-12+12=4$. Matches!', checkId: 'Cek: $4$. Cocok!',
+            answer: '$a = 1,\\; b = 2,\\; c = 0$'
+          }),
+          q({
+            stemEn: '$y = ax^2 + bx + c$ shifted by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$ gives $y = x^2 - 6x + 7$. Find $a, b, c$.',
+            stemId: '$y = ax^2 + bx + c$ digeser $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$ menjadi $y = x^2 - 6x + 7$. Cari $a, b, c$.',
+            ruleEn: 'Reverse vector $\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$. Use $f(x + 3) + 2$.', ruleId: 'Vektor balik $\\begin{pmatrix} -3 \\\\ 2 \\end{pmatrix}$.',
+            subEn: '$y = (x + 3)^2 - 6(x + 3) + 7 + 2$', subId: '$y = (x + 3)^2 - 6(x + 3) + 9$',
+            simpEn: '$x^2 + 6x + 9 - 6x - 18 + 9 = x^2$.', simpId: '$x^2$.',
+            checkEn: 'Check $(0,0) + (3,-2) = (3,-2)$. Final at $x=3$: $9-18+7=-2$. Matches!', checkId: 'Cek: $-2$. Cocok!',
+            answer: '$a = 1,\\; b = 0,\\; c = 0$'
+          }),
+          q({
+            stemEn: '$y = ax^2 + bx + c$ shifted by $\\begin{pmatrix} 1 \\\\ -4 \\end{pmatrix}$ gives $y = 2x^2 - 4x - 1$. Find $a, b, c$.',
+            stemId: '$y = ax^2 + bx + c$ digeser $\\begin{pmatrix} 1 \\\\ -4 \\end{pmatrix}$ menjadi $y = 2x^2 - 4x - 1$. Cari $a, b, c$.',
+            ruleEn: 'Reverse vector $\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}$. Use $f(x + 1) + 4$.', ruleId: 'Vektor balik $\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}$.',
+            subEn: '$y = 2(x + 1)^2 - 4(x + 1) - 1 + 4$', subId: '$y = 2(x + 1)^2 - 4(x + 1) + 3$',
+            simpEn: '$2x^2 + 4x + 2 - 4x - 4 + 3 = 2x^2 + 1$.', simpId: '$2x^2 + 1$.',
+            checkEn: 'Check $(0,1) + (1,-4) = (1,-3)$. Final at $x=1$: $2-4-1=-3$. Matches!', checkId: 'Cek: $-3$. Cocok!',
+            answer: '$a = 2,\\; b = 0,\\; c = 1$'
+          }),
+          q({
+            stemEn: '$y = ax^2 + bx + c$ shifted by $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$ gives $y = x^2 + 4x + 2$. Find $a, b, c$.',
+            stemId: '$y = ax^2 + bx + c$ digeser $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$ menjadi $y = x^2 + 4x + 2$. Cari $a, b, c$.',
+            ruleEn: 'Reverse vector $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$. Use $f(x - 1) + 2$.', ruleId: 'Vektor balik $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$.',
+            subEn: '$y = (x - 1)^2 + 4(x - 1) + 2 + 2$', subId: '$y = (x - 1)^2 + 4(x - 1) + 4$',
+            simpEn: '$x^2 - 2x + 1 + 4x - 4 + 4 = x^2 + 2x + 1$.', simpId: '$x^2 + 2x + 1$.',
+            checkEn: 'Check $(0,1) + (-1,-2) = (-1,-1)$. Final at $x=-1$: $1-4+2=-1$. Matches!', checkId: 'Cek: $-1$. Cocok!',
+            answer: '$a = 1,\\; b = 2,\\; c = 1$'
+          })
+        ]
+      }
+    ];
+
+    // 5. Render Patterns & Progress Bar
+    const doneSet = new Set();
+    const TOTAL_Q = 35;
+
+    function updateProgress() {
+      const n = doneSet.size;
+      const pct = Math.round((n / TOTAL_Q) * 100);
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-text').textContent = `${n} / ${TOTAL_Q}`;
+      document.getElementById('mobile-progress-bar').style.width = `${pct}%`;
+      document.getElementById('mobile-progress-text').textContent = `${n} / ${TOTAL_Q}`;
+    }
+
+    function renderPatterns() {
+      const root = document.getElementById('patterns-root');
+      root.innerHTML = PATTERNS.map(p => `
+        <section id="${p.id}" class="scroll-mt-28 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Pattern Header -->
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+            <span class="inline-block rounded-md bg-blue-600 px-2.5 py-0.5 text-[11px] font-bold text-white uppercase tracking-wide">
+              Pattern ${p.num}
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${p.titleEn}</h3>
+            <span class="id-text">${p.titleId}</span>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <!-- Quick Tip -->
+            <div class="rounded-xl bg-blue-50/70 border border-blue-200/80 px-4 py-3 text-sm text-blue-950">
+              <strong class="text-blue-800">Key Idea:</strong> ${p.tipEn}
+              <span class="id-text !text-blue-800/80">${p.tipId}</span>
+            </div>
+
+            ${p.extraHtml || ''}
+
+            <!-- Always-Visible Worked Example -->
+            <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/40 overflow-hidden">
+              <div class="bg-emerald-100/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center justify-between">
+                <span>Worked Example</span>
+                <span class="id-text !inline !text-emerald-800 !font-normal">Contoh Soal &amp; Pembahasan</span>
+              </div>
+              <div class="p-4 space-y-3 text-sm">
+                <div class="font-medium text-slate-900 sm:text-base">
+                  ${p.example.stemEn}
+                  <span class="id-text">${p.example.stemId}</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="rounded-lg bg-white p-3 border border-emerald-100">
+                    <div class="text-[11px] font-bold uppercase text-slate-500">1. Rule / Vector</div>
+                    <div class="text-slate-700 mt-0.5">${p.example.ruleEn}<span class="id-text">${p.example.ruleId}</span></div>
+                  </div>
+                  <div class="rounded-lg bg-white p-3 border border-emerald-100">
+                    <div class="text-[11px] font-bold uppercase text-slate-500">2. Substitution</div>
+                    <div class="text-slate-700 mt-0.5">${p.example.subEn}<span class="id-text">${p.example.subId}</span></div>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-white p-3 border border-emerald-100">
+                  <div class="text-[11px] font-bold uppercase text-slate-500">3. Simplify / Expand</div>
+                  <div class="text-slate-800 mt-0.5">${p.example.simpEn}<span class="id-text">${p.example.simpId}</span></div>
+                </div>
+                <div class="rounded-lg bg-white p-3 border border-emerald-100">
+                  <div class="text-[11px] font-bold uppercase text-slate-500">4. Quick Check (1 Point)</div>
+                  <div class="text-slate-700 mt-0.5">${p.example.checkEn}<span class="id-text">${p.example.checkId}</span></div>
+                </div>
+                <div class="rounded-lg bg-emerald-600 px-4 py-2 text-white font-bold flex items-center justify-between gap-2">
+                  <span class="text-xs uppercase tracking-wider text-emerald-100">Final Answer</span>
+                  <span>${p.example.answer}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Practice Questions -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Practice (5 Same-Pattern Questions)
+                <span class="id-text !inline">/ Latihan (5 Soal Pola Sama)</span>
+              </h4>
+              ${p.questions.map(item => `
+                <article class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                  <div class="p-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-white">Q${item.id}</span>
+                      <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                        <input type="checkbox" class="done-check h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" data-qid="${item.id}" />
+                        <span>Mark as Done <span class="id-text !inline !text-[10px]">(Selesai)</span></span>
+                      </label>
+                    </div>
+                    <div class="text-sm sm:text-base text-slate-800">
+                      ${item.stemEn}
+                      <span class="id-text">${item.stemId}</span>
+                    </div>
+                    <div>
+                      <button type="button" class="toggle-sol-btn inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1.5 text-xs font-semibold text-slate-700 transition cursor-pointer" data-target="sol-${item.id}">
+                        <svg class="h-3.5 w-3.5 transition-transform chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                        <span>Show Step-by-Step Solution <span class="id-text !inline">/ Lihat Pembahasan</span></span>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="sol-${item.id}" class="hidden border-t border-slate-100 bg-slate-50 px-4 py-3.5 space-y-2 text-sm">
+                    <div><strong class="text-xs uppercase text-slate-500">1. Rule / Vector:</strong> ${item.ruleEn}<span class="id-text">${item.ruleId}</span></div>
+                    <div><strong class="text-xs uppercase text-slate-500">2. Substitution:</strong> ${item.subEn}<span class="id-text">${item.subId}</span></div>
+                    <div><strong class="text-xs uppercase text-slate-500">3. Simplify / Expand:</strong> ${item.simpEn}<span class="id-text">${item.simpId}</span></div>
+                    <div><strong class="text-xs uppercase text-slate-500">4. Quick Check:</strong> ${item.checkEn}<span class="id-text">${item.checkId}</span></div>
+                    <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 font-bold text-emerald-900">
+                      Final Answer: ${item.answer}
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `).join('');
+
+      // Collapsible Solution Events
+      root.querySelectorAll('.toggle-sol-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.dataset.target);
+          const chev = btn.querySelector('.chevron');
+          const willOpen = panel.classList.contains('hidden');
+          panel.classList.toggle('hidden');
+          chev.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          if (willOpen) renderMath(panel);
+        });
+      });
+
+      // Mark as Done Checkbox Events
+      root.querySelectorAll('.done-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) doneSet.add(cb.dataset.qid);
+          else doneSet.delete(cb.dataset.qid);
+          updateProgress();
+        });
+      });
+
+      renderMath(root);
+    }
+
+    // 6. Toggle Indonesian Translations & Init
+    let idVisible = true;
+    function setIdToggle(show) {
+      idVisible = show;
+      document.body.classList.toggle('hide-id', !show);
+      document.querySelectorAll('.toggle-id-label').forEach(el => {
+        el.textContent = show ? 'ID: ON' : 'ID: OFF';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Indonesian toggle buttons (header & modal)
+      document.querySelectorAll('.toggle-id-btn').forEach(btn => {
+        btn.addEventListener('click', () => setIdToggle(!idVisible));
+      });
+
+      // Class Rules modal
+      const modal = document.getElementById('rules-modal');
+      document.getElementById('close-rules-btn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('open-rules-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+
+      // Interactive Sandbox sliders & reset
+      document.getElementById('slider-a').addEventListener('input', updateSandbox);
+      document.getElementById('slider-b').addEventListener('input', updateSandbox);
+      document.getElementById('reset-sandbox-btn').addEventListener('click', () => {
+        document.getElementById('slider-a').value = 0;
+        document.getElementById('slider-b').value = 0;
+        updateSandbox();
+      });
+
+      // Initial renders
+      updateSandbox();
+      renderPatterns();
+      setTimeout(() => renderMath(document.body), 250);
+      setTimeout(() => renderMath(document.body), 900);
+    });
+  </script>
+</body>
+</html>
