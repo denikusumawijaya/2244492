@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflections of graphs</title>
+<meta name="claude:search" content="An interactive bilingual math lesson on reflecting graphs in the x-axis and the y-axis, with y = -f(x) and y = f(-x). It opens with class rules, explains each idea with a live mirror graph, and ends with 50 practice questions whose step-by-step solutions open on click. English text with a small Indonesian translation under each sentence, on a graph-paper look in blue and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfdfe,#0c1a22);--ink:light-dark(#10242e,#e6f0f4);--mute:light-dark(#5a6f79,#93aab5);--blue:light-dark(#0f7ea3,#4cc0e6);--red:light-dark(#d7392f,#ff7a6e);--band:light-dark(#0f7ea3,#0a4f67);--card:light-dark(#ffffff,#122631);--line:light-dark(#d6e6ec,#24404d);--grid:light-dark(#e4f0f4,#14303d);--soft:light-dark(#e9f5f9,#0f2e3b);--rsoft:light-dark(#fdecea,#3a1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}
+.id{display:block;font-size:13.5px;font-style:italic;color:var(--mute);line-height:1.45;margin-top:2px}
+p{margin:0 0 .9em}.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.m{font-style:italic;white-space:nowrap}.b{color:var(--blue);font-weight:700}.r{color:var(--red);font-weight:700}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:34px 0 40px}
+.hero .id{color:#cbe9f3}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.kicker{font-weight:500;opacity:.9;margin-bottom:10px}
+.stage{background:#fff;border-radius:18px;padding:12px;color:#10242e}
+.stage svg{width:100%;height:auto;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabs button{flex:1 1 140px;min-height:44px;border-radius:12px;border:2px solid #0f7ea3;background:#fff;color:#0f7ea3;font-weight:700;padding:6px 10px}
+.tabs button[aria-pressed=true]{background:#d7392f;border-color:#d7392f;color:#fff}
+.say{font-size:15px;margin-top:10px;min-height:66px}
+.say .id{color:#5a6f79}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="kicker">Topic 2.6 · Transformations of graphs<span class="id">Topik 2.6 · Transformasi grafik</span></div>
+   <h1>Reflections: when a graph looks in the mirror</h1>
+   <span class="id" style="font-size:16px">Refleksi: ketika sebuah grafik bercermin</span>
+   <p style="margin-top:16px">A reflection flips a graph over a line, just like a mirror.<span class="id">Refleksi membalik grafik terhadap sebuah garis, persis seperti cermin.</span></p>
+   <p>Press the buttons and watch the <span style="color:#ffd2cc;font-weight:700">red</span> copy appear.<span class="id">Tekan tombolnya dan perhatikan salinan berwarna merah muncul.</span></p>
+  </div>
+  <div class="stage">
+   <div id="hero"></div>
+   <div class="tabs" role="group" aria-label="Choose a mirror">
+    <button id="t0" aria-pressed="true" data-k="0">No mirror</button>
+    <button id="t1" aria-pressed="false" data-k="1">Mirror: x-axis</button>
+    <button id="t2" aria-pressed="false" data-k="2">Mirror: y-axis</button>
+   </div>
+   <div class="say" id="say"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;max-width:1100px;margin:0 auto}
+nav.sec a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;background:var(--soft)}
+@media(max-width:900px){nav.sec{position:static}}
+</style>
+<nav class="sec" aria-label="Sections"><div class="scroll">
+ <a href="#rules">Class rules</a><a href="#idea">The idea</a><a href="#xaxis">x-axis mirror</a><a href="#yaxis">y-axis mirror</a><a href="#compare">Side by side</a><a href="#example">Worked example</a><a href="#spot">Spot it</a><a href="#practice">50 practice questions</a>
+</div></nav>
+
+<style>
+.rules{padding:34px 0;background:var(--soft)}
+.rlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.rule{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.rule .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+.rule svg{float:right;width:44px;height:44px;color:var(--blue)}
+.rule strong{display:block;font-size:18px}
+@media(max-width:760px){.rlist{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:clamp(28px,4.4vw,40px)}
+h2 + .id{font-size:15px;margin:-4px 0 14px}
+</style>
+<section class="rules" id="rules">
+ <div class="wrap">
+  <h2>Class rules</h2><span class="id">Aturan kelas</span>
+  <div class="rlist">
+   <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg><span class="n">1</span><strong>Take turns to speak.</strong><span class="id">Berbicara secara bergantian.</span></div>
+   <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h5v16h-5"/><path d="M10 12H3m3-3-3 3 3 3"/></svg><span class="n">2</span><strong>Ask permission if you want to leave the class.</strong><span class="id">Meminta izin jika ingin meninggalkan kelas.</span></div>
+   <div class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="m15 11 6-3v8l-6-3"/></svg><span class="n">3</span><strong>Turn on your camera and microphone when needed.</strong><span class="id">Menyalakan kamera dan mikrofon jika diperlukan.</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.lesson{padding:40px 0;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.key{border-left:6px solid var(--red);background:var(--rsoft);border-radius:0 14px 14px 0;padding:14px 16px;margin:16px 0}
+.key b{color:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.eq{font-size:20px;font-style:italic;background:var(--soft);border-radius:12px;padding:10px 14px;margin:8px 0 14px;overflow-x:auto;white-space:nowrap}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lesson" id="idea">
+ <div class="wrap two">
+  <div>
+   <h2>The idea: a mirror line</h2><span class="id">Idenya: garis cermin</span>
+   <p>Stand in front of a mirror and raise your right hand.<span class="id">Berdirilah di depan cermin dan angkat tangan kananmu.</span></p>
+   <p>Your reflection is the same distance from the mirror, but on the other side.<span class="id">Bayanganmu berada pada jarak yang sama dari cermin, tetapi di sisi yang lain.</span></p>
+   <p>A graph works the same way. The mirror is one of the axes.<span class="id">Grafik bekerja dengan cara yang sama. Cerminnya adalah salah satu sumbu.</span></p>
+   <ul class="steps">
+    <li>The <b>x-axis</b> is the flat, left–right line.<span class="id">Sumbu-x adalah garis datar, kiri–kanan.</span></li>
+    <li>The <b>y-axis</b> is the standing, up–down line.<span class="id">Sumbu-y adalah garis tegak, atas–bawah.</span></li>
+    <li>Every point of the graph jumps to the other side of the mirror, at the same distance.<span class="id">Setiap titik pada grafik melompat ke sisi lain cermin, dengan jarak yang sama.</span></li>
+   </ul>
+   <p>Remember: a point is written as <span class="m">(x, y)</span> = (how far left or right, how far up or down).<span class="id">Ingat: sebuah titik ditulis (x, y) = (seberapa jauh ke kiri atau kanan, seberapa jauh ke atas atau bawah).</span></p>
+  </div>
+  <div class="fig" id="figIdea"></div>
+ </div>
+</section>
+
+<section class="lesson" id="xaxis">
+ <div class="wrap two">
+  <div>
+   <h2>Mirror in the x-axis: <span class="r">y = −f(x)</span></h2><span class="id">Cermin pada sumbu-x: y = −f(x)</span>
+   <p>Look at the two functions from the book.<span class="id">Perhatikan dua fungsi dari buku.</span></p>
+   <div class="eq"><span class="b">y = x² − 2x + 1</span> &nbsp;and&nbsp; <span class="r">y = −(x² − 2x + 1)</span></div>
+   <p>For the same x, the red y-value is the negative of the blue y-value.<span class="id">Untuk x yang sama, nilai y merah adalah negatif dari nilai y biru.</span></p>
+   <p>Example: when x = 3, blue gives y = 4 and red gives y = −4.<span class="id">Contoh: ketika x = 3, biru memberi y = 4 dan merah memberi y = −4.</span></p>
+   <p>So the red curve is the same distance from the x-axis, but on the opposite side.<span class="id">Jadi kurva merah berjarak sama dari sumbu-x, tetapi di sisi yang berlawanan.</span></p>
+   <div class="key"><b>Key point 2.9</b><br>The graph of <span class="m">y = −f(x)</span> is a reflection of the graph <span class="m">y = f(x)</span> in the x-axis.<span class="id">Grafik y = −f(x) adalah refleksi dari grafik y = f(x) terhadap sumbu-x.</span></div>
+   <h3>Easy rule for points</h3><span class="id">Aturan mudah untuk titik</span>
+   <div class="eq">(a, b) → (a, <span class="r">−b</span>)</div>
+   <p>Keep x. Change the sign of y.<span class="id">x tetap. Ubah tanda y.</span></p>
+   <h3>Easy rule for equations</h3><span class="id">Aturan mudah untuk persamaan</span>
+   <p>Put a minus in front of the whole function. Every term changes its sign.<span class="id">Beri tanda minus di depan seluruh fungsi. Setiap suku berubah tandanya.</span></p>
+   <div class="eq">−(x² − 2x + 1) = <span class="r">−x² + 2x − 1</span></div>
+  </div>
+  <div class="fig" id="figX"></div>
+ </div>
+</section>
+
+<section class="lesson" id="yaxis">
+ <div class="wrap two">
+  <div>
+   <h2>Mirror in the y-axis: <span class="r">y = f(−x)</span></h2><span class="id">Cermin pada sumbu-y: y = f(−x)</span>
+   <p>Now we replace every x with (−x).<span class="id">Sekarang kita ganti setiap x dengan (−x).</span></p>
+   <div class="eq"><span class="b">y = x² − 2x + 1</span> &nbsp;→&nbsp; <span class="r">y = (−x)² − 2(−x) + 1</span></div>
+   <p>The two curves have the same height when one x is the negative of the other.<span class="id">Kedua kurva memiliki ketinggian yang sama ketika x yang satu adalah negatif dari x yang lain.</span></p>
+   <p>Example: blue at x = 3 has y = 4, and red at x = −3 also has y = 4.<span class="id">Contoh: biru di x = 3 memiliki y = 4, dan merah di x = −3 juga memiliki y = 4.</span></p>
+   <p>So the red curve is the same distance from the y-axis, but on the opposite side.<span class="id">Jadi kurva merah berjarak sama dari sumbu-y, tetapi di sisi yang berlawanan.</span></p>
+   <div class="key"><b>Key point 2.10</b><br>The graph of <span class="m">y = f(−x)</span> is a reflection of the graph <span class="m">y = f(x)</span> in the y-axis.<span class="id">Grafik y = f(−x) adalah refleksi dari grafik y = f(x) terhadap sumbu-y.</span></div>
+   <h3>Easy rule for points</h3><span class="id">Aturan mudah untuk titik</span>
+   <div class="eq">(a, b) → (<span class="r">−a</span>, b)</div>
+   <p>Keep y. Change the sign of x.<span class="id">y tetap. Ubah tanda x.</span></p>
+   <h3>Easy rule for equations</h3><span class="id">Aturan mudah untuk persamaan</span>
+   <p>Write (−x) everywhere you see x, then tidy up.<span class="id">Tulis (−x) di setiap tempat ada x, lalu rapikan.</span></p>
+   <div class="eq">(−x)² − 2(−x) + 1 = <span class="r">x² + 2x + 1</span></div>
+   <p>Helpful sign facts:<span class="id">Fakta tanda yang membantu:</span></p>
+   <ul class="steps">
+    <li>(−x)² = x² and (−x)⁴ = x⁴. Even powers stay the same.<span class="id">(−x)² = x² dan (−x)⁴ = x⁴. Pangkat genap tetap sama.</span></li>
+    <li>(−x)¹ = −x and (−x)³ = −x³. Odd powers change sign.<span class="id">(−x)¹ = −x dan (−x)³ = −x³. Pangkat ganjil berubah tanda.</span></li>
+    <li>A number on its own (like +1) never changes.<span class="id">Angka yang berdiri sendiri (seperti +1) tidak pernah berubah.</span></li>
+   </ul>
+  </div>
+  <div class="fig" id="figY"></div>
+ </div>
+</section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:10px}
+.cmp > div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cmp h3{color:var(--red)}
+.cmp dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.cmp dt{font-weight:700}.cmp dd{margin:0}
+@media(max-width:700px){.cmp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lesson" id="compare">
+ <div class="wrap">
+  <h2>Side by side</h2><span class="id">Berdampingan</span>
+  <div class="cmp">
+   <div><h3>Mirror: x-axis</h3><span class="id">Cermin: sumbu-x</span>
+    <dl><dt>Equation</dt><dd><span class="m">y = −f(x)</span><span class="id">Persamaan</span></dd>
+    <dt>Point</dt><dd>(a, b) → (a, −b)<span class="id">Titik</span></dd>
+    <dt>What flips</dt><dd>up ↔ down<span class="id">Yang terbalik: atas ↔ bawah</span></dd>
+    <dt>Stays fixed</dt><dd>points on the x-axis<span class="id">Yang tetap: titik-titik pada sumbu-x</span></dd>
+    <dt>Turning point</dt><dd>minimum ↔ maximum<span class="id">Titik balik: minimum ↔ maksimum</span></dd></dl></div>
+   <div><h3>Mirror: y-axis</h3><span class="id">Cermin: sumbu-y</span>
+    <dl><dt>Equation</dt><dd><span class="m">y = f(−x)</span><span class="id">Persamaan</span></dd>
+    <dt>Point</dt><dd>(a, b) → (−a, b)<span class="id">Titik</span></dd>
+    <dt>What flips</dt><dd>left ↔ right<span class="id">Yang terbalik: kiri ↔ kanan</span></dd>
+    <dt>Stays fixed</dt><dd>points on the y-axis<span class="id">Yang tetap: titik-titik pada sumbu-y</span></dd>
+    <dt>Turning point</dt><dd>minimum stays minimum<span class="id">Titik balik: minimum tetap minimum</span></dd></dl></div>
+  </div>
+ </div>
+</section>
+
+<section class="lesson" id="example">
+ <div class="wrap two">
+  <div>
+   <h2>Worked example 2.13</h2><span class="id">Contoh soal 2.13</span>
+   <p>The quadratic graph <span class="m">y = f(x)</span> has a minimum at the point (5, −7).<span class="id">Grafik kuadrat y = f(x) memiliki titik minimum di (5, −7).</span></p>
+   <p>Find the vertex of each graph and say if it is a maximum or a minimum.<span class="id">Tentukan titik puncak setiap grafik dan sebutkan apakah itu maksimum atau minimum.</span></p>
+   <h3>a&nbsp; y = −f(x)</h3>
+   <ul class="steps">
+    <li>This is a mirror in the x-axis.<span class="id">Ini adalah cermin pada sumbu-x.</span></li>
+    <li>Keep x = 5, change the sign of y: −7 becomes 7.<span class="id">x = 5 tetap, ubah tanda y: −7 menjadi 7.</span></li>
+    <li>The “valley” turns upside down into a “hill”.<span class="id">“Lembah” terbalik menjadi “bukit”.</span></li>
+   </ul>
+   <p><b>Answer: (5, 7), a maximum point.</b><span class="id">Jawaban: (5, 7), titik maksimum.</span></p>
+   <h3>b&nbsp; y = f(−x)</h3>
+   <ul class="steps">
+    <li>This is a mirror in the y-axis.<span class="id">Ini adalah cermin pada sumbu-y.</span></li>
+    <li>Change the sign of x: 5 becomes −5. Keep y = −7.<span class="id">Ubah tanda x: 5 menjadi −5. y = −7 tetap.</span></li>
+    <li>The valley moves to the left side but is still a valley.<span class="id">Lembahnya pindah ke sisi kiri tetapi tetap lembah.</span></li>
+   </ul>
+   <p><b>Answer: (−5, −7), a minimum point.</b><span class="id">Jawaban: (−5, −7), titik minimum.</span></p>
+  </div>
+  <div class="fig" id="figEx"></div>
+ </div>
+</section>
+
+<section class="lesson" id="spot">
+ <div class="wrap">
+  <h2>How to spot which mirror was used</h2><span class="id">Cara mengenali cermin mana yang dipakai</span>
+  <p>Compare the old equation with the new one, term by term.<span class="id">Bandingkan persamaan lama dengan yang baru, suku demi suku.</span></p>
+  <div class="cmp">
+   <div><h3>Every sign changed</h3><span class="id">Semua tanda berubah</span>
+    <div class="eq">x² + 7x − 3 → −x² − 7x + 3</div>
+    <p>All terms flipped, including the number on its own. That is the <b>x-axis</b>.<span class="id">Semua suku berubah tanda, termasuk angka yang berdiri sendiri. Itu adalah sumbu-x.</span></p></div>
+   <div><h3>Only odd powers of x changed</h3><span class="id">Hanya pangkat ganjil dari x yang berubah</span>
+    <div class="eq">x² − 3x + 4 → x² + 3x + 4</div>
+    <p>x² and 4 stayed the same, only the x-term flipped. That is the <b>y-axis</b>.<span class="id">x² dan 4 tetap sama, hanya suku x yang berubah tanda. Itu adalah sumbu-y.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.practice{padding:40px 0 60px}
+.prog{display:flex;align-items:center;gap:12px;margin:6px 0 20px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:14px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.set{margin:30px 0 8px;padding-top:6px;border-top:3px solid var(--blue)}
+.set h3{font-size:22px;color:var(--blue);margin-top:12px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column}
+.q .no{font-weight:800;color:var(--red);font-size:14px}
+.q .txt{margin:4px 0 10px}
+.q details{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px}
+.q summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:32px;list-style:none;display:flex;align-items:center;gap:8px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:"+";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);font-weight:800}
+.q details[open] summary::before{content:"−"}
+.q details p{margin:8px 0 0}
+.ans{margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700}
+.mini{max-width:280px;margin:8px auto 0}.mini svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="practice" id="practice">
+ <div class="wrap">
+  <h2>Practice: 50 questions</h2><span class="id">Latihan: 50 soal</span>
+  <p>Try each question first. Then open the solution to check.<span class="id">Coba kerjakan setiap soal dulu. Lalu buka pembahasannya untuk mengecek.</span></p>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><span id="cnt">0 / 50 solutions opened</span></div>
+  <div id="sets"></div>
+ </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';let cid=0;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function plot(o){
+ const W=o.w||300,H=o.h||300,[x0,x1]=o.xr||[-5,5],[y0,y1]=o.yr||[-5,5];
+ const sx=x=>(x-x0)/(x1-x0)*W,sy=y=>H-(y-y0)/(y1-y0)*H,id='c'+(++cid);
+ let g='';
+ for(let x=Math.ceil(x0);x<=x1;x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}" stroke="var(--grid,#e4f0f4)" stroke-width="1"/>`;
+ for(let y=Math.ceil(y0);y<=y1;y++)g+=`<line x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}" stroke="var(--grid,#e4f0f4)" stroke-width="1"/>`;
+ g+=`<line x1="0" y1="${sy(0)}" x2="${W}" y2="${sy(0)}" stroke="${o.hx?'#d7392f':'#6b7f88'}" stroke-width="${o.hx?3:1.5}"/>`;
+ g+=`<line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${H}" stroke="${o.hy?'#d7392f':'#6b7f88'}" stroke-width="${o.hy?3:1.5}"/>`;
+ g+=`<text x="${W-6}" y="${sy(0)-6}" text-anchor="end" font-size="13" fill="#6b7f88" font-style="italic">x</text><text x="${sx(0)+6}" y="14" font-size="13" fill="#6b7f88" font-style="italic">y</text>`;
+ const tk=o.ticks||2;
+ for(let x=Math.ceil(x0);x<=x1;x++)if(x&&x%tk==0)g+=`<text x="${sx(x)}" y="${sy(0)+15}" text-anchor="middle" font-size="11" fill="#6b7f88">${x<0?'−'+(-x):x}</text>`;
+ for(let y=Math.ceil(y0);y<=y1;y++)if(y&&y%tk==0)g+=`<text x="${sx(0)-5}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="#6b7f88">${y<0?'−'+(-y):y}</text>`;
+ let c=`<clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">`;
+ (o.curves||[]).forEach(k=>{
+  let pts=k.pts;
+  if(k.f){pts=[];const a=k.from??x0,b=k.to??x1;for(let i=0;i<=240;i++){const x=a+(b-a)*i/240;pts.push([x,Math.max(y0-3,Math.min(y1+3,k.f(x)))])}}
+  c+=`<polyline fill="none" stroke="${k.c}" stroke-width="${k.sw||3}" ${k.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join(' ')}"/>`;
+ });
+ (o.links||[]).forEach(l=>c+=`<line x1="${sx(l[0])}" y1="${sy(l[1])}" x2="${sx(l[2])}" y2="${sy(l[3])}" stroke="#8a9aa2" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+ (o.pts||[]).forEach(p=>{c+=`<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="5.5" fill="${p.c}" stroke="#fff" stroke-width="2"/>`;if(p.t)c+=`<text x="${sx(p.x)+(p.dx??8)}" y="${sy(p.y)+(p.dy??-8)}" font-size="13" font-weight="700" fill="${p.c}" text-anchor="${p.a||'start'}" paint-order="stroke" stroke="#fff" stroke-width="4">${p.t}</text>`});
+ (o.labels||[]).forEach(l=>c+=`<text x="${sx(l.x)}" y="${sy(l.y)}" font-size="13" font-weight="700" fill="${l.c}" text-anchor="${l.a||'start'}" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4">${l.t}</text>`);
+ c+='</g>';
+ return `<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}" role="img" aria-label="${o.aria||'graph'}" style="background:#fff;border-radius:10px">${g}${c}</svg>`;
+}
+const B='#0f7ea3',R='#d7392f';
+const f=x=>x*x-2*x+1;
+
+/* hero */
+const say=[
+ ['The blue curve is y = x² − 2x + 1. Point A is (3, 4). Choose a mirror.','Kurva biru adalah y = x² − 2x + 1. Titik A adalah (3, 4). Pilih sebuah cermin.'],
+ ['Mirror in the x-axis: A(3, 4) jumps down to A′(3, −4). x stays, y changes sign.','Cermin pada sumbu-x: A(3, 4) melompat ke bawah menjadi A′(3, −4). x tetap, y berubah tanda.'],
+ ['Mirror in the y-axis: A(3, 4) jumps left to A′(−3, 4). y stays, x changes sign.','Cermin pada sumbu-y: A(3, 4) melompat ke kiri menjadi A′(−3, 4). y tetap, x berubah tanda.']];
+function hero(k){
+ const o={xr:[-6,6],yr:[-6,6],w:360,h:360,curves:[{f,c:B}],pts:[{x:3,y:4,c:B,t:'A(3, 4)'}],labels:[{x:2.6,y:5.6,t:'y = x² − 2x + 1',c:B,a:'end'}],aria:'Graph of a parabola and its mirror image'};
+ if(k==1){o.hx=1;o.curves.push({f:x=>-f(x),c:R});o.pts.push({x:3,y:-4,c:R,t:'A′(3, −4)'});o.links=[[3,4,3,-4]];o.labels.push({x:2.6,y:-5.6,t:'y = −f(x)',c:R,a:'end'})}
+ if(k==2){o.hy=1;o.curves.push({f:x=>f(-x),c:R});o.pts.push({x:-3,y:4,c:R,t:'A′(−3, 4)',a:'end',dx:-8});o.links=[[3,4,-3,4]];o.labels.push({x:-2.6,y:5.6,t:'y = f(−x)',c:R,a:'start'})}
+ document.getElementById('hero').innerHTML=plot(o);
+ document.getElementById('say').innerHTML=say[k][0]+'<span class="id">'+say[k][1]+'</span>';
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>hero(+b.dataset.k)));
+hero(0);
+
+document.getElementById('figIdea').innerHTML=plot({xr:[-5,5],yr:[-5,5],pts:[{x:2,y:3,c:B,t:'P(2, 3)'},{x:2,y:-3,c:R,t:'(2, −3)'},{x:-2,y:3,c:R,t:'(−2, 3)',a:'end',dx:-8}],links:[[2,3,2,-3],[2,3,-2,3]],labels:[{x:2.3,y:-0.5,t:'x-axis mirror',c:R},{x:-4.8,y:1.6,t:'y-axis mirror',c:R}],aria:'Point P and its two reflections'});
+document.getElementById('figX').innerHTML=plot({xr:[-3,5],yr:[-7,7],ticks:2,hx:1,curves:[{f,c:B},{f:x=>-f(x),c:R}],pts:[{x:3,y:4,c:B,t:'(3, 4)'},{x:3,y:-4,c:R,t:'(3, −4)'}],links:[[3,4,3,-4]],labels:[{x:3.3,y:6.2,t:'y = x² − 2x + 1',c:B,a:'end'},{x:3.3,y:-6.4,t:'y = −(x² − 2x + 1)',c:R,a:'end'}],aria:'Reflection in the x-axis'});
+document.getElementById('figY').innerHTML=plot({xr:[-5,5],yr:[-2,8],ticks:2,hy:1,curves:[{f,c:B},{f:x=>f(-x),c:R}],pts:[{x:3,y:4,c:B,t:'(3, 4)'},{x:-3,y:4,c:R,t:'(−3, 4)',a:'end',dx:-8}],links:[[3,4,-3,4]],labels:[{x:4.8,y:7.2,t:'y = x² − 2x + 1',c:B,a:'end'},{x:-4.8,y:7.2,t:'y = x² + 2x + 1',c:R}],aria:'Reflection in the y-axis'});
+document.getElementById('figEx').innerHTML=plot({xr:[-9,9],yr:[-9,9],ticks:3,curves:[{f:x=>.5*(x-5)**2-7,c:B},{f:x=>-(.5*(x-5)**2-7),c:R},{f:x=>.5*(x+5)**2-7,c:R,dash:1}],pts:[{x:5,y:-7,c:B,t:'(5, −7)',dy:16},{x:5,y:7,c:R,t:'(5, 7) max',dy:-10},{x:-5,y:-7,c:R,t:'(−5, −7) min',dy:16,a:'end',dx:-8}],aria:'Worked example turning points'});
+
+/* questions */
+const S=(en,id)=>[en,id];
+const sets=[
+{t:S('Set A · Reflecting points','Set A · Merefleksikan titik'),qs:[
+ {q:S('Reflect the point (3, 5) in the x-axis.','Refleksikan titik (3, 5) terhadap sumbu-x.'),s:[S('x-axis mirror: keep x, change the sign of y.','Cermin sumbu-x: x tetap, ubah tanda y.'),S('5 becomes −5.','5 menjadi −5.')],a:'(3, −5)'},
+ {q:S('Reflect the point (3, 5) in the y-axis.','Refleksikan titik (3, 5) terhadap sumbu-y.'),s:[S('y-axis mirror: keep y, change the sign of x.','Cermin sumbu-y: y tetap, ubah tanda x.'),S('3 becomes −3.','3 menjadi −3.')],a:'(−3, 5)'},
+ {q:S('Reflect the point (−4, 2) in the x-axis.','Refleksikan titik (−4, 2) terhadap sumbu-x.'),s:[S('Keep x = −4.','x = −4 tetap.'),S('Change the sign of y: 2 becomes −2.','Ubah tanda y: 2 menjadi −2.')],a:'(−4, −2)'},
+ {q:S('Reflect the point (−4, 2) in the y-axis.','Refleksikan titik (−4, 2) terhadap sumbu-y.'),s:[S('Change the sign of x: −4 becomes 4.','Ubah tanda x: −4 menjadi 4.'),S('Two minus signs make a plus: −(−4) = 4.','Dua tanda minus menjadi plus: −(−4) = 4.')],a:'(4, 2)'},
+ {q:S('Reflect the point (6, −1) in the x-axis.','Refleksikan titik (6, −1) terhadap sumbu-x.'),s:[S('Keep x = 6.','x = 6 tetap.'),S('−1 becomes 1, so the point moves up above the x-axis.','−1 menjadi 1, jadi titiknya pindah ke atas sumbu-x.')],a:'(6, 1)'},
+ {q:S('Reflect the point (−2, −7) in the y-axis.','Refleksikan titik (−2, −7) terhadap sumbu-y.'),s:[S('Keep y = −7.','y = −7 tetap.'),S('−2 becomes 2.','−2 menjadi 2.')],a:'(2, −7)'},
+ {q:S('Reflect the point (0, 4) in the x-axis.','Refleksikan titik (0, 4) terhadap sumbu-x.'),s:[S('Keep x = 0, change 4 to −4.','x = 0 tetap, ubah 4 menjadi −4.')],a:'(0, −4)'},
+ {q:S('Reflect the point (0, 4) in the y-axis.','Refleksikan titik (0, 4) terhadap sumbu-y.'),s:[S('Change the sign of x: −0 is still 0.','Ubah tanda x: −0 tetap 0.'),S('The point sits on the mirror itself, so it does not move.','Titik ini berada tepat di cermin, jadi tidak berpindah.')],a:'(0, 4), the same point'},
+ {q:S('Reflect the point (5, 0) in the x-axis.','Refleksikan titik (5, 0) terhadap sumbu-x.'),s:[S('Change the sign of y: −0 is still 0.','Ubah tanda y: −0 tetap 0.'),S('A point on the x-axis stays where it is.','Titik pada sumbu-x tetap di tempatnya.')],a:'(5, 0), the same point'},
+ {q:S('The point (2, 9) is on y = f(x). Which point must be on y = f(−x)?','Titik (2, 9) ada pada y = f(x). Titik mana yang pasti ada pada y = f(−x)?'),s:[S('y = f(−x) is the mirror in the y-axis.','y = f(−x) adalah cermin pada sumbu-y.'),S('Keep y = 9, change 2 to −2.','y = 9 tetap, ubah 2 menjadi −2.')],a:'(−2, 9)'}
+]},
+{t:S('Set B · Finding the new equation','Set B · Menentukan persamaan baru'),qs:[
+ {q:S('Find the equation of y = x² after reflection in the x-axis.','Tentukan persamaan y = x² setelah refleksi terhadap sumbu-x.'),s:[S('x-axis: put a minus in front of everything.','Sumbu-x: beri minus di depan semuanya.'),S('y = −(x²).','y = −(x²).')],a:'y = −x²'},
+ {q:S('Find the equation of y = x + 3 after reflection in the x-axis.','Tentukan persamaan y = x + 3 setelah refleksi terhadap sumbu-x.'),s:[S('y = −(x + 3).','y = −(x + 3).'),S('The minus goes to both terms.','Minusnya masuk ke kedua suku.')],a:'y = −x − 3'},
+ {q:S('Find the equation of y = x + 3 after reflection in the y-axis.','Tentukan persamaan y = x + 3 setelah refleksi terhadap sumbu-y.'),s:[S('y-axis: replace x with (−x).','Sumbu-y: ganti x dengan (−x).'),S('y = (−x) + 3. The number 3 does not change.','y = (−x) + 3. Angka 3 tidak berubah.')],a:'y = −x + 3'},
+ {q:S('Find the equation of y = 4x − 1 after reflection in the y-axis.','Tentukan persamaan y = 4x − 1 setelah refleksi terhadap sumbu-y.'),s:[S('Replace x with (−x): y = 4(−x) − 1.','Ganti x dengan (−x): y = 4(−x) − 1.'),S('4 × (−x) = −4x.','4 × (−x) = −4x.')],a:'y = −4x − 1'},
+ {q:S('Find the equation of y = 5x² after reflection in the x-axis.','Tentukan persamaan y = 5x² setelah refleksi terhadap sumbu-x.'),s:[S('Put a minus in front: y = −(5x²).','Beri minus di depan: y = −(5x²).')],a:'y = −5x²'},
+ {q:S('Find the equation of y = 2x⁴ after reflection in the y-axis.','Tentukan persamaan y = 2x⁴ setelah refleksi terhadap sumbu-y.'),s:[S('Replace x with (−x): y = 2(−x)⁴.','Ganti x dengan (−x): y = 2(−x)⁴.'),S('(−x)⁴ = (−x)(−x)(−x)(−x) = x⁴, because 4 is even.','(−x)⁴ = (−x)(−x)(−x)(−x) = x⁴, karena 4 genap.'),S('The graph is its own mirror image.','Grafiknya sama dengan bayangan cerminnya sendiri.')],a:'y = 2x⁴ (no change)'},
+ {q:S('Find the equation of y = 2x² − 3x + 1 after reflection in the y-axis.','Tentukan persamaan y = 2x² − 3x + 1 setelah refleksi terhadap sumbu-y.'),s:[S('Replace x with (−x): y = 2(−x)² − 3(−x) + 1.','Ganti x dengan (−x): y = 2(−x)² − 3(−x) + 1.'),S('2(−x)² = 2x², and −3(−x) = +3x.','2(−x)² = 2x², dan −3(−x) = +3x.')],a:'y = 2x² + 3x + 1'},
+ {q:S('Find the equation of y = 5 + 2x − 3x² after reflection in the x-axis.','Tentukan persamaan y = 5 + 2x − 3x² setelah refleksi terhadap sumbu-x.'),s:[S('y = −(5 + 2x − 3x²).','y = −(5 + 2x − 3x²).'),S('Every sign flips: +5 → −5, +2x → −2x, −3x² → +3x².','Setiap tanda berbalik: +5 → −5, +2x → −2x, −3x² → +3x².')],a:'y = −5 − 2x + 3x²'},
+ {q:S('Find the equation of y = x³ after reflection in the y-axis.','Tentukan persamaan y = x³ setelah refleksi terhadap sumbu-y.'),s:[S('y = (−x)³.','y = (−x)³.'),S('(−x)(−x)(−x) = −x³, because 3 is odd.','(−x)(−x)(−x) = −x³, karena 3 ganjil.')],a:'y = −x³'},
+ {q:S('Find the equation of y = x² + 6x + 8 after reflection in the x-axis.','Tentukan persamaan y = x² + 6x + 8 setelah refleksi terhadap sumbu-x.'),s:[S('y = −(x² + 6x + 8).','y = −(x² + 6x + 8).'),S('Flip every sign.','Balik setiap tanda.')],a:'y = −x² − 6x − 8'},
+ {q:S('Find the equation of y = x³ − 4x after reflection in the y-axis.','Tentukan persamaan y = x³ − 4x setelah refleksi terhadap sumbu-y.'),s:[S('y = (−x)³ − 4(−x).','y = (−x)³ − 4(−x).'),S('(−x)³ = −x³ and −4(−x) = +4x.','(−x)³ = −x³ dan −4(−x) = +4x.')],a:'y = −x³ + 4x'},
+ {q:S('Find the equation of y = (x − 2)² after reflection in the y-axis.','Tentukan persamaan y = (x − 2)² setelah refleksi terhadap sumbu-y.'),s:[S('y = (−x − 2)².','y = (−x − 2)².'),S('−x − 2 = −(x + 2), and squaring removes the minus.','−x − 2 = −(x + 2), dan pengkuadratan menghilangkan minusnya.'),S('Check: the vertex moves from x = 2 to x = −2.','Cek: titik puncak pindah dari x = 2 ke x = −2.')],a:'y = (x + 2)²'}
+]},
+{t:S('Set C · Describe the transformation','Set C · Jelaskan transformasinya'),qs:[
+ {q:S('Describe the transformation that maps y = x² + 7x − 3 onto y = −x² − 7x + 3.','Jelaskan transformasi yang memetakan y = x² + 7x − 3 ke y = −x² − 7x + 3.'),s:[S('Compare the signs: x² → −x², +7x → −7x, −3 → +3.','Bandingkan tandanya: x² → −x², +7x → −7x, −3 → +3.'),S('Every sign changed, so the new one is −f(x).','Semua tanda berubah, jadi yang baru adalah −f(x).')],a:'Reflection in the x-axis'},
+ {q:S('Describe the transformation that maps y = x² − 3x + 4 onto y = x² + 3x + 4.','Jelaskan transformasi yang memetakan y = x² − 3x + 4 ke y = x² + 3x + 4.'),s:[S('x² stayed, 4 stayed, only −3x became +3x.','x² tetap, 4 tetap, hanya −3x menjadi +3x.'),S('Only the odd power of x changed, so the new one is f(−x).','Hanya pangkat ganjil x yang berubah, jadi yang baru adalah f(−x).')],a:'Reflection in the y-axis'},
+ {q:S('Describe the transformation that maps y = 2x − 5x² onto y = 5x² − 2x.','Jelaskan transformasi yang memetakan y = 2x − 5x² ke y = 5x² − 2x.'),s:[S('2x → −2x and −5x² → +5x².','2x → −2x dan −5x² → +5x².'),S('Both terms flipped, so it is −f(x).','Kedua suku berubah tanda, jadi ini −f(x).')],a:'Reflection in the x-axis'},
+ {q:S('Describe the transformation that maps y = x³ + 2x² − 3x + 1 onto y = −x³ − 2x² + 3x − 1.','Jelaskan transformasi yang memetakan y = x³ + 2x² − 3x + 1 ke y = −x³ − 2x² + 3x − 1.'),s:[S('Check each term: all four signs changed, even +1 → −1.','Cek setiap suku: keempat tanda berubah, bahkan +1 → −1.'),S('The number on its own changed, so it cannot be the y-axis mirror.','Angka yang berdiri sendiri berubah, jadi tidak mungkin cermin sumbu-y.')],a:'Reflection in the x-axis'},
+ {q:S('Describe the transformation that maps y = 3x + 2 onto y = −3x + 2.','Jelaskan transformasi yang memetakan y = 3x + 2 ke y = −3x + 2.'),s:[S('+2 stayed the same; only 3x changed to −3x.','+2 tetap sama; hanya 3x berubah menjadi −3x.'),S('That matches f(−x) = 3(−x) + 2.','Itu cocok dengan f(−x) = 3(−x) + 2.')],a:'Reflection in the y-axis'},
+ {q:S('Describe the transformation that maps y = x² − 4 onto y = 4 − x².','Jelaskan transformasi yang memetakan y = x² − 4 ke y = 4 − x².'),s:[S('Rewrite: 4 − x² = −x² + 4 = −(x² − 4).','Tulis ulang: 4 − x² = −x² + 4 = −(x² − 4).'),S('It is −f(x).','Ini adalah −f(x).')],a:'Reflection in the x-axis'},
+ {q:S('Describe the transformation that maps y = √x onto y = √(−x).','Jelaskan transformasi yang memetakan y = √x ke y = √(−x).'),s:[S('x was replaced by (−x).','x diganti dengan (−x).'),S('That is f(−x).','Itu adalah f(−x).')],a:'Reflection in the y-axis'},
+ {q:S('Describe the transformation that maps y = x⁴ − x² onto y = −x⁴ + x².','Jelaskan transformasi yang memetakan y = x⁴ − x² ke y = −x⁴ + x².'),s:[S('Both terms flipped sign.','Kedua suku berubah tanda.'),S('Note: f(−x) would give x⁴ − x² again (even powers), so it is not the y-axis.','Catatan: f(−x) akan menghasilkan x⁴ − x² lagi (pangkat genap), jadi bukan sumbu-y.')],a:'Reflection in the x-axis'}
+]},
+{t:S('Set D · Turning points','Set D · Titik balik'),qs:[
+ {q:S('y = f(x) has a minimum at (5, −7). Find the turning point of y = −f(x) and say what type it is.','y = f(x) memiliki minimum di (5, −7). Tentukan titik balik y = −f(x) dan sebutkan jenisnya.'),s:[S('x-axis mirror: (5, −7) → (5, 7).','Cermin sumbu-x: (5, −7) → (5, 7).'),S('Upside down, a valley becomes a hill.','Dibalik, lembah menjadi bukit.')],a:'(5, 7), maximum'},
+ {q:S('y = f(x) has a minimum at (5, −7). Find the turning point of y = f(−x) and say what type it is.','y = f(x) memiliki minimum di (5, −7). Tentukan titik balik y = f(−x) dan sebutkan jenisnya.'),s:[S('y-axis mirror: (5, −7) → (−5, −7).','Cermin sumbu-y: (5, −7) → (−5, −7).'),S('Left–right flip does not turn it upside down.','Pembalikan kiri–kanan tidak membuatnya terbalik atas–bawah.')],a:'(−5, −7), minimum'},
+ {q:S('y = f(x) has a maximum at (2, 6). Find the turning point of y = −f(x).','y = f(x) memiliki maksimum di (2, 6). Tentukan titik balik y = −f(x).'),s:[S('(2, 6) → (2, −6).','(2, 6) → (2, −6).'),S('A hill turned upside down is a valley.','Bukit yang dibalik menjadi lembah.')],a:'(2, −6), minimum'},
+ {q:S('y = f(x) has a maximum at (2, 6). Find the turning point of y = f(−x).','y = f(x) memiliki maksimum di (2, 6). Tentukan titik balik y = f(−x).'),s:[S('(2, 6) → (−2, 6).','(2, 6) → (−2, 6).'),S('It is still a hill.','Tetap bukit.')],a:'(−2, 6), maximum'},
+ {q:S('y = f(x) has a minimum at (−3, 4). Find the turning point of y = f(−x).','y = f(x) memiliki minimum di (−3, 4). Tentukan titik balik y = f(−x).'),s:[S('Change the sign of x: −3 → 3.','Ubah tanda x: −3 → 3.')],a:'(3, 4), minimum'},
+ {q:S('y = f(x) has a minimum at (−3, 4). Find the turning point of y = −f(x).','y = f(x) memiliki minimum di (−3, 4). Tentukan titik balik y = −f(x).'),s:[S('Change the sign of y: 4 → −4.','Ubah tanda y: 4 → −4.'),S('Minimum becomes maximum.','Minimum menjadi maksimum.')],a:'(−3, −4), maximum'},
+ {q:S('f(x) = (x − 1)² + 3 has its vertex at (1, 3). Find the vertex of y = −f(x).','f(x) = (x − 1)² + 3 memiliki titik puncak di (1, 3). Tentukan titik puncak y = −f(x).'),s:[S('(1, 3) is a minimum, because (x − 1)² is never negative.','(1, 3) adalah minimum, karena (x − 1)² tidak pernah negatif.'),S('Mirror in the x-axis: (1, 3) → (1, −3).','Cermin sumbu-x: (1, 3) → (1, −3).')],a:'(1, −3), maximum'},
+ {q:S('f(x) = (x + 4)² − 2 has a minimum at (−4, −2). Find the turning point of y = f(−x).','f(x) = (x + 4)² − 2 memiliki minimum di (−4, −2). Tentukan titik balik y = f(−x).'),s:[S('Mirror in the y-axis: (−4, −2) → (4, −2).','Cermin sumbu-y: (−4, −2) → (4, −2).'),S('Check: f(−x) = (−x + 4)² − 2 = (x − 4)² − 2, vertex at x = 4. ✓','Cek: f(−x) = (−x + 4)² − 2 = (x − 4)² − 2, puncak di x = 4. ✓')],a:'(4, −2), minimum'}
+]},
+{t:S('Set E · Sketching','Set E · Membuat sketsa'),qs:[
+ {q:S('The graph of y = g(x) has corners at (−2, −2), (−1, 3), (1, 1) and then goes flat to (4, 1). Sketch y = −g(x).','Grafik y = g(x) memiliki titik sudut di (−2, −2), (−1, 3), (1, 1) lalu mendatar sampai (4, 1). Sketsalah y = −g(x).'),s:[S('Corners are read from the grid in the book.','Titik sudut dibaca dari kisi di buku.'),S('x-axis mirror: change the sign of every y.','Cermin sumbu-x: ubah tanda setiap y.'),S('New corners: (−2, 2), (−1, −3), (1, −1), (4, −1). Join them with straight lines.','Titik sudut baru: (−2, 2), (−1, −3), (1, −1), (4, −1). Hubungkan dengan garis lurus.')],a:'Red graph below',g:{xr:[-5,5],yr:[-5,5],hx:1,curves:[{pts:[[-2,-2],[-1,3],[1,1],[4,1]],c:B},{pts:[[-2,2],[-1,-3],[1,-1],[4,-1]],c:R}],labels:[{x:4.6,y:1.4,t:'g(x)',c:B,a:'end'},{x:4.6,y:-1.8,t:'−g(x)',c:R,a:'end'}]}},
+ {q:S('Using the same y = g(x), sketch y = g(−x).','Dengan y = g(x) yang sama, sketsalah y = g(−x).'),s:[S('y-axis mirror: change the sign of every x.','Cermin sumbu-y: ubah tanda setiap x.'),S('New corners: (2, −2), (1, 3), (−1, 1), (−4, 1).','Titik sudut baru: (2, −2), (1, 3), (−1, 1), (−4, 1).'),S('The flat part now goes to the left.','Bagian datar sekarang mengarah ke kiri.')],a:'Red graph below',g:{xr:[-5,5],yr:[-5,5],hy:1,curves:[{pts:[[-2,-2],[-1,3],[1,1],[4,1]],c:B},{pts:[[2,-2],[1,3],[-1,1],[-4,1]],c:R}],labels:[{x:4.6,y:1.4,t:'g(x)',c:B,a:'end'},{x:-4.6,y:1.4,t:'g(−x)',c:R}]}},
+ {q:S('Sketch y = 2x + 1 and its reflection in the x-axis.','Sketsalah y = 2x + 1 dan refleksinya terhadap sumbu-x.'),s:[S('The new equation is y = −2x − 1.','Persamaan barunya y = −2x − 1.'),S('Blue passes (0, 1) and (1, 3). Red passes (0, −1) and (1, −3).','Biru melalui (0, 1) dan (1, 3). Merah melalui (0, −1) dan (1, −3).'),S('Both lines cross the x-axis at the same point, x = −½.','Kedua garis memotong sumbu-x di titik yang sama, x = −½.')],a:'y = −2x − 1',g:{xr:[-4,4],yr:[-5,5],hx:1,curves:[{f:x=>2*x+1,c:B},{f:x=>-2*x-1,c:R}],pts:[{x:-.5,y:0,c:'#10242e',t:'(−½, 0)',dy:-10,a:'end',dx:-6}],labels:[{x:1.7,y:4.4,t:'y = 2x + 1',c:B,a:'end'},{x:1.7,y:-4.6,t:'y = −2x − 1',c:R,a:'end'}]}},
+ {q:S('Sketch y = x² − 4x and its reflection in the y-axis.','Sketsalah y = x² − 4x dan refleksinya terhadap sumbu-y.'),s:[S('Blue: x(x − 4) = 0 gives roots 0 and 4, vertex (2, −4).','Biru: x(x − 4) = 0 memberi akar 0 dan 4, puncak (2, −4).'),S('Red: y = (−x)² − 4(−x) = x² + 4x.','Merah: y = (−x)² − 4(−x) = x² + 4x.'),S('Red roots 0 and −4, vertex (−2, −4).','Akar merah 0 dan −4, puncak (−2, −4).')],a:'y = x² + 4x',g:{xr:[-6,6],yr:[-6,6],hy:1,curves:[{f:x=>x*x-4*x,c:B},{f:x=>x*x+4*x,c:R}],pts:[{x:2,y:-4,c:B,t:'(2, −4)',dy:18},{x:-2,y:-4,c:R,t:'(−2, −4)',dy:18,a:'end',dx:-6}]}}
+]},
+{t:S('Set F · Mixed practice','Set F · Latihan campuran'),qs:[
+ {q:S('f(x) = x² + 4x. Find f(−x).','f(x) = x² + 4x. Tentukan f(−x).'),s:[S('f(−x) = (−x)² + 4(−x).','f(−x) = (−x)² + 4(−x).'),S('= x² − 4x.','= x² − 4x.')],a:'f(−x) = x² − 4x'},
+ {q:S('f(x) = x² + 4x. Find −f(x).','f(x) = x² + 4x. Tentukan −f(x).'),s:[S('−f(x) = −(x² + 4x).','−f(x) = −(x² + 4x).'),S('Flip both signs.','Balik kedua tanda.')],a:'−f(x) = −x² − 4x'},
+ {q:S('f(x) = 3x − 2. Find f(2), −f(2) and f(−2).','f(x) = 3x − 2. Tentukan f(2), −f(2) dan f(−2).'),s:[S('f(2) = 3(2) − 2 = 4.','f(2) = 3(2) − 2 = 4.'),S('−f(2) = −4: just the negative of the answer.','−f(2) = −4: cukup negatif dari jawabannya.'),S('f(−2) = 3(−2) − 2 = −8: put −2 in place of x.','f(−2) = 3(−2) − 2 = −8: masukkan −2 sebagai x.')],a:'4, −4 and −8'},
+ {q:S('The point (1, 5) is on y = f(x). Which point is on y = −f(x)?','Titik (1, 5) ada pada y = f(x). Titik mana yang ada pada y = −f(x)?'),s:[S('x-axis mirror: keep x, change the sign of y.','Cermin sumbu-x: x tetap, ubah tanda y.')],a:'(1, −5)'},
+ {q:S('The point (−3, 8) is on y = f(x). Which point is on y = −f(−x)?','Titik (−3, 8) ada pada y = f(x). Titik mana yang ada pada y = −f(−x)?'),s:[S('Two mirrors, one after the other.','Dua cermin, satu demi satu.'),S('f(−x): (−3, 8) → (3, 8).','f(−x): (−3, 8) → (3, 8).'),S('Then the minus in front: (3, 8) → (3, −8).','Lalu minus di depan: (3, 8) → (3, −8).')],a:'(3, −8)'},
+ {q:S('Show that y = x² does not change when it is reflected in the y-axis.','Tunjukkan bahwa y = x² tidak berubah ketika direfleksikan terhadap sumbu-y.'),s:[S('Reflected graph: y = (−x)².','Grafik hasil refleksi: y = (−x)².'),S('(−x)² = (−x)(−x) = x².','(−x)² = (−x)(−x) = x².'),S('The equation is the same, so the graph is the same. The y-axis is its line of symmetry.','Persamaannya sama, jadi grafiknya sama. Sumbu-y adalah sumbu simetrinya.')],a:'(−x)² = x², so no change'},
+ {q:S('True or false: reflecting y = x³ in the x-axis gives the same graph as reflecting it in the y-axis.','Benar atau salah: merefleksikan y = x³ terhadap sumbu-x menghasilkan grafik yang sama dengan merefleksikannya terhadap sumbu-y.'),s:[S('x-axis: y = −x³.','Sumbu-x: y = −x³.'),S('y-axis: y = (−x)³ = −x³.','Sumbu-y: y = (−x)³ = −x³.'),S('Both answers are the same.','Kedua jawaban sama.')],a:'True'},
+ {q:S('y = f(x) crosses the x-axis at x = 2 and x = 5. Where do y = f(−x) and y = −f(x) cross the x-axis?','y = f(x) memotong sumbu-x di x = 2 dan x = 5. Di mana y = f(−x) dan y = −f(x) memotong sumbu-x?'),s:[S('f(−x): the points (2, 0) and (5, 0) move to (−2, 0) and (−5, 0).','f(−x): titik (2, 0) dan (5, 0) pindah ke (−2, 0) dan (−5, 0).'),S('−f(x): points on the x-axis sit on the mirror, so they stay.','−f(x): titik pada sumbu-x berada di cermin, jadi tetap.')],a:'f(−x): x = −2, −5 · −f(x): x = 2, 5'}
+]}
+];
+
+let n=0,html='';
+sets.forEach(st=>{
+ html+=`<div class="set"><h3>${st.t[0]}</h3><span class="id">${st.t[1]}</span><div class="qs">`;
+ st.qs.forEach(q=>{n++;
+  html+=`<article class="q"><span class="no">Question ${n}</span><div class="txt">${q.q[0]}<span class="id">${q.q[1]}</span></div>
+  <details><summary>Show solution <span class="id" style="display:inline;margin-left:4px">Lihat pembahasan</span></summary>
+  ${q.s.map(s=>`<p>${s[0]}<span class="id">${s[1]}</span></p>`).join('')}
+  ${q.g?`<div class="mini">${plot(Object.assign({w:280,h:280,aria:'Solution sketch'},q.g))}</div>`:''}
+  <div class="ans">Answer: ${q.a}</div></details></article>`;
+ });
+ html+='</div></div>';
+});
+document.getElementById('sets').innerHTML=html;
+const seen=new Set(),all=document.querySelectorAll('.q details');
+all.forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open){seen.add(i);document.getElementById('bar').style.width=(seen.size/all.length*100)+'%';document.getElementById('cnt').textContent=seen.size+' / '+all.length+' solutions opened'}}));
+}
+</script>
+</body>
+</html>
